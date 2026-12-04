@@ -1,0 +1,60 @@
+id: T07-L11-agent-skills-as-files
+title: Build a SKILL.md parser and linter, a progressive-disclosure token meter and a description-matching
+  skill selector, and measure what a 50-skill library costs and how selection degrades as look-alike skills
+  are added
+track: T07
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L02-mcp-from-the-wire-up
+objectives:
+- Implement a parser for the front matter and body of a skill file that refuses a malformed file with
+  a named reason
+- Implement a linter that checks a skill's front matter against the published format rules and its body
+  against the size recommendations, at their boundaries
+- Measure, with exact counts of this lesson's token proxy, the context spent by loading a 50-skill library
+  eagerly against progressively, and how many skills fit a fixed window each way
+- Measure how the accuracy of a description-matching selector falls as look-alike skills are added, for
+  specific and for vague requests
+- Explain why a skill's description is the part of it that every request pays for
+before_you_start:
+  assumed:
+  - split a string at the first occurrence of a character and strip whitespace from the pieces in Python
+  - write a function that raises a custom exception carrying a short code, and catch it by that code
+  - compare two sets, and say what len(a & b) counts
+  resources:
+  - title: Agent Skills specification
+    by: Agent Skills project
+    url: https://agentskills.io/specification
+    kind: free
+    why: the field table, the name rules and the three tiers of progressive disclosure that exercises
+      1 to 3 build on
+  - title: How to add skills support to your agent
+    by: Agent Skills project
+    url: https://agentskills.io/client-implementation/adding-skills-support
+    kind: free
+    why: how a client reads and activates skills, and its advice to accept a file with an unquoted colon
+      in a value, the case behind exercise 1
+  - title: Best practices for skill creators
+    by: Agent Skills project
+    url: https://agentskills.io/skill-creation/best-practices
+    kind: free
+    why: keep a body short and move detail into referenced files (exercises 2 and 3), and the page it
+      links to on testing descriptions (exercise 4)
+  - title: str.partition
+    by: Python documentation
+    url: https://docs.python.org/3/library/stdtypes.html#str.partition
+    kind: free
+    why: splits at the first separator only, which is what exercise 1 needs for a value that contains
+      a colon
+datasets:
+- name: T07-L11 synthetic library of 50 skills (generated from fixed constants and a seeded integer generator,
+    no external data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 78
+status: reviewed
+measured_seconds: 1.5
+measured_peak_mib: 24

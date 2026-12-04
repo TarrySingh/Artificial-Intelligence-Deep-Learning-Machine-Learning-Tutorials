@@ -1,0 +1,82 @@
+id: P05-L06-bisg-disparity-testing
+title: Build the pieces of a proxy-based disparity test (surname lookup, the BISG update, probability-weighted
+  approval and pricing rates, a bootstrap interval, the attenuation factor and a verdict against a materiality
+  line) and measure what the proxy hides against a known truth
+track: T16
+programme: credit-underwriting
+flagship: ''
+tier: cpu8
+budget_seconds: 120
+language: python
+prerequisites:
+- T01-L01-statistics-by-simulation
+- P04-L04-discrimination-testing
+- P05-L01-pd-vintages-and-macro
+objectives:
+- Implement a surname lookup with a fallback row, and the BISG update that combines surname probabilities
+  with a tract's share of each category
+- Implement probability-weighted approval and pricing rates for a group and for everyone else
+- Implement a percentile interval from bootstrap replicates, with its limits and its refusals
+- Implement the share of a proxy's weight that sits on true members, and from it the attenuation factor,
+  and measure how well the factor predicted from the proxy alone matches the realised one
+- Measure, over simulated populations with an answer key, how far the proxy pulls a real gap towards zero
+  and when a real gap is indistinguishable from none
+before_you_start:
+  assumed:
+  - write Python functions over dicts, tuples and numpy arrays, and index a numpy array with a boolean
+    mask
+  - 'apply Bayes'' rule to a table of probabilities: multiply a prior by a likelihood and rescale to sum
+    to one'
+  - 'explain a percentile bootstrap: redraw the sample with replacement, recompute the statistic, read
+    an interval off the sorted replicates'
+  - say what a group disparity measure is, such as a difference in approval rates (P04-L04-discrimination-testing
+    teaches it with true labels)
+  resources:
+  - title: Using publicly available information to proxy for unidentified race and ethnicity (code and
+      data of the CFPB's BISG methodology)
+    by: Consumer Financial Protection Bureau (GitHub)
+    url: https://github.com/cfpb/proxy-methodology
+    kind: free
+    why: the Bureau's own implementation of the update that exercise 2 writes, and the paper's statement
+      of the one assumption it needs
+  - title: Demographic Aspects of Surnames from Census 2010
+    by: United States Census Bureau (technical documentation, PDF)
+    url: https://www2.census.gov/topics/genealogy/2010surnames/surnames.pdf
+    kind: free
+    why: what the surname table holds (the share of each category among people with a surname, for surnames
+      above a threshold), which exercise 1 reads
+  - title: 12 CFR 1002.5, Rules concerning requests for information (Regulation B)
+    by: Electronic Code of Federal Regulations
+    url: https://www.ecfr.gov/current/title-12/chapter-X/part-1002/subpart-A/section-1002.5
+    kind: free
+    why: why a lender often cannot simply ask for the attribute it is asked to test, which is the reason
+      for a proxy at all
+  - title: Think Bayes, second edition
+    by: Allen B. Downey (free online book)
+    url: https://allendowney.github.io/ThinkBayes2/
+    kind: free
+    why: the update of a prior by a likelihood and the rescaling step, with worked tables, which is all
+      that exercise 2 does
+  - title: 'An Introduction to Statistical Learning, section 5.2: The Bootstrap'
+    by: James, Witten, Hastie, Tibshirani and Taylor (Springer; the authors' free book)
+    url: https://www.statlearning.com/
+    kind: free
+    why: redrawing the sample with replacement and reading an interval off the replicates, the idea that
+      exercise 4's last step finishes
+datasets:
+- name: synthetic-surname-tract-applicants
+  kind: synthetic
+  description: 'six worlds, each with a table of 240 generated surnames giving the probability of each
+    of four categories, 150 generated tracts with head counts of each category, and 6000 loan applications
+    whose category, tract, recorded surname, approval and price are drawn at run time; a second scenario
+    plants a dependence between surname and tract within a category; an answer key holds every applicant''s
+    true category. In lesson.py :: make_tables and make_applicants, each ingredient drawn from np.random.default_rng([20261121,
+    world, ingredient])'
+  generator: 'lesson.py :: make_tables, make_applicants'
+  licence: not applicable - generated at run time by the lesson itself
+  url: ''
+  downloads: false
+points: 100
+status: reviewed
+measured_seconds: 6.0
+measured_peak_mib: 138

@@ -1,0 +1,94 @@
+claims:
+- id: instructgpt-ppo-with-kl-penalty
+  claim: The InstructGPT pipeline fine-tunes the policy with PPO against a reward model, adds a per-token
+    KL penalty from the supervised (SFT) model, and initialises the value function from the reward model.
+    Section 12 uses this to say that the lesson's PPO is not full PPO (no value function) and that its
+    KL charge is per sequence.
+  where: lesson.py section 8 (the KL-shaped reward) and section 12 (what this does not measure); sources
+    list
+  source_url: https://arxiv.org/abs/2203.02155
+  source_title: Ouyang et al., Training language models to follow instructions with human feedback, arXiv
+    2203.02155 (HTML rendering, section 3.5, Models)
+  quote: we add a per-token KL penalty from the SFT model at each token to mitigate over-optimization
+    of the reward model. The value function is initialized from the RM.
+  quote_context: Section 3.5, the paragraph that fine-tunes the SFT model in a bandit environment using
+    PPO
+  accessed: 2026-11-21
+- id: ppo-surrogate-multiple-epochs
+  claim: PPO optimises a surrogate objective by stochastic gradient ascent and, unlike a standard policy-gradient
+    method that takes one update per sample, its objective enables several epochs of minibatch updates
+    on the same data. Section 9 introduces PPO as reusing a batch for several epochs.
+  where: lesson.py section 9; sources list
+  source_url: https://arxiv.org/abs/1707.06347
+  source_title: Schulman et al., Proximal Policy Optimization Algorithms, arXiv 1707.06347 (abstract page)
+  quote: Whereas standard policy gradient methods perform one gradient update per data sample, we propose
+    a novel objective function that enables multiple epochs of minibatch updates.
+  quote_context: The abstract, second sentence
+  accessed: 2026-11-21
+- id: ppo-clip-ignores-only-improvement
+  claim: With the clipped objective, the change in the probability ratio is ignored only when it would
+    make the objective improve, and is included when it makes the objective worse. Section 9 works out
+    the four sign-by-side cases from this rule (a positive-advantage sample whose ratio fell, and a negative-advantage
+    sample whose ratio rose, keep their gradient) and exercise 8 grades them.
+  where: lesson.py section 9 (the four cases); exercises 7 and 8
+  source_url: https://arxiv.org/abs/1707.06347
+  source_title: Schulman et al., Proximal Policy Optimization Algorithms, arXiv 1707.06347 (PDF, section
+    3, Clipped Surrogate Objective)
+  quote: we only ignore the change in probability ratio when it would make the objective improve, and
+    we include it when it makes the objective worse
+  quote_context: Section 3, the sentence after the definition of the clipped objective as the minimum
+    of the clipped and unclipped terms
+  accessed: 2026-11-21
+- id: rloo-leave-one-out-baseline
+  claim: With several online samples per prompt, each sample's reward can serve all the other samples
+    as a baseline (the leave-one-out, RLOO, estimator), which gives further unbiased variance reduction
+    over a single-sample baseline. Section 4 and exercise 3 build that baseline.
+  where: lesson.py section 4 and exercise 3; sources list
+  source_url: https://arxiv.org/abs/2402.14740
+  source_title: 'Ahmadian et al., Back to Basics: Revisiting REINFORCE Style Optimization for Learning
+    from Human Feedback in LLMs, arXiv 2402.14740 (HTML rendering, section on RLOO)'
+  quote: 'it can be improved upon if we have access to multiple online samples, that can be used for further
+    unbiased variance reduction: (1) The rewards for each sample can serve all other samples as a baseline.'
+  quote_context: The paragraph headed Leave-One-Out (RLOO), after the single-sample baseline of the previous
+    equation
+  accessed: 2026-11-21
+- id: baseline-leaves-gradient-unchanged
+  claim: A function of the state alone can be added to or subtracted from the policy-gradient expression
+    without changing it in expectation, and such a function is called a baseline (a consequence of the
+    expected grad-log-prob lemma). Section 4 uses this to justify subtracting the leave-one-out mean from
+    a reward.
+  where: lesson.py section 4; exercise 2 closing paragraph; sources list
+  source_url: https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html
+  source_title: OpenAI Spinning Up, Intro to Policy Optimization, part 3, section Baselines in Policy
+    Gradients
+  quote: This allows us to add or subtract any number of terms like this from our expression for the policy
+    gradient, without changing it in expectation
+  quote_context: The sentence after the consequence of the EGLP lemma, before the definition 'Any function
+    used in this way is called a baseline'
+  accessed: 2026-11-21
+- id: reward-model-proxy-overoptimisation
+  claim: A reward model is an imperfect proxy, and optimising its value too much can hinder ground-truth
+    performance (Goodhart's law); the KL penalty coefficient added to the reward is one of the factors
+    that work studies. Section 11 sets this up as the question the sweep measures, with a planted over-scored
+    word, and measures it in a simulation only.
+  where: lesson.py section 1 (the setting), section 11 and section 12; sources list
+  source_url: https://arxiv.org/abs/2210.10760
+  source_title: Gao et al., Scaling Laws for Reward Model Overoptimization, arXiv 2210.10760 (abstract
+    page)
+  quote: Because the reward model is an imperfect proxy, optimizing its value too much can hinder ground
+    truth performance, in accordance with Goodhart's law.
+  quote_context: The abstract, second sentence; the KL coefficient is named in the abstract's last-but-two
+    sentence
+  accessed: 2026-11-21
+- id: bradley-terry-reward-differences-only
+  claim: 'Preference-trained reward models are determined only by differences of rewards: the Bradley-Terry
+    preference model depends only on the difference of the rewards of two completions. Section 1 says
+    that a reward model''s zero is arbitrary, so the constant offset that the leave-one-out baseline must
+    be indifferent to is realistic.'
+  where: lesson.py section 1 (the reward's offset); section 7
+  source_url: https://arxiv.org/abs/2305.18290
+  source_title: 'Rafailov et al., Direct Preference Optimization: Your Language Model is Secretly a Reward
+    Model, arXiv 2305.18290 (HTML rendering, section 4)'
+  quote: the Bradley-Terry model depends only on the difference of rewards between two completions
+  quote_context: Section 4, after the reparameterisation of the ground-truth reward
+  accessed: 2026-11-21

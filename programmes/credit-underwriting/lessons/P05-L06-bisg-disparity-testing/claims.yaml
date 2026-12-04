@@ -1,0 +1,103 @@
+claims:
+- id: cfpb-bisg-combines-geography-and-surname
+  claim: The Consumer Financial Protection Bureau's fair lending staff rely on Bayesian Improved Surname
+    Geocoding, a proxy method that combines geography- and surname-based information into a single proxy
+    probability for race and ethnicity. The lesson implements that update on generated tables. Whether
+    the Bureau relies on it in late 2026 was not checked.
+  where: lesson.py title cell and section 3 (exercise 2)
+  source_url: https://files.consumerfinance.gov/f/201409_cfpb_report_proxy-methodology.pdf
+  source_title: 'Using publicly available information to proxy for unidentified race and ethnicity: a
+    methodology and assessment, Consumer Financial Protection Bureau, Summer 2014'
+  quote: rely on a Bayesian Improved Surname Geocoding (BISG) proxy method, which combines geography-
+    and surname-based information into a single proxy probability for race and ethnicity
+  quote_context: Executive summary, in the sentence that begins 'In conducting fair lending analysis of
+    non-mortgage credit products in both supervisory and enforcement contexts'. A plain script got HTTP
+    403 (Access Denied); the PDF was fetched through the WebFetch tool, which saved the file, and its
+    text was extracted with pdftotext.
+  accessed: 2026-11-21
+- id: cfpb-bisg-independence-assumption
+  claim: 'The BISG update needs one assumption: the probability of residing in a given geography, given
+    one''s race, is independent of one''s surname. The lesson''s scenario 2 plants a breach of it and
+    exercise 2 states it.'
+  where: lesson.py section 3 (exercise 2) and section 1 (the world)
+  source_url: https://files.consumerfinance.gov/f/201409_cfpb_report_proxy-methodology.pdf
+  source_title: 'Using publicly available information to proxy for unidentified race and ethnicity: a
+    methodology and assessment, Consumer Financial Protection Bureau, Summer 2014'
+  quote: the probability of residing in a given geography, given one’s race, is independent of one’s surname
+  quote_context: Methodology section, after 'To maintain the statistical validity of the Bayesian updating
+    process, one assumption is required:'. The next sentences give the example of Blacks with the last
+    name Jones preferring a certain neighbourhood. Read from the same pdftotext extraction as the entry
+    above.
+  accessed: 2026-11-21
+- id: census-2010-surnames-threshold-and-categories
+  claim: The Census Bureau's surname tabulation from the 2010 Census lists all surnames occurring 100
+    or more times, and the 2000 and 2010 products use the same six Hispanic origin and race categories.
+    The lesson's table uses a listing threshold (surnames below it fall to an ALL OTHER NAMES row) and
+    four categories instead of six, and says so.
+  where: lesson.py section 1 (the world) and the title cell
+  source_url: https://www.census.gov/topics/population/genealogy/data/2010_surnames.html
+  source_title: Frequently Occurring Surnames from the 2010 Census, United States Census Bureau (page
+    last revised 8 October 2021 as read); technical documentation 'Demographic Aspects of Surnames from
+    Census 2010' at https://www2.census.gov/topics/genealogy/2010surnames/surnames.pdf
+  quote: Tabulations of all surnames occurring 100 or more times in the 2010 Census returns are provided
+    in the files listed below.
+  quote_context: 'The six categories are named in the technical documentation: ''The 2000 and 2010 products
+    use the same six Hispanic origin and race categories: Non-Hispanic White Alone, Non-Hispanic Black
+    or African American Alone, Non-Hispanic American Indian and Alaska Native Alone, Non-Hispanic Asian
+    and Native Hawaiian and Other Pacific Islander Alone, Non-Hispanic Two or More Races, and Hispanic
+    or Latino origin.'' Both pages fetched with curl and read as text on the access date. This is the
+    2010 release; whether a later vintage exists was not found on the Census page.'
+  accessed: 2026-11-21
+- id: reg-b-no-inquiry-about-race
+  claim: Regulation B says a creditor shall not inquire about the race, colour, religion, national origin
+    or sex of an applicant, with listed exceptions (for example a self-test under (b)(1), and information
+    required for monitoring dwelling-secured credit under (a)(2)). This is why a lender may need a proxy
+    to test for disparities.
+  where: lesson.py title cell
+  source_url: https://www.ecfr.gov/current/title-12/chapter-X/part-1002/subpart-A/section-1002.5
+  source_title: 12 CFR 1002.5(b), Limitation on information about race, color, religion, national origin,
+    or sex, eCFR as in force on 2026-11-01
+  quote: A creditor shall not inquire about the race, color, religion, national origin, or sex of an applicant
+    or any other person in connection with a credit transaction, except as provided in paragraphs (b)(1)
+    and (b)(2) of this section.
+  quote_context: 'Section 1002.5(b), the limitation. Its two exceptions are (b)(1), the self-test, and
+    (b)(2), which is the optional title designation on an application form (Sex). The monitoring sentence
+    the claim mentions is a different paragraph: 1002.5(a)(2), ''a creditor shall request information
+    for monitoring purposes as required by § 1002.13 for credit secured by the applicant''s dwelling.''
+    Read through the eCFR versioner API (full text of the section as of 2026-11-01; the paragraph letters
+    were checked again on 2026-11-21 in that text; the eCFR versions list shows amendments to section
+    1002.5 in 2026, so the lesson tells the student to read the current text). The lesson takes no position
+    on what a lender may lawfully do with a proxy.'
+  accessed: 2026-11-21
+- id: reg-b-6a-effects-test
+  claim: The current text of 12 CFR 1002.6(a) says that the Act does not provide that the effects test
+    applies for determining whether there is discrimination in violation of the Act. The lesson therefore
+    calls a statistical gap a screening result and gives no legal conclusion; it tells the student to
+    read the current text.
+  where: lesson.py title cell and section 13 (common mistakes)
+  source_url: https://www.ecfr.gov/current/title-12/chapter-X/part-1002/subpart-A/section-1002.6
+  source_title: 12 CFR 1002.6(a), General rule concerning use of information, eCFR as in force on 2026-11-15
+  quote: The Act does not provide that the “effects test” applies for determining whether there is discrimination
+    in violation of the Act.
+  quote_context: Section 1002.6(a), the last sentence of the paragraph, which begins 'Except as otherwise
+    provided in the Act and this part, a creditor may consider any information obtained, so long as the
+    information is not used to discriminate against an applicant on a prohibited basis.' This paragraph
+    was rewritten by the CFPB's final rule of 22 April 2026 (the programme's P05-L04 records it). Pending
+    challenges to that rule were not read.
+  accessed: 2026-11-21
+- id: ffiec-hmda-2026-fields-unchanged
+  claim: The FFIEC's 2026 HMDA Filing Instructions Guide says that the required data fields for the 2026
+    data have not changed from the 2025 data collection and reporting requirements, and refers to Regulation
+    C and the 2018 HMDA Rule for the requirements. The lesson's applications are HMDA-shaped only in that
+    they hold an action taken, a tract and a price; it names the schema year so a reader who extends it
+    to real HMDA data checks the current guide.
+  where: lesson.py title cell
+  source_url: https://ffiec.cfpb.gov/documentation/fig/2026/overview
+  source_title: 2026 Filing Instructions Guide for HMDA Data Collected in 2026, Overview, FFIEC / CFPB
+  quote: The required data fields for the 2026 data have not changed from the 2025 data collection and
+    reporting requirements.
+  quote_context: The next sentence reads 'Please refer to Regulation C, the 2018 HMDA Rule, and the Data
+    Specification section for the 2026 requirements.' A plain script got HTTP 403 (Access Denied) from
+    this host; both sentences were read through the WebFetch tool on the access date. The page is long
+    and only its first 100000 characters were read.
+  accessed: 2026-11-21

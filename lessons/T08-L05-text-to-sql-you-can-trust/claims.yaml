@@ -1,0 +1,207 @@
+claims:
+- id: sqlite-authorizer-return-codes
+  claim: As of the access date the SQLite documentation says the authorizer callback allows an action
+    by returning SQLITE_OK and rejects the whole statement by returning SQLITE_DENY. Exercise 1 returns
+    exactly these two constants.
+  where: lesson.py introduction and section 2
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: The authorizer callback should return SQLITE_OK to allow the action, SQLITE_IGNORE to disallow
+    the specific action but allow the SQL statement to continue to be compiled, or SQLITE_DENY to cause
+    the entire SQL statement to be rejected with an error.
+  quote_context: Under 'Return values' on the page; the link markup around the constant names is not reproduced
+  accessed: 2026-11-21
+- id: sqlite-authorizer-at-prepare-time
+  claim: As of the access date the documentation says the callback is invoked only while a statement is
+    prepared, not while it is evaluated. The lesson says the authorizer is consulted while SQLite prepares
+    a statement.
+  where: lesson.py section 2
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: The authorizer callback is invoked only during sqlite3_prepare() or its variants.
+  quote_context: Paragraph on when the callback runs; the next sentence says authorization is not performed
+    during sqlite3_step()
+  accessed: 2026-11-21
+- id: sqlite-authorizer-untrusted-sql
+  claim: As of the access date the documentation names untrusted SQL as the use of an authorizer and gives
+    the example of disallowing everything except SELECT statements. The lesson's allow-list is that example.
+  where: lesson.py introduction and section 2
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: An authorizer is used when preparing SQL statements from an untrusted source, to ensure that
+    the SQL statements do not try to access data they are not allowed to see, or that they do not try
+    to execute malicious statements that damage the database.
+  quote_context: 'Purpose paragraph of the page; a later sentence reads: An authorizer could then be put
+    in place while the user-entered SQL is being prepared that disallows everything except SELECT statements.'
+  accessed: 2026-11-21
+- id: sqlite-action-code-argument
+  claim: As of the access date the documentation says the second argument of the callback is an integer
+    code that specifies the action being authorized, and lists SQLITE_SELECT (21), SQLITE_READ (20, table
+    and column name), SQLITE_FUNCTION (31, function name) and SQLITE_RECURSIVE (33).
+  where: lesson.py section 2
+  source_url: https://www.sqlite.org/c3ref/c_alter_table.html
+  source_title: 'SQLite: Authorizer Action Codes'
+  quote: The second parameter to the callback is an integer code that specifies what action is being authorized.
+  quote_context: Introductory sentence of the page, before the list of SQLITE_* code definitions
+  accessed: 2026-11-21
+- id: python-execute-single-statement
+  claim: As of the access date the Python documentation says Cursor.execute runs a single SQL statement
+    and raises ProgrammingError when the text contains more than one. Exercise 2 files a text with two
+    statements under "blocked".
+  where: lesson.py section 3 and section 2 demo
+  source_url: https://docs.python.org/3/library/sqlite3.html
+  source_title: 'Python documentation: sqlite3, DB-API 2.0 interface for SQLite databases (Cursor.execute)'
+  quote: Execute a single SQL statement, optionally binding Python values using placeholders.
+  quote_context: 'First line of the Cursor.execute entry; its Raises list reads: ProgrammingError - When
+    sql contains more than one SQL statement.'
+  accessed: 2026-11-21
+- id: python-set-authorizer
+  claim: As of the access date the Python documentation describes Connection.set_authorizer as registering
+    a callable that is invoked for each attempt to access a column of a table, which returns SQLITE_OK,
+    SQLITE_DENY or SQLITE_IGNORE. Python's callback signature is the five arguments the lesson names.
+  where: lesson.py section 2
+  source_url: https://docs.python.org/3/library/sqlite3.html
+  source_title: 'Python documentation: sqlite3, DB-API 2.0 interface for SQLite databases (Connection.set_authorizer)'
+  quote: The callback should return one of SQLITE_OK, SQLITE_DENY, or SQLITE_IGNORE to signal how access
+    to the column should be handled by the underlying SQLite library.
+  quote_context: 'Connection.set_authorizer entry; the previous sentence reads: Register callable authorizer_callback
+    to be invoked for each attempt to access a column of a table in the database.'
+  accessed: 2026-11-21
+- id: zhong-test-suite-accuracy
+  claim: The 2020 paper by Zhong, Yu and Klein proposes test suite accuracy as an approximation of semantic
+    accuracy for text-to-SQL, and reports that the then-current Spider metric gave false negatives. The
+    lesson cites it for the limits of exact matching and of execution on one database.
+  where: lesson.py section 4 demo and section 6
+  source_url: https://arxiv.org/abs/2010.02840
+  source_title: 'Zhong, Yu and Klein: Semantic Evaluation for Text-to-SQL with Distilled Test Suites (arXiv:2010.02840)'
+  quote: We propose test suite accuracy to approximate semantic accuracy for Text-to-SQL models.
+  quote_context: Abstract; the abstract also reports a 2.5% average false negative rate for the current
+    Spider metric
+  accessed: 2026-11-21
+- id: zhong-same-denotation-by-chance
+  claim: The same paper's introduction describes a wrong query that happens to return the same result
+    as the gold query on one particular database, which is why execution accuracy on a single database
+    can credit a wrong query. The lesson's second database counts how often that happens in its own data.
+  where: lesson.py section 4 demo and section 6
+  source_url: https://ar5iv.labs.arxiv.org/html/2010.02840
+  source_title: 'Zhong, Yu and Klein: Semantic Evaluation for Text-to-SQL with Distilled Test Suites (arXiv:2010.02840),
+    introduction, ar5iv rendering'
+  quote: happens to have the same denotation as the gold, on a particular database.
+  quote_context: Fragment of a sentence in the introduction, as rendered on the ar5iv page cited above
+    (the arXiv abstract page does not carry it); the sentence says a wrong query can have this property
+  accessed: 2026-11-21
+- id: spider-benchmark
+  claim: Spider is a large-scale, complex and cross-domain text-to-SQL dataset (Yu et al., 2018). The
+    lesson says its small generated set is not comparable with benchmark results.
+  where: lesson.py section 6
+  source_url: https://arxiv.org/abs/1809.08887
+  source_title: 'Yu et al.: Spider, a large-scale human-labeled dataset for complex and cross-domain semantic
+    parsing and text-to-SQL (arXiv:1809.08887)'
+  quote: We present Spider, a large-scale, complex and cross-domain semantic parsing and text-to-SQL dataset
+  quote_context: Opening clause of the abstract's description of the dataset
+  accessed: 2026-11-21
+- id: python-exception-hierarchy
+  claim: As of the access date the Python documentation says sqlite3.OperationalError and sqlite3.ProgrammingError
+    are each a subclass of sqlite3.DatabaseError, and that Cursor.execute raises ProgrammingError for
+    more than one statement and also for other misuse such as named placeholders with a sequence of parameters.
+    Exercise 2 therefore tests the narrow class first and treats any ProgrammingError as a refusal.
+  where: lesson.py section 3
+  source_url: https://docs.python.org/3/library/sqlite3.html
+  source_title: 'Python documentation: sqlite3, DB-API 2.0 interface for SQLite databases (exceptions,
+    Cursor.execute)'
+  quote: OperationalError is a subclass of DatabaseError.
+  quote_context: 'Entry for sqlite3.OperationalError; the ProgrammingError entry ends with the sentence:
+    ProgrammingError is a subclass of DatabaseError. The Cursor.execute Raises list also reads: When named
+    placeholders are used and parameters is a sequence instead of a dict.'
+  accessed: 2026-11-21
+- id: sqlite-deny-error-message
+  claim: As of the access date the SQLite documentation promises that a statement refused by the authorizer
+    fails to prepare with an error message explaining that access is denied. It does not give the wording.
+    The lesson says the message reads "not authorized" as observed on the Python 3.11 and 3.12 it was
+    checked on, and never claims the wording is documented.
+  where: lesson.py section 3 (exercise 2 text and its checks)
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: the sqlite3_prepare_v2() or equivalent call that triggered the authorizer will fail with an error
+    message explaining that access is denied.
+  quote_context: 'Return values paragraph, after: When the callback returns SQLITE_DENY,'
+  accessed: 2026-11-21
+- id: python-integrityerror-database-error
+  claim: As of the access date the Python documentation says sqlite3.IntegrityError, raised when the relational
+    integrity of the database is affected, is a subclass of sqlite3.DatabaseError. Exercise 2 files it
+    under "error" (it is not a refusal), so a class test that treats every DatabaseError that is not an
+    OperationalError as a refusal is wrong.
+  where: lesson.py section 3 (exercise 2 text and its checks)
+  source_url: https://docs.python.org/3/library/sqlite3.html
+  source_title: 'Python documentation: sqlite3, DB-API 2.0 interface for SQLite databases (exceptions)'
+  quote: Exception raised when the relational integrity of the database is affected, e.g. a foreign key
+    check fails. It is a subclass of DatabaseError.
+  quote_context: Entry for sqlite3.IntegrityError; the lesson's check uses a duplicate primary key, which
+    SQLite reports as a constraint failure and Python raises as IntegrityError (observed on Python 3.11
+    and 3.12)
+  accessed: 2026-11-21
+- id: sqlite-authorizer-arguments-may-be-null
+  claim: As of the access date the SQLite documentation says the third to the sixth parameters of the
+    C callback (the lesson's arg1, arg2, db_name and source, after Python drops the user-data argument)
+    are either NULL or strings, and that an application must always be prepared to meet NULL in any of
+    them. The allow-list therefore decides on the action code alone.
+  where: lesson.py section 2 (exercise 1 text and its checks)
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: Applications must always be prepared to encounter a NULL pointer in any of the third through
+    the sixth parameters of the authorization callback.
+  quote_context: Paragraph after the one describing the second parameter, the action code
+  accessed: 2026-11-21
+- id: sqlite-authorizer-count-star-empty-column
+  claim: As of the access date the SQLite documentation says that when a table is referenced by a SELECT
+    but no column value is taken from it (its example is a count over a table), the SQLITE_READ callback
+    is invoked once for that table with an empty string as the column name. Exercise 1 checks a read with
+    an empty column name.
+  where: lesson.py section 2 (exercise 1 text and its checks)
+  source_url: https://www.sqlite.org/c3ref/set_authorizer.html
+  source_title: 'SQLite: Compile-Time Authorization Callbacks (sqlite3_set_authorizer)'
+  quote: then the SQLITE_READ authorizer callback is invoked once for that table with a column name that
+    is an empty string.
+  quote_context: 'The sentence begins: When a table is referenced by a SELECT but no column values are
+    extracted from that table (for example in a query like "SELECT count(*) FROM tab")'
+  accessed: 2026-11-21
+- id: sqlite-authorizer-database-and-source-arguments
+  claim: As of the access date the SQLite documentation says the database name ("main", "temp", etc.)
+    is passed to the callback if applicable, and that the last argument is the name of the inner-most
+    trigger or view responsible for the access attempt, or NULL for top-level SQL. Exercise 1's checks
+    use these shapes for reads and for writes.
+  where: lesson.py section 2 (exercise 1 text and its checks)
+  source_url: https://www.sqlite.org/c3ref/c_alter_table.html
+  source_title: 'SQLite: Authorizer Action Codes'
+  quote: The 6th parameter to the authorizer callback is the name of the inner-most trigger or view that
+    is responsible for the access attempt or NULL if this access attempt is directly from top-level SQL
+    code.
+  quote_context: 'The sentence before it reads: The 5th parameter to the authorizer callback is the name
+    of the database ("main", "temp", etc.) if applicable. The C callback has a user-data first parameter
+    that Python''s callback does not show.'
+  accessed: 2026-11-21
+- id: python-unbound-placeholder-programmingerror
+  claim: As of the access date the Python documentation says that for unnamed placeholders the parameters
+    must match their number, or a ProgrammingError is raised, and describes ProgrammingError as raised
+    for errors such as the wrong number of bindings. Exercise 2 files `SELECT ?` run with no parameters
+    under "blocked", as every ProgrammingError.
+  where: lesson.py section 3
+  source_url: https://docs.python.org/3/library/sqlite3.html
+  source_title: sqlite3 - DB-API 2.0 interface for SQLite databases (Python documentation)
+  quote: Exception raised for sqlite3 API programming errors, for example supplying the wrong number of
+    bindings to a query, or trying to operate on a closed Connection.
+  quote_context: Entry for sqlite3.ProgrammingError in the Exceptions list; the same page says, under
+    placeholders, that for the qmark style the sequence length must match the number of placeholders or
+    a ProgrammingError is raised
+  accessed: 2026-11-21
+- id: sqlite-abs-integer-overflow
+  claim: As of the access date the SQLite documentation says abs() of the most negative 64-bit integer
+    throws an integer overflow error. Exercise 2 uses it as a statement that fails at run time, after
+    its first row, while the rows are fetched.
+  where: lesson.py section 3
+  source_url: https://www.sqlite.org/lang_corefunc.html
+  source_title: 'SQLite: Built-In Scalar SQL Functions (abs)'
+  quote: If X is the integer -9223372036854775808 then abs(X) throws an integer overflow error since there
+    is no equivalent positive 64-bit two's complement value.
+  quote_context: The abs(X) entry of the list of core functions
+  accessed: 2026-11-21

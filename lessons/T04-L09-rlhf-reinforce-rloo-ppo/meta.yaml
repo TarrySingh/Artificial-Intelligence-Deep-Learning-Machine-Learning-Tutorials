@@ -1,0 +1,71 @@
+id: T04-L09-rlhf-reinforce-rloo-ppo
+title: 'RLHF from REINFORCE to PPO on a toy steering task: write the score function, a leave-one-out baseline,
+  a KL-shaped reward and PPO''s clipped objective, then measure gradient variance, reward, KL and reward
+  hacking against the exact optimum'
+summary: Build the pieces of an RLHF loop in numpy on a policy small enough to evaluate exactly, and measure
+  what the baseline, the KL penalty and the clip each buy across ten seeds.
+track: T04
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T04-L01-grpo-from-scratch
+objectives:
+- Implement the log-probability and the score function of a softmax policy, exact at logits of plus and
+  minus 1,000, and check the score against finite differences
+- Implement a leave-one-out baseline, the batch policy-gradient estimate and a total-variance statistic,
+  and measure the variance of REINFORCE against RLOO and each estimator's mean against the exact gradient
+- Implement the KL-shaped reward, PPO's clipped objective and the gradient weights of its four sign-by-side
+  cases, including the tie on the edge of the band
+- 'Measure REINFORCE, RLOO and clipped PPO over ten seeds against the exact KL-regularised optimum: proxy
+  reward, gold reward, KL from the reference and share of reward-hacked outputs'
+- Measure how the KL coefficient trades proxy reward, gold reward and hacked outputs, and where the gold
+  reward peaks while the proxy reward keeps rising
+before_you_start:
+  assumed:
+  - 'write numpy code with 2-D and 3-D arrays: index rows with integer arrays, sum or average along an
+    axis, and build a boolean mask'
+  - say what a softmax turns a row of logits into, how to draw a sample from it, and what the log of a
+    probability is
+  - say what the expected value of a random quantity is and what its variance measures
+  - differentiate a sum of logarithms with the chain rule
+  resources:
+  - title: 'Spinning Up in Deep RL: Part 3, Intro to Policy Optimization'
+    by: OpenAI (Joshua Achiam)
+    url: https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html
+    kind: free
+    why: derives the simplest policy gradient, the expected grad-log-prob lemma and why a baseline leaves
+      the gradient unchanged in expectation, the ideas of exercises 2 and 3
+  - title: Policy Gradient Algorithms
+    by: Lilian Weng
+    url: https://lilianweng.github.io/posts/2018-04-08-policy-gradient/
+    kind: free
+    why: walks from REINFORCE and baselines to advantages and PPO's clipped objective, the same path as
+      sections 4 to 9
+  - title: Proximal Policy Optimization Algorithms
+    by: Schulman et al. (arXiv 1707.06347)
+    url: https://arxiv.org/abs/1707.06347
+    kind: free
+    why: section 3 defines the clipped surrogate objective that exercises 7 and 8 implement and says which
+      cases the minimum clips
+  - title: Training language models to follow instructions with human feedback
+    by: Ouyang et al. (arXiv 2203.02155)
+    url: https://arxiv.org/abs/2203.02155
+    kind: free
+    why: section 3.5 is the PPO stage with a per-token KL penalty from the supervised model, the pipeline
+      this lesson shrinks to a toy
+  - title: Scaling Laws for Reward Model Overoptimization
+    by: Gao et al. (arXiv 2210.10760)
+    url: https://arxiv.org/abs/2210.10760
+    kind: free
+    why: the gold-reward and proxy-reward design, and the KL coefficient, behind section 11's sweep
+datasets:
+- name: T04-L09 synthetic steering task (a table-of-logits policy over four-word sequences, a planted
+    over-scored word, ten fixed seeds)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 118
+status: reviewed
+measured_seconds: 3.0
+measured_peak_mib: 40

@@ -1,0 +1,208 @@
+claims:
+- id: spec-revision
+  claim: As of the access date the Agent Skills specification page carries no version number; its revision
+    is identified by the last commit that changed docs/specification.mdx in the project's repository (217be54,
+    4 August 2026). The lesson is written against that revision.
+  where: lesson.py sections 1 and 11
+  source_url: https://github.com/agentskills/agentskills/commits/main/docs/specification.mdx
+  source_title: 'Agent Skills repository: commits to docs/specification.mdx'
+  quote: Clarify `metadata` in the frontmatter overview
+  quote_context: The message of the latest commit to docs/specification.mdx on the access date (author
+    date 2026-08-04T22:52:17Z, read through the GitHub commits API)
+  accessed: '2026-11-21'
+- id: spec-name-length
+  claim: As of the access date the specification limits a skill name to 1 to 64 characters.
+  where: exercise 2, rule name-length
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must be 1-64 characters
+  quote_context: The name field's list of rules
+  accessed: '2026-11-21'
+- id: spec-name-charset
+  claim: As of the access date the specification allows only unicode lowercase alphanumeric characters
+    (a-z, 0-9) and hyphens in a name. The lesson narrows this to ASCII a-z, 0-9 and hyphen and says so.
+  where: exercise 2, rule name-charset; section 7
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: May only contain unicode lowercase alphanumeric characters (`a-z`, `0-9`) and hyphens (`-`)
+  quote_context: The name field's list of rules
+  accessed: '2026-11-21'
+- id: spec-name-edge-hyphen
+  claim: As of the access date the specification forbids a name that starts or ends with a hyphen.
+  where: exercise 2, rule name-edge-hyphen
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must not start or end with a hyphen (`-`)
+  quote_context: The name field's list of rules
+  accessed: '2026-11-21'
+- id: spec-name-double-hyphen
+  claim: As of the access date the specification forbids consecutive hyphens in a name.
+  where: exercise 2, rule name-double-hyphen
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must not contain consecutive hyphens (`--`)
+  quote_context: The name field's list of rules
+  accessed: '2026-11-21'
+- id: spec-name-dir
+  claim: As of the access date the specification requires the name to match the parent directory name.
+  where: exercise 2, rule name-dir
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must match the parent directory name
+  quote_context: The name field's list of rules
+  accessed: '2026-11-21'
+- id: spec-description-length
+  claim: As of the access date the specification limits a description to 1 to 1024 characters (non-empty).
+  where: exercise 2, rules description-empty and description-length
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must be 1-1024 characters
+  quote_context: The description field's list of rules
+  accessed: '2026-11-21'
+- id: spec-compatibility-length
+  claim: As of the access date the specification limits compatibility to 1 to 500 characters when provided.
+  where: exercise 2, rule compatibility-length
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Must be 1-500 characters if provided
+  quote_context: The compatibility field's list of rules
+  accessed: '2026-11-21'
+- id: spec-metadata-map
+  claim: As of the access date the specification defines metadata as a map from string keys to string
+    values.
+  where: exercise 2, rule metadata-type
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: A map from string keys to string values
+  quote_context: The metadata field's list of rules
+  accessed: '2026-11-21'
+- id: spec-allowed-tools
+  claim: As of the access date the specification defines allowed-tools as a space-separated string.
+  where: exercise 2, rule allowed-tools-type
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: A space-separated string of tools that are pre-approved to run
+  quote_context: The allowed-tools field's list of rules
+  accessed: '2026-11-21'
+- id: spec-disclosure-tiers
+  claim: 'As of the access date the specification describes three tiers of progressive disclosure: metadata
+    for all skills at startup, the full body when a skill is activated, resources only when required.'
+  where: exercise 3 and section 5
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: The full `SKILL.md` body is loaded when the skill is activated
+  quote_context: The progressive disclosure list
+  accessed: '2026-11-21'
+- id: spec-resources-on-demand
+  claim: As of the access date the specification says resource files are loaded only when required.
+  where: exercise 3 (reads need an activated skill)
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Files (e.g. those in `scripts/`, `references/`, or `assets/`) are loaded only when required
+  quote_context: The progressive disclosure list
+  accessed: '2026-11-21'
+- id: spec-body-lines
+  claim: As of the access date the specification recommends keeping the main SKILL.md under 500 lines.
+  where: exercise 2, lint_body
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: Keep your main `SKILL.md` under 500 lines.
+  quote_context: Progressive disclosure section
+  accessed: '2026-11-21'
+- id: guide-catalog-cost
+  claim: As of the access date the client-implementation guide puts the cost of a skill's catalog entry
+    at roughly 50 to 100 tokens (in a real tokenizer; this lesson counts a proxy).
+  where: section 7, beside the printed catalog-entry sizes
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: Each skill adds roughly 50-100 tokens to the catalog.
+  quote_context: Step 3, building the skill catalog
+  accessed: '2026-11-21'
+- id: guide-lenient
+  claim: As of the access date the guide tells clients to warn about a name that does not match its directory,
+    and still load the skill; the specification's rule is stricter.
+  where: exercise 2, self-check 3
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: Name doesn't match the parent directory name → warn, load anyway
+  quote_context: Lenient validation
+  accessed: '2026-11-21'
+- id: guide-colon
+  claim: As of the access date the guide says a value with an unquoted colon is technically invalid YAML
+    and suggests that clients consider a fallback that accepts it (it does not tell clients they must).
+  where: exercise 1, rule 5
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: Consider a fallback that wraps such values in quotes or converts them to YAML block scalars before
+    retrying.
+  quote_context: 'The advice under the heading on malformed YAML, after the example description: Use this
+    skill when: the user asks about PDFs'
+  accessed: '2026-11-21'
+- id: guide-model-judgement
+  claim: As of the access date the guide says most implementations rely on the model's own judgment, not
+    keyword matching, to decide that a skill applies; this lesson's selector is a keyword toy for that
+    reason.
+  where: exercise 4, section 7
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: Most implementations rely on the model's own judgment as the activation mechanism, rather than
+    implementing harness-side trigger matching or keyword detection.
+  quote_context: Step 4, activating skills
+  accessed: '2026-11-21'
+- id: validator-fields
+  claim: As of the access date the reference validator accepts exactly six front-matter fields (name,
+    description, license, allowed-tools, metadata, compatibility) and reports any other as unexpected.
+    The lesson's unknown-field rule follows it.
+  where: exercise 2, rule unknown-field
+  source_url: https://github.com/agentskills/agentskills/blob/main/skills-ref/src/skills_ref/validator.py
+  source_title: skills-ref validator.py
+  quote: '# Allowed frontmatter fields per Agent Skills Spec'
+  quote_context: The comment above the ALLOWED_FIELDS set
+  accessed: '2026-11-21'
+- id: validator-name-unicode
+  claim: As of the access date the reference validator accepts any letter or digit that Python's str.isalnum
+    accepts in a name, wider than this lesson's ASCII rule.
+  where: exercise 2 and section 7
+  source_url: https://github.com/agentskills/agentskills/blob/main/skills-ref/src/skills_ref/validator.py
+  source_title: skills-ref validator.py
+  quote: 'if not all(c.isalnum() or c == "-" for c in name):'
+  quote_context: The name check in _validate_name
+  accessed: '2026-11-21'
+- id: spec-body-tokens
+  claim: As of the access date the specification recommends fewer than 5000 tokens for a skill's instructions
+    (the body); the lesson reads this strictly and counts its own token proxy.
+  where: exercise 2, lint_body
+  source_url: https://agentskills.io/specification
+  source_title: Agent Skills specification
+  quote: < 5000 tokens recommended
+  quote_context: The second item of the progressive disclosure list
+  accessed: '2026-11-21'
+- id: guide-body-trimmed
+  claim: As of the access date the client-implementation guide tells clients to take everything after
+    the closing --- of a skill file, trimmed, as the body. This lesson's parser keeps the body exactly
+    as written, so that line counts are exact, and says so.
+  where: exercise 1, rule 7
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: Everything after the closing `---`, trimmed, is the skill's body content.
+  quote_context: Step 3 of the frontmatter extraction list
+  accessed: '2026-11-21'
+- id: guide-catalog-location
+  claim: As of the access date the guide has a client's catalog entry carry the skill's name, its description
+    and optionally the path of its SKILL.md (location), in whatever structured format suits the client;
+    this lesson's catalog leaves the location out.
+  where: exercise 3, the text on catalog
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: include `name`, `description`, and optionally `location` (the path to the `SKILL.md` file)
+  quote_context: Building the skill catalog
+  accessed: '2026-11-21'
+- id: guide-compaction
+  claim: As of the access date the guide tells a client that prunes or summarises older messages to exempt
+    skill content from that pruning.
+  where: section 9, what this lesson does not cover
+  source_url: https://agentskills.io/client-implementation/adding-skills-support
+  source_title: How to add skills support to your agent
+  quote: exempt skill content from pruning
+  quote_context: The heading Protect skill content from context compaction, bold text of its first sentence
+  accessed: '2026-11-21'

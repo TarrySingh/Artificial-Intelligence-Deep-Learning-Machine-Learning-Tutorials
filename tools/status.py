@@ -47,6 +47,7 @@ def public(d: Path) -> bool:
 
 
 HEADING = re.compile(r"^## (?:Module )?(\d+)(?:\.|\s+—)\s+(.+?)\s*$", re.M)
+LESSON_LINE = re.compile(r"^\*\*Lesson:\*\* `lessons/([^/`]+)/?`", re.M)
 STATUS_SUFFIX = re.compile(r"\s*(?:—\s*)?(?:\*\*BUILT\*\*|\*\(?specified\)?\*|\*specified\*)\s*$")
 LESSON_GLOBS = ("lessons/*/", "flagships/*/lessons/*/", "programmes/*/lessons/*/")
 SERVICES = (("colab", "Colab"), ("kaggle", "Kaggle"), ("binder", "Binder"), ("codespaces", "Codespaces"))
@@ -303,10 +304,22 @@ def area_status(a: dict) -> tuple:
 
 def programme_rows(prog: Path) -> list:
     text = (prog / "MODULES.md").read_text()
-    lessons = {int(m.group(1)): p for p in (prog / "lessons").glob("*/")
-               if (m := re.match(r"P\d\d-L(\d\d)", p.name)) and (p / "meta.yaml").exists() and public(p)}
+    present = {p.name: p for p in (prog / "lessons").glob("*/") if (p / "meta.yaml").exists() and public(p)}
+    # A module section may name its lesson ("**Lesson:** `lessons/<dir>/`"). That line wins, because a
+    # lesson's number need not be its module's number: a programme-level lesson (one that maps to no
+    # module) takes a number between modules. Sections without the line match by lesson number, as before.
+    heads = list(HEADING.finditer(text))
+    named = {}
+    for i, m in enumerate(heads):
+        section = text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        if (x := LESSON_LINE.search(section)) and x.group(1) in present:
+            named[int(m.group(1))] = present[x.group(1)]
+    claimed = {p.name for p in named.values()}
+    lessons = {int(m.group(1)): p for name, p in present.items()
+               if (m := re.match(r"P\d\d-L(\d\d)", name)) and name not in claimed}
+    lessons.update(named)
     rows = []
-    for m in HEADING.finditer(text):
+    for m in heads:
         n = int(m.group(1))
         title = STATUS_SUFFIX.sub("", m.group(2))
         title = re.split(r"\s+—\s+", title, maxsplit=1)[0].strip()

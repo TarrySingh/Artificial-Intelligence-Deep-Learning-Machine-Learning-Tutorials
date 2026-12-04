@@ -1,0 +1,62 @@
+id: T08-L05-text-to-sql-you-can-trust
+title: 'Build the safety and scoring layer of a text-to-SQL system: an allow-list authorizer, an outcome-classifying
+  executor, execution-based result matching and an abstaining vote, and measure what each catches'
+track: T08
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L01-agent-loop-from-scratch
+objectives:
+- Write an allow-list authorizer for sqlite3 and an executor that classifies every outcome as ok, blocked
+  or error
+- Compare two query results as a multiset of rows with a stated rounding rule, and explain what execution
+  accuracy can still miss
+- Choose among executed samples by agreement and abstain below an exact threshold
+- Measure how accuracy, silently wrong answers and abstentions trade off, and which mistakes no voting
+  rule can see
+before_you_start:
+  assumed:
+  - write Python functions with try/except, and compare lists of tuples
+  - read a SQL SELECT with JOIN, WHERE, GROUP BY and ORDER BY, and say what it returns
+  - use collections.Counter or a dict to count how often each item occurs, and fractions.Fraction for
+    exact comparisons
+  resources:
+  - title: 'sqlite3_set_authorizer: compile-time authorization callbacks'
+    by: SQLite documentation
+    url: https://www.sqlite.org/c3ref/set_authorizer.html
+    kind: free
+    why: the return codes, the fact that the callback runs while a statement is prepared and its stated
+      use for untrusted SQL, which exercise 1 implements
+  - title: Authorizer action codes
+    by: SQLite documentation
+    url: https://www.sqlite.org/c3ref/c_alter_table.html
+    kind: free
+    why: the list of integer codes the callback receives, from which exercise 1 picks the four it allows
+  - title: 'sqlite3: DB-API 2.0 interface for SQLite databases'
+    by: Python documentation
+    url: https://docs.python.org/3/library/sqlite3.html
+    kind: free
+    why: Connection.set_authorizer, Cursor.execute running one statement, and the exception classes that
+      exercise 2 sorts
+  - title: Semantic Evaluation for Text-to-SQL with Distilled Test Suites
+    by: Zhong, Yu and Klein (arXiv)
+    url: https://arxiv.org/abs/2010.02840
+    kind: free
+    why: why comparing text or one database's rows misjudges queries, the limit that section 4 measures
+      on a second database
+  - title: 'Spider: a large-scale human-labeled dataset for complex and cross-domain text-to-SQL'
+    by: Yu et al. (arXiv)
+    url: https://arxiv.org/abs/1809.08887
+    kind: free
+    why: the benchmark whose execution-accuracy idea exercise 3 scores with, and what a real text-to-SQL
+      benchmark looks like
+datasets:
+- name: T08-L05 synthetic database, questions and scripted translations (generated from a fixed seed)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 61
+status: reviewed
+measured_seconds: 0.8
+measured_peak_mib: 33
