@@ -1,0 +1,176 @@
+claims:
+- id: fp16-layout
+  claim: As of the access date NVIDIA's mixed-precision guide describes the IEEE 754 half-precision format
+    as 1 sign bit, 5 exponent bits and 10 fractional bits, with exponent bias 15. The lesson's fp16 spec
+    (5, 10, 15) copies this.
+  where: lesson.py section 1 (FORMATS)
+  source_url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+  source_title: 'NVIDIA: Training With Mixed Precision (Deep Learning Performance guide), section 2.1
+    Half Precision Format'
+  quote: 'IEEE 754 standard defines the following 16-bit half-precision floating point format: 1 sign
+    bit, 5 exponent bits, and 10 fractional bits. Exponent is encoded with 15 as the bias'
+  quote_context: 'The first two paragraphs of section 2.1, Half Precision Format: the first ends after
+    ''10 fractional bits.'' and the second begins ''Exponent is encoded with 15 as the bias'' (the quote
+    joins them)'
+  accessed: 2026-11-21
+- id: fp16-range
+  claim: As of the access date the guide gives the largest normal half-precision value as 65,504 and the
+    smallest subnormal as 2^-24. The lesson computes both from the bits and prints that the largest one
+    matches the stated value.
+  where: lesson.py section 1 (STATED_MAX) and its printed check
+  source_url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+  source_title: 'NVIDIA: Training With Mixed Precision (Deep Learning Performance guide), section 2.1'
+  quote: Maximum normalized 65,504 Minimum normalized 2-14 = ~6.10e-5 Minimum denormal 2-24 = ~5.96e-8
+  quote_context: The list of example magnitudes in section 2.1 (a table in the page, one line in a text
+    reader)
+  accessed: 2026-11-21
+- id: loss-scaling-need
+  claim: As of the access date the guide says that training some networks needs gradient values scaled
+    so that they do not become zeros in FP16, and that this is done by scaling the loss before the backward
+    pass.
+  where: lesson.py introduction, section 4
+  source_url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+  source_title: 'NVIDIA: Training With Mixed Precision (Deep Learning Performance guide), section 2.3.1
+    Loss Scaling To Preserve Small Gradient Magnitudes'
+  quote: successfully training some networks requires gradient value scaling to keep them from becoming
+    zeros in FP16.
+  quote_context: Opening of section 2.3.1, on loss scaling, referring to the previous section on gradient
+    histograms
+  accessed: 2026-11-21
+- id: static-scale-bound
+  claim: As of the access date the guide says a constant scale should be chosen so that its product with
+    the maximum absolute gradient value is below 65,504, the largest FP16 value. The lesson's common-mistakes
+    section states the same rule in words.
+  where: lesson.py sections 4 and 8
+  source_url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+  source_title: 'NVIDIA: Training With Mixed Precision (Deep Learning Performance guide), section 2.3.2
+    Choosing A Scaling Factor'
+  quote: Choose a value so that its product with the maximum absolute gradient value is below 65,504 (the
+    maximum value representable in FP16).
+  quote_context: The paragraph on a constant loss scaling factor in section 2.3.2
+  accessed: 2026-11-21
+- id: dynamic-scaling-rule
+  claim: As of the access date the guide describes dynamic loss scaling as starting with a large factor,
+    reconsidering it each iteration, increasing it when no overflow occurs for a chosen number of iterations,
+    and on an overflow skipping the weight update and decreasing it. Exercise 3 and `train_run` implement
+    this rule.
+  where: lesson.py section 4 and section 6
+  source_url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+  source_title: 'NVIDIA: Training With Mixed Precision (Deep Learning Performance guide), section 2.3.2
+    Choosing A Scaling Factor'
+  quote: If no overflow occurs for a chosen number of iterations N, then increase the scaling factor.
+    If an overflow occurs, skip the weight update and decrease the scaling factor.
+  quote_context: The basic idea of the automatic scheme, immediately after 'The basic idea is to start
+    with a large scaling factor and then reconsider it in each training iteration.'
+  accessed: 2026-11-21
+- id: pytorch-underflow
+  claim: As of the access date PyTorch's automatic mixed precision documentation says gradient values
+    with small magnitudes may not be representable in float16 and flush to zero (underflow), so the update
+    for the corresponding parameters is lost.
+  where: lesson.py introduction
+  source_url: https://docs.pytorch.org/docs/2.15/amp.html
+  source_title: 'PyTorch: Automatic Mixed Precision package, section Gradient Scaling (version 2.15 of
+    the documentation)'
+  quote: Gradient values with small magnitudes may not be representable in float16. These values will
+    flush to zero (“underflow”), so the update for the corresponding parameters will be lost.
+  quote_context: The paragraph of the 'Gradient Scaling' section of the page; its next sentence says gradient
+    scaling prevents the underflow
+  accessed: 2026-11-21
+- id: pytorch-gradscaler-defaults
+  claim: As of the access date the PyTorch documentation lists the GradScaler defaults as an initial scale
+    of 65536.0, a growth factor of 2.0, a back-off factor of 0.5 and a growth interval of 2000. The defaults
+    of this lesson's `update_scale` copy the three rules' numbers; `train_run` passes its own, shorter
+    interval explicitly.
+  where: lesson.py section 4 (the exercise text and the defaults of update_scale) and section 7
+  source_url: https://docs.pytorch.org/docs/2.15/amp.html
+  source_title: 'PyTorch: Automatic Mixed Precision package (torch.cuda.amp.GradScaler signature)'
+  quote: GradScaler(init_scale=65536.0, growth_factor=2.0, backoff_factor=0.5, growth_interval=2000, enabled=True)
+  quote_context: The class signature of torch.cuda.amp.GradScaler (the page says it is deprecated in favour
+    of torch.amp.GradScaler('cuda', ...), and the CPU variant has the same defaults)
+  accessed: 2026-11-21
+- id: bf16-layout
+  claim: As of the access date Google Cloud describes bfloat16 as one sign bit, eight exponent bits and
+    seven mantissa bits, with the dynamic range of FP32. The lesson's bf16 spec (8, 7, bias 127 as for
+    FP32) copies this.
+  where: lesson.py section 1 (FORMATS) and self-check 2
+  source_url: https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus
+  source_title: 'Google Cloud: BFloat16: The secret to high performance on Cloud TPUs'
+  quote: Bfloat16 is a custom 16-bit floating point format for machine learning that’s comprised of one
+    sign bit, eight exponent bits, and seven mantissa bits.
+  quote_context: Paragraph under the heading about the bfloat16 format; the next sentences say 'the dynamic
+    range of bfloat16 is identical to that of FP32'
+  accessed: 2026-11-21
+- id: e4m3-definition
+  claim: As of the access date the OCP 8-bit Floating Point Specification (OFP8) defines E4M3 as 1 sign
+    bit, 4 biased exponent bits, 3 mantissa bits and an exponent bias of 7.
+  where: lesson.py section 1 (FORMATS)
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'E4M3: An OFP8 format with 1 sign bit, 4 biased exponent bits, 3 mantissa bits, and an exponent
+    bias of 7.'
+  quote_context: Terms and definitions, page 10 of the PDF
+  accessed: 2026-12-03
+- id: e5m2-definition
+  claim: As of the access date OFP8 defines E5M2 as 1 sign bit, 5 biased exponent bits, 2 mantissa bits
+    and an exponent bias of 15.
+  where: lesson.py section 1 (FORMATS)
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'E5M2: An OFP8 format with 1 sign bit, 5 biased exponent bits, 2 mantissa bits, and an exponent
+    bias of 15.'
+  quote_context: Terms and definitions, page 10 of the PDF
+  accessed: 2026-12-03
+- id: e4m3-max-448
+  claim: As of the access date OFP8 gives the largest E4M3 magnitude as 448. The lesson computes it from
+    the bits (the top exponent field holds normal numbers except the all-ones mantissa) and prints that
+    it matches.
+  where: lesson.py section 1 (STATED_MAX)
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'max_E4M3: The maximum magnitude of a number in the E4M3 format. It has the value 448.'
+  quote_context: Terms and definitions, page 10 of the PDF
+  accessed: 2026-12-03
+- id: e5m2-max-57344
+  claim: As of the access date OFP8 gives the largest E5M2 magnitude as 57,344, which the lesson computes
+    from the bits and checks.
+  where: lesson.py section 1 (STATED_MAX)
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'max_E5M2: The maximum magnitude of a number in the E5M2 format. It has the value 57,344.'
+  quote_context: Terms and definitions, page 10 of the PDF
+  accessed: 2026-12-03
+- id: e4m3-no-infinity
+  claim: As of the access date OFP8 says E4M3 does not represent infinities and uses only two bit patterns
+    for NaN, while E5M2 represents infinities and NaNs. The lesson's `e4m3` spec turns an infinity into
+    NaN.
+  where: lesson.py section 1 and exercise 1
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: The E4M3 format does not represent infinities and uses only two bit patterns for NaN (a single
+    mantissa-exponent bit pattern but allowing both values of the sign bit)
+  quote_context: Section on the encodings, below the term definitions
+  accessed: 2026-12-03
+- id: ofp8-rounding
+  claim: As of the access date OFP8 requires round to nearest even for conversions, and requires both
+    a saturating and a non-saturating mode. The lesson implements round to nearest even and the non-saturating
+    mode.
+  where: lesson.py exercise 1 and section 7
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'Rounding mode: this specification requires implementation of round to nearest even mode.'
+  quote_context: 'Conversion section; the bullet before it reads ''Saturation mode: this specification
+    requires implementation of saturating and non-saturating modes.'''
+  accessed: 2026-12-03
+- id: ofp8-overflow-underflow
+  claim: As of the access date OFP8 says that in non-saturating mode a rounded magnitude above the maximum
+    gives a NaN for an E4M3 destination and an infinity for an E5M2 destination, that a magnitude below
+    the minimum subnormal gives a corresponding zero, and that the sign of the source is preserved except
+    where a NaN is produced.
+  where: lesson.py exercise 1
+  source_url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+  source_title: 'Open Compute Project: OCP 8-bit Floating Point Specification (OFP8), Revision 1.0'
+  quote: 'is below the minimum subnormal number magnitude: generate a corresponding zero.'
+  quote_context: 'Conversion section; the preceding bullets give ''E4M3 destination: generate a NaN''
+    and ''E5M2 destination: generate an infinity'' for a non-saturating overflow, and the paragraph after
+    says ''The sign bit of the source value is preserved except in the cases where a NaN is produced'''
+  accessed: 2026-12-03

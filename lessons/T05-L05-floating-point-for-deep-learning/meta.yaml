@@ -1,0 +1,63 @@
+id: T05-L05-floating-point-for-deep-learning
+title: Build a floating-point emulator for fp32, fp16, bf16 and 8-bit formats, a dynamic loss scaler and
+  an event counter, and measure what overflow, underflow and loss scaling do to a small network
+track: T05
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T00-L01-the-8gb-track
+objectives:
+- Implement round-to-nearest-even for a format given by its exponent bits, mantissa bits and bias, with
+  subnormals, overflow and underflow
+- Show swamping with a rounded running sum and the value at which it stops growing in each format
+- Implement a dynamic loss scaler that backs off on overflow and grows after a run of clean steps, and
+  count overflow, underflow and subnormal events
+- Measure, on a small network, which formats lose gradients to underflow and which scale settings reduce
+  the loss of gradients or stop the training
+before_you_start:
+  assumed:
+  - write a number in binary scientific notation, as a sign, a mantissa and a power of two
+  - use numpy arrays, boolean masks and elementwise functions without writing loops
+  - say what a gradient and a learning rate are in gradient descent on a loss
+  resources:
+  - title: Training With Mixed Precision
+    by: NVIDIA (Deep Learning Performance guide)
+    url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+    kind: free
+    why: sections 2.1 and 2.3 give the half-precision layout and range and the constant and dynamic loss-scaling
+      rules that exercise 3 implements
+  - title: Automatic Mixed Precision package (torch.amp)
+    by: PyTorch documentation
+    url: https://docs.pytorch.org/docs/stable/amp.html
+    kind: free
+    why: the gradient-scaling section says small float16 gradients flush to zero, and GradScaler's defaults
+      are the defaults of update_scale
+  - title: OCP 8-bit Floating Point Specification (OFP8)
+    by: Open Compute Project
+    url: https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1
+    kind: free
+    why: defines E4M3 and E5M2 and the rounding, overflow and underflow rules of a conversion that exercise
+      1 follows
+  - title: 'BFloat16: The secret to high performance on Cloud TPUs'
+    by: Google Cloud
+    url: https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus
+    kind: free
+    why: explains why bfloat16 keeps the exponent range of fp32 and spends fewer bits on the mantissa,
+      the trade that the training table shows
+  - title: What Every Computer Scientist Should Know About Floating-Point Arithmetic
+    by: David Goldberg (Oracle documentation copy)
+    url: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+    kind: free
+    why: the classic account of rounding, ties to even, subnormals and why a sum of many small terms loses
+      accuracy, the ideas of exercises 1 and 2
+datasets:
+- name: T05-L05 synthetic regression task (a seeded random teacher network with small outputs, 512 rows,
+    fixed seed)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 67
+status: reviewed
+measured_seconds: 2.8
+measured_peak_mib: 33
