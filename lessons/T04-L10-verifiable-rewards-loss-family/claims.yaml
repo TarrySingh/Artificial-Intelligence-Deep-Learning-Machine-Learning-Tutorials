@@ -1,0 +1,146 @@
+claims:
+- id: grpo-definition
+  claim: GRPO (Group Relative Policy Optimization) was introduced in DeepSeekMath as a variant of PPO.
+    The introduction and the sources list name it as the method whose loss family the lesson takes apart.
+  where: lesson.py introduction and sources list
+  source_url: https://arxiv.org/abs/2402.03300
+  source_title: Shao et al., DeepSeekMath, arXiv 2402.03300 (abstract page)
+  quote: we introduce Group Relative Policy Optimization (GRPO), a variant of Proximal Policy Optimization
+    (PPO), that enhances mathematical reasoning abilities while concurrently optimizing the memory usage
+    of PPO.
+  quote_context: the abstract, last sentence
+  accessed: 2026-12-04
+- id: drgrpo-length-bias
+  claim: The Dr. GRPO paper identifies an optimisation bias in GRPO that artificially lengthens responses,
+    especially incorrect ones. Section 3 and the self-check use this as the reason the per-sequence mean
+    is compared with a constant and a token-level normalisation.
+  where: lesson.py section 3 (the length bias, measured), section 12 and the self-check
+  source_url: https://arxiv.org/abs/2503.20783
+  source_title: 'Liu et al., Understanding R1-Zero-Like Training: A Critical Perspective, arXiv 2503.20783
+    (abstract page, version 2 of 6 October 2025; version 1 is of 26 March 2025)'
+  quote: we identify an optimization bias in Group Relative Policy Optimization (GRPO), which artificially
+    increases response length (especially for incorrect outputs) during training.
+  quote_context: the abstract
+  accessed: 2026-12-04
+- id: dapo-entropy-collapse
+  claim: DAPO's authors report that under naive PPO or GRPO the entropy of the policy decreases quickly
+    during training (entropy collapse) and propose Clip-Higher to address it. Section 11 measures the
+    entropy of the exact policy for variants with and without clip-higher; it does not assert that the
+    report holds in the toy world.
+  where: lesson.py section 11 and section 4's introduction of clip-higher
+  source_url: https://arxiv.org/html/2503.14476
+  source_title: 'Yu et al., DAPO: An Open-Source LLM Reinforcement Learning System at Scale, arXiv 2503.14476
+    (HTML rendering of version 2, 20 May 2025, section 3.1)'
+  quote: 'we observed the entropy collapse phenomenon: the entropy of the policy decreases quickly as
+    training progresses'
+  quote_context: 'section 3.1, Raise the Ceiling: Clip-Higher, first sentence'
+  accessed: 2026-12-04
+- id: dapo-clip-higher-bounds
+  claim: DAPO decouples the lower and upper clipping bounds and reports 0.2 and 0.28; the TRL documentation
+    names the same recommended value for its epsilon_high. Section 4 uses 0.28 as the upper bound of the
+    clip-higher variants.
+  where: lesson.py section 4 (what clip-higher changes) and section 9 (the variants)
+  source_url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+  source_title: Hugging Face TRL documentation, GRPO Trainer, GRPOConfig parameters (main branch)
+  quote: epsilon_high ( float , optional ) — Upper-bound epsilon value for clipping. If not specified,
+    it defaults to the same value as the lower-bound specified in argument epsilon . Paper DAPO recommends
+    0.28 .
+  quote_context: GRPOConfig parameter list
+  accessed: 2026-12-04
+- id: dapo-dynamic-sampling
+  claim: DAPO's dynamic sampling over-samples and filters out prompts whose accuracy is 0 or 1, and keeps
+    sampling until the batch is full of groups whose accuracy is neither 0 nor 1, so the sampling cost
+    per batch is dynamic. Section 6 and the trainer implement a bounded version (a cap on the groups drawn)
+    of this rule.
+  where: lesson.py section 6 (exercise 5) and section 9 (the trainer)
+  source_url: https://arxiv.org/html/2503.14476
+  source_title: 'Yu et al., DAPO, arXiv 2503.14476 (HTML rendering of version 2, section 3.2, The More
+    the Merrier: Dynamic Sampling)'
+  quote: Before training, we keep sampling until the batch is fully filled with samples whose accuracy
+    is neither 0 nor 1.
+  quote_context: section 3.2, after the sentence 'we propose to over-sample and filter out prompts with
+    the accuracy equal to 1 and 0'
+  accessed: 2026-12-04
+- id: dapo-dynamic-sampling-motivation
+  claim: DAPO ties entropy collapse to Clip-Higher only. It motivates Dynamic Sampling by the gradient-decreasing
+    problem of prompts whose accuracy is 1, and says Dynamic Sampling improves training efficiency and
+    stability. Section 11 states the two motivations separately and does not credit dynamic sampling with
+    a cure for entropy collapse.
+  where: lesson.py section 11 (first paragraph)
+  source_url: https://arxiv.org/html/2503.14476
+  source_title: 'Yu et al., DAPO, arXiv 2503.14476 (HTML rendering of version 2, section 1 and section
+    3.2, The More the Merrier: Dynamic Sampling)'
+  quote: Existing RL algorithm suffers from the gradient-decreasing problem when some prompts have accuracy
+    equal to 1.
+  quote_context: section 3.2, first sentence; section 1 lists Clip-Higher as the technique that avoids
+    entropy collapse and Dynamic Sampling as the one that improves training efficiency and stability
+  accessed: 2026-12-04
+- id: dapo-token-level-loss
+  claim: The original GRPO loss averages by token within each sample and then across samples, so each
+    sample has equal weight; DAPO argues that this is a problem for long sequences and replaces it by
+    a token-level loss. Section 3 builds the per-sequence and token-level weights and measures the difference.
+  where: lesson.py section 3 (exercise 2) and section 12
+  source_url: https://arxiv.org/html/2503.14476
+  source_title: 'Yu et al., DAPO, arXiv 2503.14476 (HTML rendering of version 2, section 3.3, Rebalancing
+    Act: Token-Level Policy Gradient Loss)'
+  quote: The original GRPO algorithm employs a sample-level loss calculation, which involves first averaging
+    the losses by token within each sample and then aggregating the losses across samples.
+  quote_context: section 3.3, first sentence
+  accessed: 2026-12-04
+- id: dapo-keeps-std
+  claim: 'DAPO''s advantage (its equation 9) is the group-normalised reward: the reward minus the group
+    mean, divided by the group standard deviation. The lesson''s "DAPO-style" variant therefore keeps
+    the division by the standard deviation.'
+  where: lesson.py section 9 (what 'DAPO-style' means here)
+  source_url: https://arxiv.org/html/2503.14476
+  source_title: Yu et al., DAPO, arXiv 2503.14476 (HTML rendering of version 2, section 3, equation 9;
+    the quote is the LaTeX of the page's own formula)
+  quote: \hat{A}_{i,t}=\frac{R_{i}-\text{mean}(\{R_{i}\}_{i=1}^{G})}{\text{std}(\{R_{i}\}_{i=1}^{G})}
+  quote_context: the advantage defined under the objective of equation 9
+  accessed: 2026-12-04
+- id: trl-loss-type-default
+  claim: As of 4 December 2026 the TRL GRPOConfig has loss_type defaulting to "dapo" (token-level losses
+    normalised by the number of active tokens in the global accumulated batch), with "grpo" (normalise
+    by sequence length, not recommended because of length bias) and "dr_grpo" (a global constant equal
+    to max_completion_length) as other values. Section 12 states this and section 3 names the three weights
+    after it.
+  where: lesson.py section 3 and section 12
+  source_url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+  source_title: Hugging Face TRL documentation, GRPO Trainer, GRPOConfig parameters (main branch)
+  quote: loss_type ( str , optional , defaults to "dapo" ) — Specifies the loss formulation to use.
+  quote_context: GRPOConfig parameter list; the same entry lists the values grpo, dr_grpo and dapo
+  accessed: 2026-12-04
+- id: trl-dr-grpo-constant
+  claim: In TRL's dr_grpo loss the normalising constant is recommended to be the maximum completion length.
+    In the lesson the constant is lmax, the longest response (end token included).
+  where: lesson.py section 3 (exercise 2, the constant normalisation)
+  source_url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+  source_title: Hugging Face TRL documentation, GRPO Trainer, section Loss Types (main branch)
+  quote: This constant is recommended to be the maximum completion length.
+  quote_context: the Dr. GRPO formulation under Loss Types
+  accessed: 2026-12-04
+- id: trl-scale-rewards-default
+  claim: As of 4 December 2026 the TRL default scales rewards by the standard deviation within each group,
+    and the Dr. GRPO paper recommends not scaling, as scaling by the standard deviation introduces a question-level
+    difficulty bias. The lesson's "per-sequence, no std" and "Dr. GRPO" variants turn the scaling off,
+    the others keep it.
+  where: lesson.py section 9 and section 12
+  source_url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+  source_title: Hugging Face TRL documentation, GRPO Trainer, GRPOConfig parameters (main branch)
+  quote: 'True or "group" (default): rewards are scaled by the standard deviation within each group, ensuring
+    unit variance within a group.'
+  quote_context: the scale_rewards entry
+  accessed: 2026-12-04
+- id: trl-loss-types-out-of-scope
+  claim: As of 4 December 2026 the TRL documentation also documents a soft-gated loss (sapo) in place
+    of hard clipping and lists further loss types (cispo, vespo), and its importance_sampling_level option
+    offers sequence-level ratios, with the GSPO paper cited for it. Section 12 says the lesson builds
+    none of them.
+  where: lesson.py section 12 (out of scope, by choice)
+  source_url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+  source_title: Hugging Face TRL documentation, GRPO Trainer, Loss Types and GRPOConfig parameters (main
+    branch)
+  quote: Alternatively, in the SAPO paper , the Qwen team proposes replacing the “hard” clipping mechanism
+    of GRPO with a smooth, temperature-controlled soft gating mechanism.
+  quote_context: Loss Types, after the Dr. GRPO formulation
+  accessed: 2026-12-04

@@ -1,0 +1,74 @@
+id: T04-L10-verifiable-rewards-loss-family
+title: 'Take the GRPO loss family apart on a policy you can enumerate: write per-token log-probabilities,
+  three token-weight normalisations, an asymmetric clipped gradient weight and its clipped shares, dynamic
+  sampling''s refill rule, an exact entropy and the false-pass rate of a flawed verifier, then measure
+  six loss variants over ten seeds'
+summary: Build the seven pieces that tell GRPO, Dr. GRPO and DAPO-style losses apart, and measure what
+  each choice does to a planted reward hack, to entropy and to the cost of sampling.
+track: T04
+flagship: ''
+tier: cpu8
+budget_seconds: 120
+language: python
+prerequisites:
+- T04-L01-grpo-from-scratch
+- T04-L06-dpo-from-scratch
+objectives:
+- Implement the per-token log-probabilities of padded, variable-length responses and the three token-weight
+  normalisations (per-sequence mean, constant, token-level), and measure how much of the gradient long
+  wrong responses carry under each
+- Implement an asymmetric clipped-ratio gradient weight and the share of tokens clipped at each bound
+- Implement the refill rule of dynamic sampling, with a cap, and measure what it costs in groups drawn
+  and how often the cap bites
+- Implement the exact entropy of a policy and the false-pass rate of a flawed verifier against a strict
+  one
+- Measure six loss variants over ten seeds, with standard errors, on flawed pass rate, strict pass rate,
+  response length, entropy and false-pass rate
+before_you_start:
+  assumed:
+  - read a softmax over logits and its log-probabilities, and say why the gradient of log pi(token) with
+    respect to the logits is the one-hot vector minus the probabilities
+  - 'use numpy fancy indexing: pick elements with index arrays that broadcast, build a boolean mask, and
+    take a mean or a sum along an axis'
+  - 'recall what GRPO does with a group of responses to one prompt: score each against the group mean,
+    then take a clipped policy-gradient step (T04-L01)'
+  resources:
+  - title: 'DAPO: An Open-Source LLM Reinforcement Learning System at Scale'
+    by: Yu et al. (arXiv 2503.14476)
+    url: https://arxiv.org/abs/2503.14476
+    kind: free
+    why: section 3 defines clip-higher, dynamic sampling and the token-level loss that exercises 2 to
+      5 build, and reports the entropy collapse that section 11 measures
+  - title: 'Understanding R1-Zero-Like Training: A Critical Perspective'
+    by: Liu et al. (arXiv 2503.20783)
+    url: https://arxiv.org/abs/2503.20783
+    kind: free
+    why: names the length and difficulty biases of GRPO's normalisations and proposes the constant-denominator
+      form that exercise 2's constant mode is
+  - title: 'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'
+    by: Shao et al. (arXiv 2402.03300)
+    url: https://arxiv.org/abs/2402.03300
+    kind: free
+    why: the paper that introduced GRPO, the group-relative advantage and clipped surrogate this lesson
+      starts from
+  - title: GRPO Trainer
+    by: Hugging Face TRL documentation
+    url: https://huggingface.co/docs/trl/main/en/grpo_trainer
+    kind: free
+    why: lists the loss_type options, the scale_rewards switch and epsilon_high that the six variants
+      of section 9 are named against
+  - title: 'NumPy: the absolute basics for beginners'
+    by: The NumPy project
+    url: https://numpy.org/doc/stable/user/absolute_beginners.html
+    kind: free
+    why: boolean masks, broadcasting and fancy indexing, the numpy operations every exercise here is written
+      in
+datasets:
+- name: T04-L10 synthetic world (a table-of-logits policy over six tokens, an exactly enumerated response
+    space, a planted flawed verifier, ten fixed seeds)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 168
+status: reviewed
+measured_seconds: 6.2
+measured_peak_mib: 48
