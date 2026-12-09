@@ -1,0 +1,77 @@
+claims:
+- id: bh-controls-fdr
+  claim: Benjamini-Hochberg step-up selection controls the expected proportion of falsely rejected hypotheses,
+    with a proof for independent test statistics.
+  where: lesson.py section 4 (exercise 2)
+  source_url: https://api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x
+  source_title: 'Benjamini Y, Hochberg Y. Controlling the False Discovery Rate: A Practical and Powerful
+    Approach to Multiple Testing. J R Stat Soc B 1995;57(1):289-300. DOI 10.1111/j.2517-6161.1995.tb02031.x;
+    abstract read from the Crossref record of the DOI'
+  quote: It calls for controlling the expected proportion of falsely rejected hypotheses
+  quote_context: the summary; it goes on that a simple sequential Bonferroni-type procedure is proved
+    to control the false discovery rate for independent test statistics. The features of this lesson are
+    not independent (donors and plates link them), so the lesson uses the rule as a stated procedure and
+    does not claim its proof covers these worlds.
+  accessed: 2026-11-21
+- id: phipson-smyth-never-zero
+  claim: permutation p-values need the plus-one correction.
+  where: lesson.py section 5 (exercise 3)
+  source_url: https://arxiv.org/abs/1603.05766
+  source_title: 'Phipson B, Smyth GK. Permutation p-values should never be zero: calculating exact p-values
+    when permutations are randomly drawn. Stat Appl Genet Mol Biol 2010;9:Article 39 (arXiv 1603.05766),
+    abstract read on arXiv'
+  quote: understated by about 1/m, where m is the number of permutations
+  quote_context: the abstract, on permutation p-values published in the genomic literature; the lesson
+    adds one to the count and one to the number of shuffles
+  accessed: 2026-11-21
+- id: leek-batch-effects-outcome
+  claim: a batch effect correlated with the outcome leads to incorrect conclusions.
+  where: lesson.py section 1 and section 6
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20838408%20AND%20SRC:MED&resultType=core&format=json
+  source_title: Leek JT, et al. Tackling the widespread and critical impact of batch effects in high-throughput
+    data. Nat Rev Genet 2010;11(10):733-739. PubMed 20838408, PMC3880143, abstract read through Europe
+    PMC
+  quote: This becomes a major problem when batch effects are correlated with an outcome of interest and
+    lead to incorrect conclusions.
+  quote_context: the abstract
+  accessed: 2026-11-21
+- id: lazic-pseudoreplication
+  claim: samples of one donor are not independent observations.
+  where: lesson.py section 3 (exercise 1)
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20074371%20AND%20SRC:MED&resultType=core&format=json
+  source_title: 'Lazic SE. The problem of pseudoreplication in neuroscientific studies: is it affecting
+    your analysis? BMC Neurosci 2010;11:5. PubMed 20074371, PMC2817684, abstract read through Europe PMC'
+  quote: Pseudoreplication occurs when observations are not statistically independent, but treated as
+    if they are.
+  quote_context: the abstract, which names multiple observations on the same subjects as one way it arises
+  accessed: 2026-11-21
+- id: mofa-technical-and-biological-factors
+  claim: a factor model of several layers captures biological and technical sources of variability.
+  where: lesson.py section 8 (exercise 6)
+  source_url: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29925568%20AND%20SRC:MED&resultType=core&format=json
+  source_title: Argelaguet R, et al. Multi-Omics Factor Analysis. Mol Syst Biol 2018;14(6):e8124. PubMed
+    29925568, PMC6010767, abstract read through Europe PMC
+  quote: MOFA infers a set of (hidden) factors that capture biological and technical sources of variability.
+  quote_context: the abstract; the lesson carries the plain factor model of P07-L04, not MOFA
+  accessed: 2026-11-21
+- id: pride-pxd000001-licence-field
+  claim: the licence field of the PRIDE record PXD000001, as in the programme dataset ledger (a dated
+    fact named by the queue entry).
+  where: lesson.py title cell; programme README ledger
+  source_url: https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD000001
+  source_title: PRIDE Archive web service, project record PXD000001 (JSON), read again on 2026-11-21 for
+    this lesson
+  quote: '"license" : "EBI terms of use"'
+  quote_context: a field of the JSON record; the README ledger row (read 2026-09-29) says the same
+  accessed: 2026-11-21
+- id: metabolights-mtbls1-licence-field
+  claim: the licence field of the MetaboLights record MTBLS1, as in the programme dataset ledger (a dated
+    fact named by the queue entry).
+  where: lesson.py title cell; programme README ledger
+  source_url: https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS1
+  source_title: MetaboLights web service, study record MTBLS1 (JSON), read again on 2026-11-21 for this
+    lesson
+  quote: '"datasetLicense": "EMBL-EBI Terms of Use"'
+  quote_context: 'a field of the JSON record, next to "datasetLicenseUrl": "https://www.ebi.ac.uk/about/terms-of-use/";
+    the README ledger row (read 2026-09-29) says the same'
+  accessed: 2026-11-21

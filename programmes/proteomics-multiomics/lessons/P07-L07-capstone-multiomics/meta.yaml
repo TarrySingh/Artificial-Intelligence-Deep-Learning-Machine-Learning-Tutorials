@@ -1,0 +1,85 @@
+id: P07-L07-capstone-multiomics
+title: Build the last stretch of a multiomics study (collapse to real donors after a leakage audit, Benjamini-Hochberg
+  selection, a plate-preserving permutation control, a batch-swapped contrast among controls, the shortlist
+  rule, factor labels, and a report gate that refuses uncomputed numbers) and measure how many planted
+  biomarkers survive the negative controls
+track: T15
+programme: proteomics-multiomics
+flagship: null
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- P07-L01-search-engine-and-fdr
+- P07-L02-imputation-and-batch-effects
+- P07-L03-metabolomics-from-peaks
+- P07-L04-factor-models-two-omics
+- P07-L05-leakage-harness
+- P07-L06-proteogenomics
+objectives:
+- Implement the collapse of samples to one mean profile per real donor, and a Benjamini-Hochberg selection,
+  so that a feature list is built from independent units at a stated false discovery rate
+- Implement a permutation p-value measured from the centre of a null that keeps the plate structure of
+  the labels, and a batch-swapped contrast among controls, and combine them in a shortlist rule
+- Implement a labelling of factors as technical, disease-related, other or switched off, from their plate
+  R-squared among controls and their correlation with the outcome
+- Implement a gate that lists every number in a generated report that is not one of the figures the run
+  computed
+- Measure, over six simulated cohorts with an answer key, how many features pass at each stage, how many
+  survivors were planted, and which artefacts each control removes and which it cannot see
+before_you_start:
+  assumed:
+  - run a two-group test for every feature of a table and read a p-value, as P07-L02 and P07-L05 do
+  - say what a batch effect is and why a plate that sorts cases from controls is a problem, as P07-L05
+    builds
+  - describe what a factor model returns (donor-level factors with a weight for every feature), as P07-L04
+    builds
+  - index numpy arrays with boolean masks and use np.unique, np.argsort and reductions along an axis
+  resources:
+  - title: Tackling the widespread and critical impact of batch effects in high-throughput data
+    by: Leek and colleagues (Nature Reviews Genetics 2010, PubMed Central)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3880143/
+    kind: free
+    why: why a batch effect correlated with the outcome leads to wrong conclusions, which is the reason
+      for both negative controls
+  - title: 'Permutation p-values should never be zero: calculating exact p-values when permutations are
+      randomly drawn'
+    by: Phipson and Smyth (Statistical Applications in Genetics and Molecular Biology 2010, arXiv)
+    url: https://arxiv.org/abs/1603.05766
+    kind: free
+    why: the plus-one rule in exercise 3, and why a permutation null is an exact discrete null and not
+      an estimate of a tail
+  - title: Statistical significance for genomewide studies
+    by: Storey and Tibshirani (Proceedings of the National Academy of Sciences 2003, PubMed Central)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC170937/
+    kind: free
+    why: testing thousands of features and controlling the false discovery rate, the idea behind exercise
+      2
+  - title: 'The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis?'
+    by: Lazic (BMC Neuroscience 2010, PubMed Central)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2817684/
+    kind: free
+    why: why several samples of one donor must not be counted as independent, which is exercise 1
+  - title: Multi-Omics Factor Analysis - a framework for unsupervised integration of multi-omics data
+      sets
+    by: Argelaguet and colleagues (Molecular Systems Biology 2018, PubMed Central)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6010767/
+    kind: free
+    why: factors that capture biological and technical variation across layers, the model whose factors
+      exercise 6 names
+datasets:
+- name: synthetic-matched-proteomics-metabolomics-cohort
+  kind: synthetic
+  description: 'six worlds, each a matched cohort of 100 donors (50 cases) and about 320 samples with
+    a 120-feature proteomics-style layer and a 60-feature metabolomics-style layer, eight donors registered
+    twice, protein plates confounded with the outcome, and four kinds of feature planted (true, plate-sensitive,
+    drift in controls on late plates, null) with an answer key, in lesson.py :: make_cohort(world) for
+    world 0 to 5, each ingredient drawn from np.random.default_rng([20261121, world, ingredient])'
+  generator: 'lesson.py :: make_cohort'
+  licence: not applicable - generated at run time by the lesson itself
+  url: ''
+  downloads: false
+points: 125
+status: reviewed
+measured_seconds: 3.2
+measured_peak_mib: 66

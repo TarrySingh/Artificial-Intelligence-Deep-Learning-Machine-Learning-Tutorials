@@ -230,7 +230,7 @@ claims:
       reagent lots and personnel differences, are a major problem when they are correlated with an
       outcome of interest, and lead to incorrect conclusions. This is the hazard modules 2 and 5
       are built around.
-    where: "MODULES.md — modules 2 and 5"
+    where: "MODULES.md — modules 2, 5 and 7"
     source_url: https://pubmed.ncbi.nlm.nih.gov/20838408/
     source_title: "Leek JT, Scharpf RB, Bravo HC, Simcha D, Langmead B, Johnson WE, Geman D, Baggerly K, Irizarry RA. Tackling the widespread and critical impact of batch effects in high-throughput data. Nat Rev Genet 2010;11(10):733-9. DOI 10.1038/nrg2825"
     quote: >-
