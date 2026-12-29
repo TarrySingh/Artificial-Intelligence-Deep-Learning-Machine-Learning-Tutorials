@@ -151,8 +151,8 @@ later intensity matrices, LC-MS scans, matched modalities and a cohort), declare
 `kind: synthetic` in `meta.yaml`, and says so in the first screen of the notebook. Nothing in a
 generated world is claimed to describe a real organism, instrument, cohort or search.
 
-Why not download the public data the catalogue names? Because the catalogue's first lab,
-reprocessing a public PRIDE DIA submission, means fetching raw instrument files. For scale: the
+Why not download public data? Because the first lab we planned, reprocessing a public PRIDE DIA
+submission, means fetching raw instrument files. For scale: the
 raw file of the archive's first submission, PXD000001, which is a single LC-MS run, is 220,475,548
 bytes in the archive's own file listing, and a study with more runs downloads more. A required
 path that needs a download is not a `cpu8`, no-network lesson. The other reason is the answer
@@ -178,7 +178,7 @@ reads "EBI terms of use", the MetaboLights record for MTBLS1 reads "EMBL-EBI Ter
 carries a revision comment about updating its data licence, EMBL-EBI says it adds no restriction
 beyond the data owner's, and the ProteomeXchange guidelines, dated 2019, describe a move towards
 CC0 as a minimum while the record's own field is the current statement. The same guidelines give
-CC0 as the default licence of MassIVE, the other public archive the catalogue names; no MassIVE
+CC0 as the default licence of MassIVE, the other public archive in our first design; no MassIVE
 dataset is used here, and one would enter through this ledger in the same way, its terms read from
 its own record on the day it is chosen. Sources for each are in [`claims.yaml`](claims.yaml).
 
@@ -196,8 +196,8 @@ own accession and date, before a real extract is.
 
 ## The modules
 
-Seven, from the catalogue's six modules and its capstone. [`MODULES.md`](MODULES.md) carries each
-lab, what the student measures, and where this programme departs from the catalogue's wording.
+Seven: six modules and a capstone. [`MODULES.md`](MODULES.md) carries each
+lab, what the student measures, and where it departs from our first design.
 
 1. **DIA and DDA fundamentals with open search engines**: a search engine, target-decoy error
    control and protein inference from scratch. *Built first.*

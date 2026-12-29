@@ -155,7 +155,7 @@ one checks itself the moment you run it.
    implemented yet, and a progress board ends the notebook, one line per exercise, marked
    ✅ passed, ❌ failed or ⏳ not started.
 3. **Fill in** an exercise and re-run its cell. Its check says whether you are right and, if not,
-   what the likely mistake is. Each exercise has two hints, the first on what to think about and
+   what the likely mistake is. Each exercise has two or three hints, the first on what to think about and
    the second on the approach; neither gives you the answer.
 4. **Read the board.** It shows which exercises pass. The worked solutions and the full rubric
    are not public.

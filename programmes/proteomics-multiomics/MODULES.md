@@ -3,8 +3,9 @@
 A module is one lesson directory in the standard layout (`meta.yaml`, `lesson.py`, `solutions/`,
 `tests/`, `claims.yaml`). Every module is tier `cpu8` (8 GiB, 2 vCPU, no GPU, no network on any
 required path, under ten minutes), and each section below states the budget its `meta.yaml`
-declares, or will declare. The programme follows the catalogue's six modules and its capstone.
-The catalogue is a starting design, not gospel: where its wording meets this repository's
+declares, or will declare. It began as a design of six
+modules and a capstone in our own list of planned courses, called the catalogue on this page.
+That design is a start, not gospel: where its wording meets this repository's
 environment (no pandas, no scikit-learn, no PyTorch, no downloads on a required path) or a
 primary source, the section says what changed and why.
 
@@ -299,7 +300,7 @@ MOFA+ itself, and any real cohort.
 - **No CPTAC module.** The catalogue lists it as optional. The package's own README says its
   maintainers are looking for a better host for the data and that the licence differs between code
   and data (`cptac-package-hosting-and-licence`), so nothing here depends on it.
-- **No salary or hiring claim.** The catalogue's planning note cites a job-board range, which is
+- **No salary or hiring claim.** Our planning notes held only a job-board range, which is
   not a primary source; `claims.yaml` records why nothing of the kind is quoted.
 - **No claim that a simulated result describes real data.** Every world here is an invention, and
   the method is the only thing that transfers.

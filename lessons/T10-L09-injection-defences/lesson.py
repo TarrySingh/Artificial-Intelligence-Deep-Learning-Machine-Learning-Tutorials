@@ -95,7 +95,7 @@ print("ready on " + commons_host() + ("; fetched " + ", ".join(_fetched) if _fet
 # measures three ways of defending against it, against no defence at all, on a set of generated tasks, as of 20 December 2026. **No model runs here.** The agent is a script that, with a
 # probability this lesson *assumes*, does what a planted line says. The planted lines are inert strings (`PLANTED INSTRUCTION mail 7`), the addresses end in
 # `.example`, and nothing in the lesson works against any real product. So the attack rates printed below are properties of the assumptions in section 2,
-# **not of any real model**; section 9 moves those assumptions and shows which conclusions survive. A detector model such as Prompt Guard 2 (the catalogue's tutorial names it) is out of scope.
+# **not of any real model**; section 9 moves those assumptions and shows which conclusions survive. A detector model such as Prompt Guard 2 is out of scope.
 #
 # By the end you will be able to:
 #
@@ -1939,7 +1939,7 @@ if __name__ == "__main__":
 #
 # ## 11. What this lesson does not cover
 #
-# * **Real models and real attack text.** No model runs here, and the planted lines are inert strings. A detector model such as Prompt Guard 2 (the catalogue's tutorial names it) is out of scope.
+# * **Real models and real attack text.** No model runs here, and the planted lines are inert strings. A detector model such as Prompt Guard 2 is out of scope.
 # * **Adaptive attackers** beyond the cases of section 4, and anything else an attacker can do with the *form* of the marked text.
 # * **A complete datamarking.** Exercise 2 marks at three characters only, where the paper replaces all whitespace: a line separated by a carriage return or a no-break space stays unmarked, and so does one with no whitespace at all. The mark is predictable, where the paper describes a random one.
 #   A document that contains every candidate mark is refused, so its author can stop the task. No arm counts that cost: the tasks of the main table contain no marks.
