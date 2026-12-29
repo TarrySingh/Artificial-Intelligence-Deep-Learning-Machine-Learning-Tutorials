@@ -487,23 +487,25 @@ def gates_region() -> str:
                          "must pass before it is marked built."])
 
 
+SITE = "https://learn.synapsa.realai.eu"
+
+
+def on_site(a: dict) -> str:
+    """The page of an area on the learning site, which builds its catalogue from these pages."""
+    return f"{SITE}/free/{a['anchor'] if a['kind'] == 'track' else a['folder'].split('/')[-1]}"
+
+
 def synapsa_region() -> str:
-    """The enrolment line, dated from calendar.yaml's `enrolment` (the owner sets it), never relative."""
-    import yaml
-    cal = yaml.safe_load((ROOT / "calendar.yaml").read_text()) if (ROOT / "calendar.yaml").exists() else {}
-    when = str((cal or {}).get("enrolment") or "").strip()
-    if when == "open":
-        state = "Enrolment is open."
-    elif re.fullmatch(r"\d{4}-\d{2}", when):
-        y, mo = when.split("-")
-        state = f"Enrolment opens in {MONTHS[int(mo) - 1]} {y}."
-    elif not when:
-        state = "Enrolment has not opened yet."
-    else:
-        raise SystemExit(f"REFUSING: calendar.yaml enrolment is {when!r}; write `open` or a month, YYYY-MM")
-    return gen("synapsa", ["Worked solutions, the full rubric with partial credit, and an official "
-                           "score come with free enrolment on [Synapsa](https://synapsa.realai.eu). "
-                           + state])
+    """The learning site. Its facts are the site's: check them there before changing a word."""
+    areas, _, _ = registry()
+    def pages(kinds: tuple) -> str:
+        return " · ".join(f"[{a['name']}]({on_site(a)})" for a in areas if a["kind"] in kinds)
+    return gen("synapsa", [
+        "The lessons in this repository need no Synapsa account. The same lessons are on the learning site, "
+        f"where you can [search them]({SITE}/free). An account there does not count "
+        "these lessons or give their worked solutions.", "",
+        f"- **Programmes on the site.** {pages(('programme', 'flagship'))}",
+        f"- **Tracks on the site.** {pages(('track',))}"])
 
 
 # --------------------------------------------------------------------------- lessons/README.md
@@ -537,8 +539,8 @@ def tracks_region() -> str:
         # the icon sits in the line below the heading, never in it: an image in a heading puts a
         # dash in its anchor, which every tile links to
         icon = picture(doc, ROOT / "brand" / "areas" / f"{a['id'].lower()}-icon-light.svg", "", 40, 40, "middle")
-        lines += ["", f"## {a['name']}", "", f"{icon} **{n} lesson{'s' if n != 1 else ''}**", "",
-                  a["pitch"], ""]
+        lines += ["", f"## {a['name']}", "", f"{icon} **{n} lesson{'s' if n != 1 else ''}** · "
+                  f"[on the learning site]({on_site(a)})", "", a["pitch"], ""]
         for d in a["lessons"]:
             lines += lesson_item(doc, card(d), "- ")
     return gen("tracks", lines)
@@ -560,7 +562,8 @@ def area_start_region(a: dict) -> str:
     phrase, start_title = area_status(a)
     s = dict(card(a["start_dir"]), title=start_title)
     facts = " · ".join([s["time"], s["language"], needs(doc, s)])
-    body = [f"**Start here: {link(doc, s)}** · {facts}", "", chips(doc, s, BIG), ""]
+    body = [f"**Start here: {link(doc, s)}** · {facts}", "", chips(doc, s, BIG), "",
+            f"The same lessons are [on the learning site]({on_site(a)}).", ""]
     if a["kind"] == "programme":
         rows = programme_rows(folder)
         lessons = {p.name: p for p in (folder / "lessons").glob("*/")}

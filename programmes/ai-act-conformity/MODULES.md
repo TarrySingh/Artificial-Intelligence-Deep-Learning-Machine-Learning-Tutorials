@@ -1,8 +1,8 @@
 # Module map — EU AI Act conformity engineering
 
 Every module is `cpu8`: 8 GiB, 2 vCPU, no GPU, no network, standard library plus numpy where a
-module needs it. Every module is a notebook with scaffolded stubs, public checks, an autograded
-rubric with partial credit, a worked solution and a self-check. Every module ends with an
+module needs it. Every module is a notebook with scaffolded stubs, public checks and a self-check;
+the autograded rubric and the worked solution behind it are not public. Every module ends with an
 artefact, not a summary.
 
 The spine is the evidence table from the prerequisite lesson

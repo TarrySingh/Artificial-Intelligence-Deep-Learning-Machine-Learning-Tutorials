@@ -23,6 +23,8 @@ generated report, a machine-checkable trace from a claim back to the run that su
 
 <a href="https://colab.research.google.com/github/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/model-risk/lessons/P04-L01-validation-suite/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-colab-dark.svg"><img src="../../brand/readme/open-colab-light.svg" width="96" alt="Open A validation suite that would survive an audit in Colab"></picture></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/model-risk/lessons/P04-L01-validation-suite/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-kaggle-dark.svg"><img src="../../brand/readme/open-kaggle-light.svg" width="105" alt="Open A validation suite that would survive an audit in Kaggle"></picture></a> <a href="https://mybinder.org/v2/gh/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/master?labpath=programmes/model-risk/lessons/P04-L01-validation-suite/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-binder-dark.svg"><img src="../../brand/readme/open-binder-light.svg" width="103" alt="Open A validation suite that would survive an audit in Binder"></picture></a>
 
+The same lessons are [on the learning site](https://learn.synapsa.realai.eu/free/model-risk).
+
 **10 of 10 modules built.** Every built module, in order:
 
 1. [A validation suite that would survive an audit](lessons/P04-L01-validation-suite/lesson.ipynb) · ~60 minutes · Python<br>

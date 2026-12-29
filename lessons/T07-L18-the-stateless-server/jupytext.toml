@@ -1,0 +1,3 @@
+# The machinery cells of this lesson are folded in Jupyter, Colab and Kaggle, which takes three metadata fields. jupytext writes the
+# list of fields into the notebook in an order that changes from run to run; this line fixes it, so that a rebuild gives the same file.
+cell_metadata_filter = "jupyter,cellView,_kg_hide-input,-all"

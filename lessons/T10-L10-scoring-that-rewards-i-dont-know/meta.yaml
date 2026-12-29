@@ -1,0 +1,63 @@
+id: T10-L10-scoring-that-rewards-i-dont-know
+title: Build a score sheet with an abstention label, the break-even rule for answering, a calibration
+  table with exact edges and a paired comparison whose verdict depends on the penalty, and measure where
+  the order of two simulated systems flips and where it is not resolved
+track: T10
+flagship: ''
+tier: cpu8
+budget_seconds: 120
+language: python
+prerequisites:
+- T01-L01-statistics-by-simulation
+objectives:
+- Implement a score sheet for the grades CORRECT, INCORRECT and NOT_ATTEMPTED and state what each metric
+  does with an abstention, including when nothing is attempted
+- Derive the break-even confidence at which answering beats abstaining for a given penalty and implement
+  it with an exact tie rule
+- Implement a calibration table with exact bin edges and a rule for empty bins, and measure a planted
+  over- and under-confidence with it
+- Implement a paired percentile-bootstrap comparison of two systems and report the penalties at which
+  their order is not resolved
+before_you_start:
+  assumed:
+  - write a loop that counts the items of a list that satisfy a condition, and a function that returns
+    a dict
+  - 'say what a bootstrap resample is: a draw of the same size, with repeats, from the observed items
+    (T01-L01 builds one)'
+  - read a harmonic mean as the mean that is pulled towards the smaller of two numbers
+  resources:
+  - title: Measuring short-form factuality in large language models (SimpleQA), section 2 and appendix
+      B
+    by: Wei et al. (arXiv 2411.04368)
+    url: https://arxiv.org/abs/2411.04368
+    kind: free
+    why: the three grades, the F-score and the penalised score that exercises 1 and 2 implement, and the
+      note on why an F-score rewards guessing
+  - title: Why Language Models Hallucinate, section 4.2
+    by: Kalai et al. (arXiv 2509.04664)
+    url: https://arxiv.org/abs/2509.04664
+    kind: free
+    why: the break-even confidence stated as a penalty of t / (1 - t), the rule of exercise 2, and the
+      paired examples that section 6 checks
+  - title: 'SimpleQA Verified: A Reliable Factuality Benchmark to Measure Parametric Knowledge, metrics
+      and grading prompt'
+    by: Haas et al. (arXiv 2509.07968)
+    url: https://arxiv.org/abs/2509.07968
+    kind: free
+    why: the benchmark this lesson's rule is patterned on, its grading labels and the F1 it reports, as
+      of 20 December 2026
+  - title: fractions, rational numbers
+    by: Python documentation
+    url: https://docs.python.org/3/library/fractions.html
+    kind: free
+    why: exact arithmetic for the tie at break-even in exercise 2, where a float expected score can be
+      off by a rounding error
+datasets:
+- name: T10-L10 simulated answers of two systems to 500 questions (over- and under-confidence planted
+    by construction, fixed seed, no external data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 60
+status: reviewed
+measured_seconds: 1.6
+measured_peak_mib: 87

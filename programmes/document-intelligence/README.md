@@ -27,6 +27,8 @@ from a relabelling, and you certainly cannot tell a regulator anything.
 
 <a href="https://colab.research.google.com/github/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/document-intelligence/lessons/P02-L01-extraction-evaluation/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-colab-dark.svg"><img src="../../brand/readme/open-colab-light.svg" width="96" alt="Open Field extraction you can measure in Colab"></picture></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/document-intelligence/lessons/P02-L01-extraction-evaluation/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-kaggle-dark.svg"><img src="../../brand/readme/open-kaggle-light.svg" width="105" alt="Open Field extraction you can measure in Kaggle"></picture></a> <a href="https://mybinder.org/v2/gh/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/master?labpath=programmes/document-intelligence/lessons/P02-L01-extraction-evaluation/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-binder-dark.svg"><img src="../../brand/readme/open-binder-light.svg" width="103" alt="Open Field extraction you can measure in Binder"></picture></a>
 
+The same lessons are [on the learning site](https://learn.synapsa.realai.eu/free/document-intelligence).
+
 **11 of 11 modules built.** Every built module, in order:
 
 1. [Field extraction you can measure](lessons/P02-L01-extraction-evaluation/lesson.ipynb) · ~55 minutes · Python<br>

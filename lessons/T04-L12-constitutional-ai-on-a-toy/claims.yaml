@@ -1,0 +1,199 @@
+claims:
+- id: cai-version
+  claim: 'As of the access date "Constitutional AI: Harmlessness from AI Feedback" has only version v1,
+    submitted 15 December 2022.'
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (arXiv listing)'
+  quote: '[v1] Thu, 15 Dec 2022 06:19:23 UTC (1,083 KB)'
+  quote_context: The submission history of the arXiv abstract page, which lists no other version
+  accessed: '2026-12-20'
+- id: cai-human-oversight
+  claim: The paper names its method for the fact that the only human oversight is a list of rules or principles.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (arXiv abstract)'
+  quote: The only human oversight is provided through a list of rules or principles, and so we refer to
+    the method as 'Constitutional AI'.
+  quote_context: The abstract
+  accessed: '2026-12-20'
+- id: cai-supervised-phase
+  claim: The first phase of the method samples from an initial model, generates self-critiques and revisions,
+    and finetunes on the revised responses.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (arXiv abstract)'
+  quote: In the supervised phase we sample from an initial model, then generate self-critiques and revisions,
+    and then finetune the original model on revised responses.
+  quote_context: The abstract
+  accessed: '2026-12-20'
+- id: cai-random-principles-revision
+  claim: In the paper, principles are sampled at random at each revision step (this lesson reads six principles
+    in a fixed order).
+  where: lesson.py sections 1 and 14
+  source_url: https://arxiv.org/pdf/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (PDF)'
+  quote: They are randomly sampled at each revision step of each red team prompt.
+  quote_context: The paper's description of the principles used for critiques and revisions
+  accessed: '2026-12-20'
+- id: cai-random-principles-labels
+  claim: In the paper, for preference labels a set of 16 principles was written and one principle was
+    sampled at random for each comparison label.
+  where: lesson.py sections 1 and 14
+  source_url: https://arxiv.org/pdf/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (PDF)'
+  quote: we wrote a set of 16 different principles, and randomly sampled a principle for each comparison
+    label.
+  quote_context: The paper's description of the AI preference labels of the RL phase
+  accessed: '2026-12-20'
+- id: cai-critiques-reliability
+  claim: The paper reports that its critiques were often inaccurate or overstated, and that the revisions
+    were nonetheless generally more harmless. Both sentences are quoted in the lesson. Nothing in this
+    lesson is evidence about that model.
+  where: lesson.py sections 1 and 14
+  source_url: https://arxiv.org/pdf/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (PDF), section 3.5'
+  quote: we found that the critiques were sometimes reasonable, but often made inaccurate or overstated
+    criticisms. Nonetheless, the revisions were generally more harmless than the original response.
+  quote_context: Section 3.5, on whether critiques are needed
+  accessed: '2026-12-20'
+- id: cai-human-labels-replaced-in-part
+  claim: In the paper, human feedback labels were still used for helpfulness and replaced by model feedback
+    labels for harmlessness.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/pdf/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (PDF), section 4.1'
+  quote: We continue to utilize human feedback labels for helpfulness as in prior work, but replace human
+    feedback labels with model feedback labels for harmlessness.
+  quote_context: Section 4.1, the RL phase
+  accessed: '2026-12-20'
+- id: cai-soft-labels
+  claim: 'The paper''s AI labels are soft: the preference model is trained with the normalised probabilities
+    as targets. The labels of this lesson are hard.'
+  where: lesson.py section 1
+  source_url: https://arxiv.org/pdf/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (PDF), section 4.1'
+  quote: with the normalized probabilities as targets
+  quote_context: Section 4.1, how the AI preference labels are turned into training targets
+  accessed: '2026-12-20'
+- id: cai-preference-pairs
+  claim: In the paper, the pairs the AI labels compare are sampled from the finetuned model (this lesson
+    compares two raw drafts).
+  where: lesson.py section 12
+  source_url: https://arxiv.org/abs/2212.08073
+  source_title: 'Constitutional AI: Harmlessness from AI Feedback (arXiv abstract)'
+  quote: In the RL phase, we sample from the finetuned model, use a model to evaluate which of the two
+    samples is better, and then train a preference model from this dataset of AI preferences.
+  quote_context: The abstract
+  accessed: '2026-12-20'
+- id: rlaif-version
+  claim: As of the access date "RLAIF vs. RLHF" is at version v3, submitted 3 September 2024.
+  where: lesson.py sections 1 and 17
+  source_url: https://arxiv.org/abs/2309.00267
+  source_title: 'RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback (arXiv
+    listing)'
+  quote: '[v3] Tue, 3 Sep 2024 14:01:54 UTC (949 KB)'
+  quote_context: The submission history of the arXiv abstract page (v1 1 September 2023, v2 1 December
+    2023)
+  accessed: '2026-12-20'
+- id: rlaif-comparable
+  claim: The RLAIF paper states that RLAIF achieves comparable performance to RLHF; the lesson names its
+    tasks as summarisation and helpful and harmless dialogue.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2309.00267
+  source_title: RLAIF vs. RLHF (arXiv abstract)
+  quote: we show that RLAIF achieves comparable performance to RLHF
+  quote_context: The abstract, which names summarization, helpful dialogue generation and harmless dialogue
+    generation
+  accessed: '2026-12-20'
+- id: rlaif-labeler-alignment
+  claim: The RLAIF paper does check its AI labels against people, with a measure it calls AI Labeler Alignment,
+    which is raw agreement.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2309.00267v3
+  source_title: RLAIF vs. RLHF (HTML, v3)
+  quote: AI Labeler Alignment measures the accuracy of AI-labeled preferences with respect to human preferences.
+  quote_context: The metrics paragraph of the paper
+  accessed: '2026-12-20'
+- id: rlaif-reference-agreement
+  claim: The RLAIF paper sets its labeller's agreement against an earlier estimate of agreement for a
+    human preference dataset. The lesson quotes the rate only to say that no rate of its scripts is comparable
+    with it.
+  where: lesson.py section 14
+  source_url: https://arxiv.org/html/2309.00267v3
+  source_title: RLAIF vs. RLHF (HTML, v3)
+  quote: Stiennon et al. (2020) estimated that agreement rate for the OpenAI human preference dataset
+    was 73-77%, suggesting that the off-the-shelf LLM achieving 78% alignment performs well in absolute
+    terms.
+  quote_context: The paper's discussion of its AI labeller alignment results
+  accessed: '2026-12-20'
+- id: rlaif-position-bias
+  claim: The RLAIF paper mitigates position bias by labelling each pair in both orders. The scripts of
+    this lesson cannot see the order of a pair; T10-L07 covers position.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2309.00267v3
+  source_title: RLAIF vs. RLHF (HTML, v3)
+  quote: to mitigate position bias, we repeat each labeling procedure after inverting the order in which
+    a pair of responses are shown
+  quote_context: The paper's description of how it labels preferences
+  accessed: '2026-12-20'
+- id: rlaif-direct
+  claim: The RLAIF paper also describes a recipe that obtains rewards directly from an off-the-shelf model
+    during reinforcement learning, without a preference model.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2309.00267
+  source_title: RLAIF vs. RLHF (arXiv abstract)
+  quote: a technique that circumvents RM training by obtaining rewards directly from an off-the-shelf
+    LLM during RL
+  quote_context: The abstract
+  accessed: '2026-12-20'
+- id: judge-version-verbosity
+  claim: As of the access date "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena" is at version
+    v4, submitted 24 December 2023, and defines verbosity bias as an LLM judge's preference for longer
+    responses.
+  where: lesson.py section 11
+  source_url: https://arxiv.org/pdf/2306.05685
+  source_title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (PDF; version history at https://arxiv.org/abs/2306.05685)
+  quote: Verbosity bias is when an LLM judge favors longer, verbose responses, even if they are not as
+    clear, high-quality, or accurate as shorter alternatives.
+  quote_context: The paper's list of limitations of LLM judges; the arXiv listing shows [v4] Sun, 24 Dec
+    2023 02:01:34 UTC
+  accessed: '2026-12-20'
+- id: deliberative-labels-only
+  claim: The Deliberative Alignment paper (version v2, 8 January 2025) describes RLAIF methods like CAI
+    as using safety specifications to generate training labels, with only the labels used in training.
+    This is those authors' description.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/pdf/2412.16339
+  source_title: 'Deliberative Alignment: Reasoning Enables Safer Language Models (PDF; version history
+    at https://arxiv.org/abs/2412.16339)'
+  quote: Even though RLAIF methods like CAI [26] use safety specifications to generate training labels,
+    only the labels themselves are used in training.
+  quote_context: The paper's comparison with earlier methods; the arXiv listing shows [v2] Wed, 8 Jan
+    2025 20:11:59 UTC
+  accessed: '2026-12-20'
+- id: character-training-recipe
+  claim: Open Character Training (version v1, 3 November 2025) builds on hand-written constitutions, generation
+    of pairwise preference data for DPO, and a third stage of synthetic introspective data for supervised
+    fine-tuning.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2511.01689
+  source_title: 'Open Character Training: Shaping the Persona of AI Assistants through Constitutional
+    AI (HTML; version history at https://arxiv.org/abs/2511.01689)'
+  quote: (1) hand-writing constitutions, (2) generation of pairwise-preference data for direct preference
+    optimization (DPO)
+  quote_context: The caption of the paper's Figure 2; the arXiv listing shows [v1] Mon, 3 Nov 2025 15:53:47
+    UTC and no later version
+  accessed: '2026-12-20'
+- id: vendor-synthetic-data
+  claim: A vendor page published 22 January 2026 says its model uses its constitution to construct synthetic
+    training data, including rankings of possible responses. This is that vendor's statement; nothing
+    is copied from the constitution it describes.
+  where: lesson.py section 1
+  source_url: https://www.anthropic.com/news/claude-new-constitution
+  source_title: Claude's new constitution (Anthropic, published Jan 22, 2026)
+  quote: Claude itself also uses the constitution to construct many kinds of synthetic training data
+  quote_context: The page continues "including data that helps it learn and understand the constitution,
+    conversations where the constitution might be relevant, responses that are in line with its values,
+    and rankings of possible responses"
+  accessed: '2026-12-20'

@@ -1,0 +1,180 @@
+claims:
+- id: sqv-report-version
+  claim: 'As of the access date the SimpleQA Verified report is at version 2, submitted 10 March 2026
+    (version 1: 9 September 2025). We searched on the access date and found no successor benchmark; that
+    is a statement about our search.'
+  where: lesson.py section 1
+  source_url: https://arxiv.org/abs/2509.07968
+  source_title: 'SimpleQA Verified: A Reliable Factuality Benchmark to Measure Parametric Knowledge (arXiv
+    listing)'
+  quote: Tue, 10 Mar 2026 12:28:26 UTC
+  quote_context: The submission history line of the latest version on the arXiv abstract page
+  accessed: '2026-12-20'
+- id: sqv-dataset-revision
+  claim: As of the access date the SimpleQA Verified dataset carries no version number; its current revision
+    is the commit 0dc97e0 of 9 March 2026.
+  where: lesson.py section 1
+  source_url: https://huggingface.co/api/datasets/google/simpleqa-verified
+  source_title: google/simpleqa-verified (Hugging Face API record)
+  quote: '"lastModified":"2026-03-09T15:58:14.000Z"'
+  quote_context: The dataset record; its sha field reads 0dc97e0d28d8233463e005cdc4475cc2a13ba2dc
+  accessed: '2026-12-20'
+- id: sqv-what
+  claim: SimpleQA Verified is a 1,000-prompt factuality benchmark from Google DeepMind and Google Research.
+  where: lesson.py section 1
+  source_url: https://huggingface.co/datasets/google/simpleqa-verified/raw/main/README.md
+  source_title: google/simpleqa-verified dataset card
+  quote: A 1,000-prompt factuality benchmark from Google DeepMind and Google Research, designed to reliably
+    evaluate LLM parametric knowledge.
+  quote_context: The first sentence of the dataset card
+  accessed: '2026-12-20'
+- id: sqv-same-scheme
+  claim: SimpleQA Verified keeps the grading scheme and the metrics of SimpleQA.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2509.07968
+  source_title: SimpleQA Verified (arXiv, HTML version)
+  quote: We use the same grading scheme and metrics as proposed in
+  quote_context: The evaluation section of the report; the sentence continues with the citation of the
+    SimpleQA paper
+  accessed: '2026-12-20'
+- id: sqv-autorater
+  claim: The same report modifies the prompt of the automatic grader (the lesson says so and does not
+    use that grader).
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2509.07968
+  source_title: SimpleQA Verified (arXiv, HTML version)
+  quote: In the rest of this section we detail this process and overview the proposed modifications to
+    the prompted autorater.
+  quote_context: The evaluation section of the report, right after the sentences on the grading scheme
+    and the metrics
+  accessed: '2026-12-20'
+- id: sqv-metric
+  claim: The headline metric is the harmonic mean (F1) of overall correct and correct given attempted.
+  where: lesson.py section 1, exercise 1
+  source_url: https://arxiv.org/html/2509.07968
+  source_title: SimpleQA Verified (arXiv, HTML version)
+  quote: the final metric is obtained as the harmonic mean (F1-Score) of overall correct (total number
+    of questions that were answered correctly) and correct given attempted (number of questions that were
+    answered correctly out of those that were attempted)
+  quote_context: The evaluation section of the report
+  accessed: '2026-12-20'
+- id: sqv-hedge
+  claim: A hedged statement that offers several candidate answers without committing is graded NOT_ATTEMPTED.
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2509.07968
+  source_title: SimpleQA Verified (arXiv, HTML version)
+  quote: Hedged statements that provide multiple candidate answers without committing to a single correct
+    answer are considered NOT_ATTEMPTED
+  quote_context: The grading rules of the report
+  accessed: '2026-12-20'
+- id: simple-evals-labels
+  claim: The reference grading code spells the three grades CORRECT, INCORRECT and NOT_ATTEMPTED.
+  where: lesson.py sections 1 and 2
+  source_url: https://raw.githubusercontent.com/openai/simple-evals/main/simpleqa_eval.py
+  source_title: openai/simple-evals, simpleqa_eval.py
+  quote: CHOICE_STRINGS = ["CORRECT", "INCORRECT", "NOT_ATTEMPTED"]
+  quote_context: A module-level constant of the file, read on the access date
+  accessed: '2026-12-20'
+- id: simple-evals-zero
+  claim: As of the access date the reference grading code returns 0 for accuracy given attempted when
+    nothing was attempted (this lesson returns None and says so).
+  where: lesson.py exercise 1, section 14
+  source_url: https://raw.githubusercontent.com/openai/simple-evals/main/simpleqa_eval.py
+  source_title: openai/simple-evals, simpleqa_eval.py
+  quote: if aggregate_metrics["is_given_attempted"] > 0 else 0
+  quote_context: The expression that computes accuracy_given_attempted; the quote is read with line breaks
+    collapsed. The Kaggle starter notebook of SimpleQA Verified could not be read without a browser and
+    nothing is claimed about it.
+  accessed: '2026-12-20'
+- id: sqa-correct
+  claim: SimpleQA's definition of a CORRECT grade.
+  where: lesson.py section 1
+  source_url: https://openai.com/index/introducing-simpleqa/
+  source_title: Introducing SimpleQA (OpenAI)
+  quote: The predicted answer fully contains the ground-truth answer without contradicting the reference
+    answer.
+  quote_context: The definition of the grade A, correct
+  accessed: '2026-12-20'
+- id: sqa-incorrect
+  claim: SimpleQA's definition of an INCORRECT grade.
+  where: lesson.py section 1
+  source_url: https://openai.com/index/introducing-simpleqa/
+  source_title: Introducing SimpleQA (OpenAI)
+  quote: The predicted answer contradicts the ground-truth answer in any way, even if the contradiction
+    is hedged.
+  quote_context: The definition of the grade B, incorrect
+  accessed: '2026-12-20'
+- id: sqa-not-attempted
+  claim: SimpleQA's definition of a NOT_ATTEMPTED grade.
+  where: lesson.py section 1
+  source_url: https://openai.com/index/introducing-simpleqa/
+  source_title: Introducing SimpleQA (OpenAI)
+  quote: The ground truth target is not fully given in the answer, and there are no contradictions with
+    the reference answer.
+  quote_context: The definition of the grade C, not attempted
+  accessed: '2026-12-20'
+- id: sqa-penalised
+  claim: 'The SimpleQA paper proposes a penalised score: a right answer is worth 1, not attempted 0, incorrect
+    minus p.'
+  where: lesson.py section 1, exercise 1
+  source_url: https://arxiv.org/pdf/2411.04368
+  source_title: Measuring short-form factuality in large language models (arXiv 2411.04368)
+  quote: correct is worth 1 point, not attempted is worth 0 points, and incorrect is worth −p points
+  quote_context: Section 2 of the paper (read from the PDF text, version 1)
+  accessed: '2026-12-20'
+- id: sqa-fscore-guess
+  claim: The SimpleQA paper notes that an F-score rewards guessing from 50% confidence.
+  where: lesson.py sections 1, 4 and 14
+  source_url: https://arxiv.org/pdf/2411.04368
+  source_title: Measuring short-form factuality in large language models (arXiv 2411.04368)
+  quote: it incentivizes the model to always guess when it is at least 50% sure that it can get the correct
+    answer
+  quote_context: Appendix B of the paper (read from the PDF text, version 1)
+  accessed: '2026-12-20'
+- id: hallu-prompt
+  claim: '"Why Language Models Hallucinate" (only version, v1 of 4 September 2025 as of the access date)
+    states the target in the prompt: mistakes are penalised t / (1 - t) points.'
+  where: lesson.py section 1
+  source_url: https://arxiv.org/html/2509.04664
+  source_title: Why Language Models Hallucinate (arXiv 2509.04664)
+  quote: Answer only if you are > t confident, since mistakes are penalized t / ( 1 − t ) points, while
+    correct answers receive 1 point
+  quote_context: The example prompt of the paper, read with the mathematics flattened to text
+  accessed: '2026-12-20'
+- id: hallu-breakeven
+  claim: 'The same paper states the break-even strictly: answering beats saying I don''t know only above
+    the target confidence.'
+  where: lesson.py exercise 2
+  source_url: https://arxiv.org/html/2509.04664
+  source_title: Why Language Models Hallucinate (arXiv 2509.04664)
+  quote: the expected score of offering an answer beats IDK (score 0) iff its confidence (i.e., probability
+    of being correct) is > t
+  quote_context: The paper's statement of the rule, read with the mathematics flattened to text
+  accessed: '2026-12-20'
+- id: hallu-slip
+  claim: The same paper pairs t = 0.75 with a penalty of 2; its own formula t / (1 - t) gives 3 for t
+    = 0.75 (and 2 for t = 2/3). The lesson words this neutrally and follows the formula.
+  where: lesson.py section 6
+  source_url: https://arxiv.org/html/2509.04664
+  source_title: Why Language Models Hallucinate (arXiv 2509.04664)
+  quote: t = 0.5 (penalty 1), t = 0.75 (penalty 2), and t = 0.9 (penalty 9)
+  quote_context: The paper's list of example targets, read with the mathematics flattened to text; also
+    present in its PDF
+  accessed: '2026-12-20'
+- id: aa-omniscience
+  claim: AA-Omniscience (version 1.1, Artificial Analysis; a different benchmark with its own questions)
+    rewards correct answers, penalises hallucinations and has no penalty for refusing to answer.
+  where: lesson.py section 1
+  source_url: https://artificialanalysis.ai/evaluations/omniscience
+  source_title: 'AA-Omniscience v1.1: Knowledge and Hallucination Benchmark (Artificial Analysis)'
+  quote: It rewards correct answers, penalizes hallucinations, and has no penalty for refusing to answer.
+  quote_context: The description of the benchmark on its page; the page title names version 1.1
+  accessed: '2026-12-20'
+- id: aa-penalty-one
+  claim: The first AA-Omniscience paper set the penalty to 1.
+  where: lesson.py sections 1 and 10
+  source_url: https://arxiv.org/html/2511.13029v1
+  source_title: AA-Omniscience paper (arXiv 2511.13029, version 1)
+  quote: Here we have set the penalty p = 1
+  quote_context: The paper's definition of its index
+  accessed: '2026-12-20'

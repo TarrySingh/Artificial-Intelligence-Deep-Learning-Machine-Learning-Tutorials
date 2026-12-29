@@ -1,0 +1,210 @@
+claims:
+- id: anthropic-150k-to-2k
+  claim: As of the access date Anthropic's engineering article on code execution with MCP (published 4
+    November 2025) reports, for one example, a fall from 150,000 tokens to 2,000 tokens. The lesson quotes
+    it as the vendor's example and never as its own result.
+  where: section 1
+  source_url: https://www.anthropic.com/research/code-execution-with-mcp
+  source_title: 'Code execution with MCP: building more efficient agents'
+  quote: This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%.
+  quote_context: The article's example of loading tool definitions on demand. The old address www.anthropic.com/engineering/code-execution-with-mcp
+    redirects here.
+  accessed: '2026-12-20'
+- id: anthropic-definitions-on-demand
+  claim: As of the access date the sentence before the vendor's figure says the saving comes from loading
+    only the definitions the current task needs, so the figure is about definitions on demand and not
+    about keeping results out of the context.
+  where: sections 1 and 10
+  source_url: https://www.anthropic.com/research/code-execution-with-mcp
+  source_title: 'Code execution with MCP: building more efficient agents'
+  quote: This lets the agent load only the definitions it needs for the current task.
+  quote_context: The sentence immediately before the 150,000 to 2,000 sentence
+  accessed: '2026-12-20'
+- id: anthropic-results-through-model
+  claim: As of the access date the article states that with direct tool calls every intermediate result
+    passes through the model.
+  where: section 1
+  source_url: https://www.anthropic.com/research/code-execution-with-mcp
+  source_title: 'Code execution with MCP: building more efficient agents'
+  quote: Every intermediate result must pass through the model
+  quote_context: The article's description of the direct pattern
+  accessed: '2026-12-20'
+- id: anthropic-secure-environment
+  claim: As of the access date the article says that running agent-generated code needs a secure execution
+    environment with sandboxing, resource limits and monitoring.
+  where: section 4
+  source_url: https://www.anthropic.com/research/code-execution-with-mcp
+  source_title: 'Code execution with MCP: building more efficient agents'
+  quote: Running agent-generated code requires a secure execution environment with appropriate sandboxing,
+    resource limits, and monitoring.
+  quote_context: The article's warning about the complexity code execution adds (the page's text has a
+    space before the comma after 'sandboxing' where a link ends)
+  accessed: '2026-12-20'
+- id: mcp-progressive-discovery-figure
+  claim: As of the access date the MCP client best-practices page (documentation of specification revision
+    2026-07-28) describes the 150,000 to 2,000 token comparison as loading all tools upfront against discovering
+    them on demand, which confirms the reading of the vendor's figure as about definitions.
+  where: section 1
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices
+  source_title: Client Best Practices (Model Context Protocol, version 2026-07-28)
+  quote: The upfront approach consumes ~150,000 tokens on definitions alone, while progressive discovery
+    uses ~2,000 tokens by loading only what the task requires.
+  quote_context: The alternative text of the page's progressive-discovery figure
+  accessed: '2026-12-20'
+- id: mcp-programmatic-tool-calling
+  claim: As of the access date the MCP client best-practices page names programmatic tool calling, also
+    called code mode, as a way for clients to compose tool calls.
+  where: section 1
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices
+  source_title: Client Best Practices (Model Context Protocol, version 2026-07-28)
+  quote: Programmatic tool calling (sometimes called "code mode") provides a way for clients to compose
+    tool calls effectively.
+  quote_context: The page's section on programmatic tool calling
+  accessed: '2026-12-20'
+- id: mcp-output-filtering
+  claim: As of the access date the MCP client best-practices page advises validating and truncating a
+    sandbox's console output before it is fed back to the model. This lesson refuses an over-long answer
+    instead and says so.
+  where: exercise 2
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices
+  source_title: Client Best Practices (Model Context Protocol, version 2026-07-28)
+  quote: Validate and truncate sandbox console output before feeding it back to the model.
+  quote_context: The page's list of sandbox practices (under 'Output filtering')
+  accessed: '2026-12-20'
+- id: mcp-script-approval
+  claim: As of the access date the MCP client best-practices page says that approving a script does not
+    approve every tool call the script makes when it runs.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices
+  source_title: Client Best Practices (Model Context Protocol, version 2026-07-28)
+  quote: Approving the script does not grant blanket approval for every tool call it makes at runtime
+  quote_context: The page's advice on approval of generated scripts
+  accessed: '2026-12-20'
+- id: anthropic-ptc-38-percent
+  claim: As of the access date Anthropic's documentation reports, from its internal evaluations, that
+    on a 75-tool project-management benchmark enabling programmatic tool calling reduced billed input
+    tokens by roughly 38 percent with no change in task accuracy.
+  where: section 7
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+  source_title: Programmatic tool calling (Claude Platform documentation)
+  quote: enabling programmatic tool calling reduced billed input tokens by roughly 38 percent with no
+    change in task accuracy
+  quote_context: The page's results from Anthropic's internal evaluations, 75-tool benchmark
+  accessed: '2026-12-20'
+- id: anthropic-ptc-tau-bench
+  claim: As of the access date the same page reports that on a benchmark where each turn makes one or
+    two sequential tool calls, programmatic tool calling left scores unchanged and cost roughly 8 percent
+    more.
+  where: section 7
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+  source_title: Programmatic tool calling (Claude Platform documentation)
+  quote: programmatic tool calling left scores unchanged and cost roughly 8 percent more. Sequential single-call
+    workflows do not benefit.
+  quote_context: The page's results from Anthropic's internal evaluations, tau-squared-bench
+  accessed: '2026-12-20'
+- id: anthropic-ptc-weak-fit
+  claim: As of the access date the same page lists strictly sequential workflows, where each call depends
+    on the model reasoning over the previous result, as a weak fit for programmatic tool calling.
+  where: sections 7 and 10
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+  source_title: Programmatic tool calling (Claude Platform documentation)
+  quote: Strictly sequential workflows where each call depends on Claude reasoning over the previous result,
+    because the script cannot skip the model round trip in that case
+  quote_context: The page's list of weak fits
+  accessed: '2026-12-20'
+- id: anthropic-allowed-callers
+  claim: As of the access date the same page says not to rely on its allowed_callers setting as a security
+    boundary.
+  where: section 7
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+  source_title: Programmatic tool calling (Claude Platform documentation)
+  quote: Do not rely on allowed_callers as a security boundary.
+  quote_context: The page's section on the allowed_callers field
+  accessed: '2026-12-20'
+- id: anthropic-advanced-tool-use
+  claim: As of the access date Anthropic's post of 24 November 2025 reports that average usage fell from
+    43,588 to 27,297 tokens, 37%, on complex research tasks.
+  where: section 7
+  source_url: https://www.anthropic.com/research/advanced-tool-use
+  source_title: Introducing advanced tool use on the Claude Developer Platform
+  quote: Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks.
+  quote_context: The post's result for programmatic tool calling (the old address www.anthropic.com/engineering/advanced-tool-use
+    redirects here)
+  accessed: '2026-12-20'
+- id: openai-isolated-runtime
+  claim: As of the access date OpenAI's documentation says each generated program runs in a fresh, isolated
+    JavaScript (V8) runtime.
+  where: section 7
+  source_url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling
+  source_title: Programmatic tool calling (OpenAI API documentation)
+  quote: OpenAI runs each generated program in a fresh, isolated V8 runtime.
+  quote_context: The page's description of its runtime
+  accessed: '2026-12-20'
+- id: openai-keep-direct
+  claim: As of the access date OpenAI's documentation says to keep a tool direct when its return shape
+    is not known in advance, so that the model can inspect the result.
+  where: section 7
+  source_url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling
+  source_title: Programmatic tool calling (OpenAI API documentation)
+  quote: If the return shape isn't known in advance, keep the tool direct so the model can inspect the
+    result.
+  quote_context: The page's advice on when not to use programmatic tool calling
+  accessed: '2026-12-20'
+- id: cloudflare-experimental
+  claim: As of the access date (the page shows 'Last updated Jun 24, 2026') Cloudflare's documentation
+    calls Code Mode experimental.
+  where: section 7
+  source_url: https://developers.cloudflare.com/agents/tools/codemode/
+  source_title: Code Mode (Cloudflare Agents documentation)
+  quote: Code Mode is experimental and may introduce breaking changes. Use caution in production.
+  quote_context: The page's opening note
+  accessed: '2026-12-20'
+- id: cloudflare-direct-simple
+  claim: As of the access date the same page recommends direct tool calls for simple tasks with a small,
+    fixed tool set.
+  where: section 7
+  source_url: https://developers.cloudflare.com/agents/tools/codemode/
+  source_title: Code Mode (Cloudflare Agents documentation)
+  quote: Use direct tool calls for simple tasks with a small, fixed tool set.
+  quote_context: The page's guidance on when to use direct calls
+  accessed: '2026-12-20'
+- id: cloudflare-99-9
+  claim: As of the access date Cloudflare's blog post of 20 February 2026 reports that Code Mode reduces
+    the number of input tokens used by 99.9%, for Cloudflare's own API; one vendor's figure for its own
+    API.
+  where: section 7
+  source_url: https://blog.cloudflare.com/code-mode-mcp/
+  source_title: 'Code Mode: give agents an entire API in 1,000 tokens'
+  quote: Code Mode reduces the number of input tokens used by 99.9%.
+  quote_context: The post's headline result
+  accessed: '2026-12-20'
+- id: python-ast-crash
+  claim: As of the access date (documentation of Python 3.15.3) the Python documentation warns that a
+    sufficiently large or complex string can crash the interpreter through stack-depth limits in the parser;
+    this is why exercise 1 tests the length before parsing.
+  where: exercise 1
+  source_url: https://docs.python.org/3/library/ast.html
+  source_title: 'ast: Abstract syntax trees (Python 3.15.3 documentation)'
+  quote: It is possible to crash the Python interpreter with a sufficiently large/complex string due to
+    stack depth limitations in Python's AST compiler.
+  quote_context: The warning in the documentation of ast.parse
+  accessed: '2026-12-20'
+- id: smolagents-not-secure
+  claim: As of the access date the smolagents documentation says no local Python sandbox can ever be completely
+    secure; the project ships an interpreter of the kind this lesson builds.
+  where: section 4
+  source_url: https://huggingface.co/docs/smolagents/main/en/tutorials/secure_code_execution
+  source_title: Secure code execution (smolagents documentation)
+  quote: no local python sandbox can ever be completely secure
+  quote_context: The page's explanation of why it offers remote execution options
+  accessed: '2026-12-20'
+- id: json-no-infinity
+  claim: The JSON standard (RFC 8259, December 2017) does not permit Infinity or NaN as a number; this
+    is why render_answer refuses an infinite answer.
+  where: section 4 and exercise 2
+  source_url: https://www.rfc-editor.org/rfc/rfc8259.txt
+  source_title: 'RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format'
+  quote: Numeric values that cannot be represented in the grammar below (such as Infinity and NaN) are
+    not permitted.
+  quote_context: Section 6, Numbers (the sentence is broken over two lines in the text file)
+  accessed: '2026-12-20'

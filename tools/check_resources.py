@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-UA = "Mozilla/5.0 (compatible; SynapsaCommonsLinkCheck/1.0; +https://synapsa.realai.eu)"
+UA = "Mozilla/5.0 (compatible; SynapsaCommonsLinkCheck/1.0; +https://learn.synapsa.realai.eu)"
 
 
 def lessons(args):

@@ -1,0 +1,62 @@
+id: T07-L18-the-stateless-server
+title: 'The stateless server: build a tool server that forgets every request, asks before it acts, and
+  pays only once'
+track: T07
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L02-mcp-from-the-wire-up
+- T07-L09-designing-tools-an-agent-can-use
+objectives:
+- Implement the check that every MCP 2026-07-28 request must pass on its own, with the right error code
+  and data for each refusal
+- 'Implement the test that decides whether a sealed note carried by the client may be believed: the right
+  person, the right request, in time'
+- Implement a tool that asks before it acts and pays exactly once, although the server keeps nothing in
+  memory between the question and the answer
+- Implement a client's choice between a new server and an old one from the reply to server/discover
+- Measure how many cancellations go right when the server is copied, load-balanced and restarted, and
+  explain which two things every copy must share
+before_you_start:
+  assumed:
+  - write a Python function that reads a dict and returns at the first condition that fits
+  - read a JSON-RPC request, a result and an error (T07-L02)
+  - say what a tool call is, and who runs it (T07-L09)
+  resources:
+  - title: 'MCP specification 2026-07-28: Overview'
+    by: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+    kind: free
+    why: the sections on statelessness and on _meta, which are what exercise 1 checks
+  - title: 'MCP specification 2026-07-28: Multi Round-Trip Requests'
+    by: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+    kind: free
+    why: how a server asks a question without keeping it, and what it must check when the note comes back
+      (exercises 2 and 3)
+  - title: 'MCP specification 2026-07-28: stdio'
+    by: Model Context Protocol
+    url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+    kind: free
+    why: its last section, on backward compatibility, is the rule that exercise 4 builds
+  - title: Deploy & scale
+    by: MCP Python SDK
+    url: https://py.sdk.modelcontextprotocol.io/run/deploy/
+    kind: free
+    why: the same lost confirmation in a real server with several workers, and its fix
+  - title: 'hmac: Keyed-Hashing for Message Authentication'
+    by: Python documentation
+    url: https://docs.python.org/3/library/hmac.html
+    kind: free
+    why: new() and compare_digest(), the two calls behind the seal of section 4
+datasets:
+- name: T07-L18 synthetic parcels, customers and requests (generated from fixed seeds by the lesson itself,
+    no external data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 68
+status: reviewed
+measured_seconds: 3.9
+measured_peak_mib: 31

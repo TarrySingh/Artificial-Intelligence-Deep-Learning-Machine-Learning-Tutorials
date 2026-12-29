@@ -8,8 +8,9 @@
 
 **The programme that turns a regulation into running code.**
 
-Every module is something you *do*: a notebook you run and fill in, with scaffolded stubs, an
-autograded rubric with partial credit, and a worked solution. Nothing here is a lecture about
+Every module is something you *do*: a notebook you run and fill in, with scaffolded stubs,
+checks that answer at once, and a self-check. The autograded rubric and the worked solution behind
+it are not public. Nothing here is a lecture about
 compliance. You leave each module holding an artefact — a checker, a log, a document
 generator, a monitoring feed — that a reviewer can run against a real system.
 
@@ -23,6 +24,8 @@ generator, a monitoring feed — that a reviewer can run against a real system.
 **Start here: [The conformity evidence pack](../../lessons/T10-L01-ai-act-conformity-pack/lesson.ipynb)** · ~60 minutes · Python · no lesson to do first
 
 <a href="https://colab.research.google.com/github/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/lessons/T10-L01-ai-act-conformity-pack/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-colab-dark.svg"><img src="../../brand/readme/open-colab-light.svg" width="96" alt="Open The conformity evidence pack in Colab"></picture></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/lessons/T10-L01-ai-act-conformity-pack/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-kaggle-dark.svg"><img src="../../brand/readme/open-kaggle-light.svg" width="105" alt="Open The conformity evidence pack in Kaggle"></picture></a> <a href="https://mybinder.org/v2/gh/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/master?labpath=lessons/T10-L01-ai-act-conformity-pack/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-binder-dark.svg"><img src="../../brand/readme/open-binder-light.svg" width="103" alt="Open The conformity evidence pack in Binder"></picture></a>
+
+The same lessons are [on the learning site](https://learn.synapsa.realai.eu/free/ai-act-conformity).
 
 **9 of 9 modules built.** Every built module, in order:
 

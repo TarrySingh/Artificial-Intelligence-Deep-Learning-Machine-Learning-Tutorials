@@ -1,0 +1,59 @@
+id: T07-L19-from-a-spec-to-a-gate
+title: 'From a spec to a gate: build an auditor that finds the holes in a specification, compile its lines
+  into checks, and gate twenty programs with them'
+summary: 'Turn ten lines of specification into a gate: find the holes before any code exists, compile
+  every line into checks, stop wrong programs by name, and keep the checks true when the specification
+  changes.'
+track: T07
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L03-evaluating-agents
+objectives:
+- Implement an audit that finds every gap and every conflict in a table of acceptance criteria, before
+  any program exists
+- Implement a compiler that turns each line of the table into checks that carry the line's id
+- Implement a gate that calls every line met, broken or untested, and lets a program in only when every
+  line is met
+- Measure, on the same twenty programs, which mistakes get past one example per line and which get past
+  a check at both ends
+- Implement a change to a specification, and find the old checks that no longer hold
+before_you_start:
+  assumed:
+  - write a Python function with a loop, and use a list, a dict and a set; say what len() of a set counts
+  - pass a function to another function and call it there
+  - raise an exception and catch it by its class
+  resources:
+  - title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+    by: ISTQB
+    url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+    kind: free
+    why: 'sections 4.2.1 to 4.2.3, pages 39 to 41: partitions, boundary values and decision tables, the
+      ideas behind exercises 1 and 2'
+  - title: 'OpenSpec: Concepts'
+    by: Fission-AI
+    url: https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md
+    kind: free
+    why: 'the section Delta Specs: a change written as added, modified and removed requirements, the idea
+      behind exercise 4'
+  - title: 'The Python Tutorial: Data Structures'
+    by: Python documentation
+    url: https://docs.python.org/3/tutorial/datastructures.html
+    kind: free
+    why: 'sections 5.4 and 5.5: sets, which help in exercise 1, and dictionaries, which exercises 3 and
+      4 use'
+  - title: 'Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl'
+    by: Birgitta Böckeler
+    url: https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+    kind: free
+    why: what tools that work from specifications do on real tasks, and where they are too much
+datasets:
+- name: T07-L19 parcel specification and twenty programs, written for the lesson; no external data
+  kind: synthetic
+  licence: not applicable - written for the lesson itself
+points: 80
+status: reviewed
+measured_seconds: 4.1
+measured_peak_mib: 27

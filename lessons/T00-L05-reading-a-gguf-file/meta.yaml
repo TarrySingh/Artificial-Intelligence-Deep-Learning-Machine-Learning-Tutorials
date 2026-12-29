@@ -1,0 +1,60 @@
+id: T00-L05-reading-a-gguf-file
+title: Build a reader for GGUF version 3 files (header, metadata values, tensor table, aligned data section)
+  and the decoders of the 8-bit and 4-bit block formats, then measure bytes per weight, error per format
+  and which damage a reader can detect
+summary: 'Read a real GGUF file layout byte by byte: write the reader that refuses damaged files by name,
+  decode Q8_0 and Q4_0 blocks by hand, and measure what each format costs in bytes and in error.'
+track: T00
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T00-L01-the-8gb-track
+objectives:
+- Implement the header and metadata-value reader of a GGUF version 3 file, refusing a damaged file with
+  a named reason
+- Implement the tensor-table reader and locate each tensor's bytes in the aligned data section
+- Implement the decoders of the 8-bit and 4-bit block formats, with a half-precision scale per block and
+  the nibble order of Q4_0
+- Measure the bytes per weight and the reconstruction error of four storage formats on the same weights
+- Measure which damage to a file a reader can detect, and explain why an accepted file does not show that
+  its weights are right
+before_you_start:
+  assumed:
+  - slice a bytes object, take its length, and compare a slice with a literal such as b'GGUF'
+  - say what little-endian means for a 4-byte integer, and what a nibble is
+  - create a numpy array, reshape it, take a slice of it and call .tolist() on it
+  resources:
+  - title: The GGUF file format (docs/gguf.md, ggml tag v1.3.0)
+    by: ggml project
+    url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+    kind: free
+    why: the byte layout of the header, the metadata values, the tensor table and the alignment rules
+      that exercises 1 to 4 implement
+  - title: 'struct: Interpret bytes as packed binary data'
+    by: Python documentation
+    url: https://docs.python.org/3/library/struct.html
+    kind: free
+    why: the < prefix for little-endian standard sizes, the I and Q formats of exercises 1 to 3, and the
+      e format for the half-precision scale of exercise 5
+  - title: numpy.frombuffer
+    by: NumPy documentation
+    url: https://numpy.org/doc/stable/reference/generated/numpy.frombuffer.html
+    kind: free
+    why: views bytes as an array without copying, the first step of the block decoders in exercise 5
+  - title: GGUF on the Hugging Face Hub
+    by: Hugging Face
+    url: https://huggingface.co/docs/hub/gguf
+    kind: free
+    why: where real GGUF files come from and how the quantisation names in a file name are used, the files
+      this lesson's reader is meant to open
+datasets:
+- name: T00-L05 toy model of 65,920 random weights (generated from a fixed seed at run time, no external
+    data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 70
+status: reviewed
+measured_seconds: 3.5
+measured_peak_mib: 57

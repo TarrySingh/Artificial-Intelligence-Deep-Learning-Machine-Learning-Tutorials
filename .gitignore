@@ -48,7 +48,7 @@ MUJOCO_LOG.TXT
 tracking_error_curve.png
 
 # Answers never live in this repository: worked solutions, rubric tests and authoring masters
-# stay in the private source and come with enrolment on Synapsa.
+# stay in the private source.
 /lessons/*/solutions/
 /lessons/*/tests/
 /lessons/*/authoring/

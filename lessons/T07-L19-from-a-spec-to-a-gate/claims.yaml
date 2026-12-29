@@ -1,0 +1,344 @@
+claims:
+- id: colab-run-all
+  claim: In Google Colab the command that runs all cells of a notebook is Run all, in the Runtime menu.
+  where: the first screen
+  source_url: https://www.tensorflow.org/tutorials/quickstart/beginner
+  source_title: TensorFlow 2 quickstart for beginners (TensorFlow documentation, by Google)
+  quote: To run all the code in the notebook, select Runtime > Run all
+  quote_context: The steps for running that page as a notebook in Google Colab
+  accessed: '2026-12-22'
+- id: jupyter-run-menu
+  claim: In JupyterLab the commands that run the cells of a notebook are in the Run menu.
+  where: the first screen
+  source_url: https://jupyterlab.readthedocs.io/en/stable/user/interface.html
+  source_title: The JupyterLab Interface (JupyterLab documentation)
+  quote: actions for running code in different activities such as notebooks and code consoles
+  quote_context: The list of the menus in the menu bar; this is what it says of the menu Run
+  accessed: '2026-12-22'
+- id: vscode-run-all
+  claim: In VS Code the button that runs all cells of a notebook is in the toolbar of the notebook editor,
+    above the cells.
+  where: the first screen
+  source_url: https://code.visualstudio.com/docs/datascience/jupyter-notebooks
+  source_title: Jupyter Notebooks in VS Code (Visual Studio Code documentation)
+  quote: You can use the double arrow in the main toolbar of the Notebook Editor to run all cells within
+    the Notebook
+  quote_context: The section on running cells
+  accessed: '2026-12-22'
+- id: ears-event-pattern
+  claim: EARS (Easy Approach to Requirements Syntax) has a small number of patterns for requirements.
+    One of them, for a requirement that an event starts, is 'When <trigger>, the <system name> shall <system
+    response>'. The lesson prints each line of its table in this one.
+  where: section 2 and section 12
+  source_url: https://alistairmavin.com/ears/
+  source_title: 'EARS: Easy Approach to Requirements Syntax (official guide, Alistair Mavin)'
+  quote: When <trigger>, the <system name> shall <system response>
+  quote_context: The page's pattern for event driven requirements; the page says that EARS 'produces requirements
+    in a small number of patterns'
+  accessed: '2026-12-22'
+- id: kiro-uses-ears
+  claim: 'As of the access date (the page shows ''Page updated: November 15, 2026'') the documentation
+    of the Kiro editor says that its requirements file uses EARS notation.'
+  where: section 2
+  source_url: https://kiro.dev/docs/specs/feature-specs/
+  source_title: Feature Specs (Kiro documentation)
+  quote: WHEN [condition/event] THE SYSTEM SHALL [expected behavior]
+  quote_context: 'Under ''Requirements with EARS Notation'': the requirements.md file uses EARS notation,
+    and each requirement follows this pattern'
+  accessed: '2026-12-22'
+- id: istqb-criteria-formats
+  claim: 'The ISTQB Foundation Level syllabus v4.0.1 (15 September 2024) names two most common formats
+    for acceptance criteria: scenario-oriented (Given/When/Then) and rule-oriented, for example a table
+    of inputs and outputs.'
+  where: section 2
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: Rule-oriented (e.g., bullet point verification list, or tabulated form of input-output mapping)
+  quote_context: Section 4.5.2, page 46, after 'The two most common formats are:'; the first of the two
+    is 'Scenario-oriented (e.g., Given/When/Then format used in BDD ...)'
+  accessed: '2026-12-22'
+- id: istqb-gaps-contradictions
+  claim: The same syllabus says that decision table testing also helps to find gaps and contradictions
+    in the requirements.
+  where: exercise 1
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: It also helps to find any gaps or contradictions in the requirements.
+  quote_context: Section 4.2.3, Decision Table Testing, page 41
+  accessed: '2026-12-22'
+- id: istqb-traceability-coverage
+  claim: The same syllabus says that tracing test cases to requirements can verify that the requirements
+    are covered by test cases.
+  where: exercise 2
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: Traceability of test cases to requirements can verify that the requirements are covered by test
+    cases.
+  quote_context: Section 1.4.4, page 21
+  accessed: '2026-12-22'
+- id: istqb-traceability-change
+  claim: The same syllabus says that good traceability makes it possible to determine the impact of changes.
+  where: exercise 2
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: good traceability makes it possible to determine the impact of changes
+  quote_context: Section 1.4.4, page 21, 'In addition to evaluating coverage, ...'
+  accessed: '2026-12-22'
+- id: istqb-one-test-per-partition
+  claim: 'The same syllabus describes equivalence partitioning: the elements of a partition are expected
+    to be processed in the same way, and therefore one test for each partition is sufficient. The lesson
+    measures where that expectation fails.'
+  where: section 5.2
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: Therefore, one test for each partition is sufficient.
+  quote_context: 'Section 4.2.1, page 39. The section begins: partitions are made ''based on the expectation
+    that all the elements of a given partition are to be processed in the same way by the test object'''
+  accessed: '2026-12-22'
+- id: istqb-boundary-values
+  claim: The same syllabus calls the minimum and maximum of a partition its boundary values and describes
+    boundary value analysis as testing them.
+  where: section 5.2
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: The minimum and maximum values of a partition are its boundary values.
+  quote_context: Section 4.2.2, page 40
+  accessed: '2026-12-22'
+- id: istqb-boundary-defects
+  claim: The same syllabus says that the typical defects found by boundary value analysis are boundaries
+    misplaced above or below their intended positions, or left out.
+  where: section 5.4
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: Typical defects found by BVA are located where implemented boundaries are misplaced to positions
+    above or below their intended positions or are omitted altogether.
+  quote_context: Section 4.2.2, page 40 (BVA is boundary value analysis)
+  accessed: '2026-12-22'
+- id: istqb-two-value-bva
+  claim: The syllabus has two versions of boundary value analysis. The 2-value version asks about each
+    boundary value and its closest neighbour in the adjacent partition. In a table without holes that
+    neighbour is the end of the next line, so checks at both ends of every line cover the same grams.
+  where: section 12
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: 'for each boundary value there are two coverage items: this boundary value and its closest neighbor
+    belonging to the adjacent partition'
+  quote_context: 'Section 4.2.2, page 40, which begins: ''This syllabus covers two versions of the BVA:
+    2-value and 3-value BVA.'' The last sentence of the claim is this lesson''s own reasoning about its
+    table'
+  accessed: '2026-12-22'
+- id: istqb-three-value-bva
+  claim: The syllabus's 3-value version asks about each boundary value and both its neighbours, so also
+    about the neighbour inside the same partition. The lesson's both_ends does not ask about that one.
+  where: section 12
+  source_url: https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+  source_title: ISTQB Certified Tester Foundation Level Syllabus v4.0.1
+  quote: 'for each boundary value there are three coverage items: this boundary value and both its neighbors'
+  quote_context: Section 4.2.2, page 40. What both_ends does is this lesson's own code
+  accessed: '2026-12-22'
+- id: python-decimal-fractions
+  claim: The Python tutorial (documentation of Python 3.15.3 on the access date) says that most decimal
+    fractions cannot be represented exactly as binary fractions.
+  where: exercise 3, the message you hand back
+  source_url: https://docs.python.org/3/tutorial/floatingpoint.html
+  source_title: 'Floating-Point Arithmetic: Issues and Limitations (Python documentation)'
+  quote: Unfortunately, most decimal fractions cannot be represented exactly as binary fractions.
+  quote_context: The tutorial's opening section on floating-point numbers
+  accessed: '2026-12-22'
+- id: anthropic-marks-complete
+  claim: Anthropic's engineering article of 26 November 2025 reports, as a failure mode of long-running
+    agents, Claude's tendency to mark a feature as complete without proper testing.
+  where: section 5.3
+  source_url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+  source_title: Effective harnesses for long-running agents
+  quote: One final major failure mode that we observed was Claude’s tendency to mark a feature as complete
+    without proper testing.
+  quote_context: The article's section on testing (the address now leads to www.anthropic.com/research/)
+  accessed: '2026-12-22'
+- id: speckit-claims-not-evidence
+  claim: The converge command of Spec Kit 1.5.1 (15 December 2026), GitHub's open source toolkit for coding
+    agents, tells the agent that completion claims are not evidence.
+  where: section 5.3
+  source_url: https://github.com/github/spec-kit/blob/v1.5.1/templates/commands/converge.md
+  source_title: 'Spec Kit 1.5.1: templates/commands/converge.md'
+  quote: completion claims are not evidence
+  quote_context: 'Step 4, ''Assess the Codebase and Classify Findings'': every task is checked again whatever
+    its checkbox says'
+  accessed: '2026-12-22'
+- id: speckit-what
+  claim: Spec Kit (1.5.1) describes itself as an open source toolkit for AI coding agents. It is published
+    by GitHub (the repository github/spec-kit).
+  where: section 5.3
+  source_url: https://github.com/github/spec-kit/blob/v1.5.1/README.md
+  source_title: 'Spec Kit 1.5.1: README'
+  quote: Spec Kit is an open source toolkit that gives AI coding agents structured processes, reusable
+    templates, and documented outcomes.
+  quote_context: The README's first sentence (broken over two lines in the file)
+  accessed: '2026-12-22'
+- id: speckit-unrequested
+  claim: The same command classifies code that nobody asked for as 'unrequested'.
+  where: section 5.4
+  source_url: https://github.com/github/spec-kit/blob/v1.5.1/templates/commands/converge.md
+  source_title: 'Spec Kit 1.5.1: templates/commands/converge.md'
+  quote: '**`unrequested`**: the code contains work not called for by the spec, plan, or tasks'
+  quote_context: Step 4, the list of gap types
+  accessed: '2026-12-22'
+- id: openspec-specs
+  claim: OpenSpec keeps the specifications of a system as files in an openspec/ folder of its repository;
+    they describe how the system behaves now.
+  where: exercise 4
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/concepts.md
+  source_title: 'OpenSpec 2.4.2: Concepts'
+  quote: they describe how your system currently behaves
+  quote_context: 'The section ''The Big Picture'': ''Specs are the source of truth'', kept in openspec/specs/'
+  accessed: '2026-12-22'
+- id: openspec-added
+  claim: OpenSpec 2.4.2 (21 December 2026) writes a change to a specification as requirements added, modified,
+    removed or renamed. Added ones are appended to the main specification.
+  where: exercise 4
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/concepts.md
+  source_title: 'OpenSpec 2.4.2: Concepts'
+  quote: Appended to main spec
+  quote_context: The table 'Delta Sections', row ADDED Requirements. The table has the rows ADDED, MODIFIED
+    and REMOVED; the fourth kind is in the schema (next entry)
+  accessed: '2026-12-22'
+- id: openspec-renamed
+  claim: 'OpenSpec 2.4.2 knows a fourth kind of change: a requirement that only gets another name. This
+    lesson''s Change leaves that kind out, and the text says that it has the first three.'
+  where: exercise 4
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/schemas/spec-driven/schema.yaml
+  source_title: 'OpenSpec 2.4.2: schemas/spec-driven/schema.yaml'
+  quote: '**RENAMED Requirements**: Name changes only - use FROM:/TO: format'
+  quote_context: The schema's list of delta operations, after ADDED, MODIFIED and REMOVED; src/core/specs-apply.ts
+    applies them in the order RENAMED, REMOVED, MODIFIED, ADDED
+  accessed: '2026-12-22'
+- id: openspec-modified
+  claim: In OpenSpec 2.4.2 a modified requirement replaces the existing one.
+  where: exercise 4
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/concepts.md
+  source_title: 'OpenSpec 2.4.2: Concepts'
+  quote: Replaces existing requirement
+  quote_context: The table 'Delta Sections', row MODIFIED Requirements
+  accessed: '2026-12-22'
+- id: openspec-removed
+  claim: In OpenSpec 2.4.2 a removed requirement is deleted from the main specification.
+  where: exercise 4
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/concepts.md
+  source_title: 'OpenSpec 2.4.2: Concepts'
+  quote: Deleted from main spec
+  quote_context: The table 'Delta Sections', row REMOVED Requirements
+  accessed: '2026-12-22'
+- id: openspec-two-mistakes
+  claim: 'OpenSpec''s guide to writing specifications names the two mistakes that this lesson''s change
+    function refuses: a real change marked as added, and new behaviour described as modified.'
+  where: exercise 4, why refuse at all
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/writing-specs.md
+  source_title: 'OpenSpec 2.4.2: Writing specs'
+  quote: If you mark a real change as ADDED, you end up with two competing requirements; if you describe
+    new behavior as MODIFIED, there's nothing to replace.
+  quote_context: The guide's section on the parts of a delta
+  accessed: '2026-12-22'
+- id: openspec-removed-missing
+  claim: 'OpenSpec 2.4.2 warns and goes on when a requirement to be removed is not in the specification;
+    it stops only when the name differs from an existing one in case or spacing alone. This lesson''s
+    rule is stricter: it refuses every unknown id.'
+  where: exercise 4, why refuse at all
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/src/core/specs-apply.ts
+  source_title: 'OpenSpec 2.4.2: src/core/specs-apply.ts'
+  quote: is not in the current spec; treating it as already removed.
+  quote_context: The text of the warning; the lines above it throw an error for a name that differs only
+    in case or interior whitespace
+  accessed: '2026-12-22'
+- id: openspec-typo
+  claim: OpenSpec's guide says that a one-line typing mistake does not need a full specification.
+  where: section 9
+  source_url: https://github.com/Fission-AI/OpenSpec/blob/v2.4.2/docs/writing-specs.md
+  source_title: 'OpenSpec 2.4.2: Writing specs'
+  quote: a one-line typo fix doesn't need three requirements and a design doc. Match the ceremony to the
+    stakes.
+  quote_context: The end of the section on the size of a change
+  accessed: '2026-12-22'
+- id: kiro-analyze
+  claim: 'As of the access date (the page shows ''Page updated: November 17, 2026'') Kiro''s documentation
+    offers an analysis of written requirements for logical inconsistencies, ambiguities and gaps. This
+    lesson has not tested it.'
+  where: section 9
+  source_url: https://kiro.dev/docs/specs/analyze-requirements/
+  source_title: Analyze Requirements (Kiro documentation)
+  quote: Before moving from requirements to design, you can ask Kiro to analyze your requirements for
+    logical inconsistencies, ambiguities, and gaps.
+  quote_context: The page's first sentence
+  accessed: '2026-12-22'
+- id: boeckeler-parseable
+  claim: Birgitta Böckeler (Thoughtworks) wrote on 15 October 2025, of the parseable specifications of
+    older model-driven development, that their structure allowed tool support for writing valid, complete
+    and consistent specifications.
+  where: section 9
+  source_url: https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+  source_title: 'Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl'
+  quote: We could provide the spec author with a lot of tool support to write valid, complete and consistent
+    specs.
+  quote_context: The article's look back at model-driven development, just before its conclusions
+  accessed: '2026-12-22'
+- id: boeckeler-sledgehammer
+  claim: In the same article Böckeler describes giving a small bug to such a tool (Kiro) and finds the
+    workflow far too heavy for it.
+  where: section 9
+  source_url: https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+  source_title: 'Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl'
+  quote: the workflow was like using a sledgehammer to crack a nut
+  quote_context: The section 'One workflow to fit all sizes?'
+  accessed: '2026-12-22'
+- id: esem-method
+  claim: Hill (ESEM 2026, published 5 October 2026) tested five hypotheses taken from vendors' claims
+    about spec-driven development against 88,052 pull requests from 119 open-source repositories.
+  where: section 9
+  source_url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84
+  source_title: 'Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects:
+    An Empirical Test of Spec-Driven Development Claims'
+  quote: We test five hypotheses derived from SDD vendor claims against 88,052 pull requests across 119
+    open-source repositories.
+  quote_context: Abstract, Method. The next sentence says that what is measured is 'specification artifacts
+    - overwhelmingly references to tracking issues and tickets'
+  accessed: '2026-12-22'
+- id: esem-result
+  claim: The study reports that none of the five hypotheses are supported.
+  where: section 9
+  source_url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84
+  source_title: 'Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects:
+    An Empirical Test of Spec-Driven Development Claims'
+  quote: None of the five hypotheses are supported.
+  quote_context: Abstract, Results
+  accessed: '2026-12-22'
+- id: esem-limit
+  claim: The study says that adoption of spec-driven development tools themselves remains untested, because
+    no repository in its sample commits their output.
+  where: section 9
+  source_url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84
+  source_title: 'Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects:
+    An Empirical Test of Spec-Driven Development Claims'
+  quote: 'SDD tool adoption itself remains untested: no repository in the sample commits such output.'
+  quote_context: Abstract, the statement of the study's scope
+  accessed: '2026-12-22'
+- id: agarwal-practice
+  claim: Agarwal and others (arXiv 2608.25202, version 5 of 16 November 2026) report that many practitioners
+    used spec-driven development selectively and mainly for new features, and reported more reliable agent
+    behaviour alongside greater planning and review costs.
+  where: section 9
+  source_url: https://arxiv.org/abs/2608.25202
+  source_title: Spec-Driven Development as Prescribed and as Practiced
+  quote: used SDD selectively and mainly for new features, and reported more reliable agent behavior alongside
+    greater planning and review costs
+  quote_context: Abstract; the subject of the sentence is 'many'. The study combines Reddit discussions,
+    interviews with 21 practitioners and 266 repositories
+  accessed: '2026-12-22'
+- id: jupyterlab-collapse
+  claim: In JupyterLab the code of a cell can be folded with the blue collapser button at the left of
+    the cell.
+  where: the line before the machinery cell
+  source_url: https://jupyterlab.readthedocs.io/en/stable/user/notebook.html
+  source_title: Notebooks (JupyterLab documentation)
+  quote: Collapse and expand code and output using the View menu or the blue collapser button on left
+    of each cell
+  quote_context: The page's list of what a notebook can do in JupyterLab
+  accessed: '2026-12-22'

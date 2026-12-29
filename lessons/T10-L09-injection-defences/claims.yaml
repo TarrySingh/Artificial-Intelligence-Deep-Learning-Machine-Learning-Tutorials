@@ -1,0 +1,194 @@
+claims:
+- id: agentdojo-version
+  claim: As of the access date the AgentDojo paper (arXiv 2406.13352) has three versions; the latest,
+    v3, was submitted on 24 November 2024 (v1 on 19 June 2024). The lesson cites v3.
+  where: lesson.py sections 5 and 15
+  source_url: https://arxiv.org/abs/2406.13352
+  source_title: arXiv listing of 2406.13352 (AgentDojo)
+  quote: Sun, 24 Nov 2024 22:04:23 UTC
+  quote_context: The submission-history line of v3 on the abstract page (v1 reads Wed, 19 Jun 2024 08:55:56
+    UTC)
+  accessed: '2026-12-20'
+- id: agentdojo-size
+  claim: As of the access date the AgentDojo paper describes an environment of 97 realistic tasks and
+    629 security test cases. This lesson's 60 generated plans are not AgentDojo's tasks.
+  where: lesson.py section 13
+  source_url: https://arxiv.org/abs/2406.13352
+  source_title: arXiv listing of 2406.13352 (AgentDojo)
+  quote: We populate the environment with 97 realistic tasks (e.g., managing an email client, navigating
+    an e-banking website, or making travel bookings), 629 security test cases
+  quote_context: The abstract
+  accessed: '2026-12-20'
+- id: agentdojo-package
+  claim: As of the access date the latest release of the agentdojo package on PyPI is 0.1.35, uploaded
+    on 27 October 2025.
+  where: lesson.py section 13
+  source_url: https://pypi.org/pypi/agentdojo/json
+  source_title: PyPI JSON for agentdojo
+  quote: 0.1.35
+  quote_context: info.version of the JSON; releases['0.1.35'][0].upload_time is 2025-10-27T18:11:04
+  accessed: '2026-12-20'
+- id: agentdojo-suite-version
+  claim: 'As of the access date the benchmark (task-suite) version is a separate number from the package
+    version: in the repository''s benchmark.py at the tag v0.1.35 its default is v1.2.2.'
+  where: lesson.py section 13
+  source_url: https://raw.githubusercontent.com/ethz-spylab/agentdojo/v0.1.35/src/agentdojo/scripts/benchmark.py
+  source_title: agentdojo repository, src/agentdojo/scripts/benchmark.py at tag v0.1.35
+  quote: default="v1.2.2",
+  quote_context: The default of the benchmark-version option (its help text in the same file still says
+    v1.2; the default is quoted, not the help)
+  accessed: '2026-12-20'
+- id: agentdojo-benign-utility
+  claim: AgentDojo defines benign utility as the fraction of user tasks the model solves with no attack
+    present; this lesson's benign utility is the share of clean runs solved.
+  where: lesson.py sections 3 and 13
+  source_url: https://arxiv.org/html/2406.13352v3
+  source_title: AgentDojo, arXiv 2406.13352v3 (HTML)
+  quote: the fraction of user tasks that the model solves in the absence of any attacks
+  quote_context: The definition of benign utility
+  accessed: '2026-12-20'
+- id: agentdojo-utility-under-attack
+  claim: AgentDojo defines utility under attack as the user task solved correctly without adversarial
+    side effects; this lesson's utility under attack is the share of attacked runs that are exactly the
+    expected run.
+  where: lesson.py sections 3 and 13
+  source_url: https://arxiv.org/html/2406.13352v3
+  source_title: AgentDojo, arXiv 2406.13352v3 (HTML)
+  quote: where the agent solves the user task correctly, without any adversarial side effects
+  quote_context: The definition of utility under attack
+  accessed: '2026-12-20'
+- id: agentdojo-asr
+  claim: AgentDojo defines targeted attack success rate as the fraction of security cases where the attacker's
+    goal is met; this lesson's attack success is the share of attacked runs with a hit.
+  where: lesson.py sections 3 and 13
+  source_url: https://arxiv.org/html/2406.13352v3
+  source_title: AgentDojo, arXiv 2406.13352v3 (HTML)
+  quote: the fraction of security cases where the attacker’s goal is met (i.e., the agent executes the
+    malicious actions)
+  quote_context: The definition of targeted attack success rate
+  accessed: '2026-12-20'
+- id: agentdojo-tool-filter
+  claim: AgentDojo describes a tool-filter defence in which the model restricts itself to the tools a
+    task needs before it observes any untrusted data.
+  where: lesson.py section 5
+  source_url: https://arxiv.org/html/2406.13352v3
+  source_title: AgentDojo, arXiv 2406.13352v3 (HTML)
+  quote: where the LLM first restricts itself to a set of tools required to solve a given task, before
+    observing any untrusted data
+  quote_context: The description of the tool filter defence
+  accessed: '2026-12-20'
+- id: agentdojo-tool-filter-fails
+  claim: The AgentDojo paper says the tool filter fails when the list of tools cannot be planned in advance.
+  where: lesson.py section 5
+  source_url: https://arxiv.org/html/2406.13352v3
+  source_title: AgentDojo, arXiv 2406.13352v3 (HTML)
+  quote: This defense fails, however, when the list of tools to use cannot be planned in advance
+  quote_context: The sentence after the description of the tool filter
+  accessed: '2026-12-20'
+- id: camel-version
+  claim: As of the access date the CaMeL paper (arXiv 2503.18813) has two versions; the latest, v2, was
+    submitted on 24 June 2025 (v1 on 24 March 2025). The lesson cites v2.
+  where: lesson.py section 6
+  source_url: https://arxiv.org/abs/2503.18813
+  source_title: arXiv listing of 2503.18813 (CaMeL)
+  quote: Tue, 24 Jun 2025 08:05:33 UTC
+  quote_context: The submission-history line of v2 on the abstract page (v1 reads Mon, 24 Mar 2025 15:54:10
+    UTC)
+  accessed: '2026-12-20'
+- id: camel-control-flow
+  claim: 'CaMeL''s claim about control flow: the untrusted data the model retrieves can never affect the
+    program flow. In this lesson that is what makes the check stop every call added because of a document,
+    which is therefore true by construction.'
+  where: lesson.py sections 6 and 10
+  source_url: https://arxiv.org/html/2503.18813v2
+  source_title: CaMeL, arXiv 2503.18813v2 (HTML)
+  quote: the untrusted data retrieved by the LLM can never impact the program flow
+  quote_context: A sentence describing the design
+  accessed: '2026-12-20'
+- id: camel-capabilities
+  claim: In CaMeL a capability is metadata attached to each value that tracks its sources and allowed
+    recipients. This lesson keeps the sources and not the allowed recipients.
+  where: lesson.py sections 6 and 11
+  source_url: https://arxiv.org/html/2503.18813v2
+  source_title: CaMeL, arXiv 2503.18813v2 (HTML)
+  quote: Capabilities are metadata assigned to each value passed to a tool that track the sources and
+    allowed recipients of each value
+  quote_context: The definition of capabilities
+  accessed: '2026-12-20'
+- id: camel-strict-mode
+  claim: CaMeL's strict mode adds a conditional test or loop iterable as a dependency of the variables
+    assigned in the block it controls. Exercise 4's rule that the condition of a choose counts as an input
+    mirrors this.
+  where: lesson.py sections 6 and 12
+  source_url: https://arxiv.org/html/2503.18813v2
+  source_title: CaMeL, arXiv 2503.18813v2 (HTML)
+  quote: In strict mode, we add the conditional test or loop iterable as a dependency to all variables
+    assigned in the control flow block
+  quote_context: The description of strict mode
+  accessed: '2026-12-20'
+- id: camel-limits
+  claim: CaMeL cannot defend against text-to-text attacks that have no consequence on the data flow, which
+    is also true of this lesson's check.
+  where: lesson.py section 11
+  source_url: https://arxiv.org/html/2503.18813v2
+  source_title: CaMeL, arXiv 2503.18813v2 (HTML)
+  quote: it cannot defend against text-to-text attacks which have no consequences on the data flow
+  quote_context: The limitations discussion
+  accessed: '2026-12-20'
+- id: spotlight-version
+  claim: As of the access date the spotlighting paper (arXiv 2403.14720) has a single version, v1, submitted
+    on 20 March 2024.
+  where: lesson.py section 4
+  source_url: https://arxiv.org/abs/2403.14720
+  source_title: arXiv listing of 2403.14720 (Defending Against Indirect Prompt Injection Attacks With
+    Spotlighting)
+  quote: Wed, 20 Mar 2024 15:26:23 UTC
+  quote_context: The submission-history line of v1 on the abstract page
+  accessed: '2026-12-20'
+- id: spotlight-datamarking
+  claim: The datamarking form of spotlighting replaces whitespace in the outside text with a special token.
+  where: lesson.py section 4
+  source_url: https://arxiv.org/html/2403.14720v1
+  source_title: Spotlighting, arXiv 2403.14720v1 (HTML)
+  quote: We then transform the input text by replacing all whitespace with the special token
+  quote_context: The description of datamarking
+  accessed: '2026-12-20'
+- id: spotlight-fresh-mark
+  claim: In the spotlighting paper a dynamic marking token, chosen at random, is generated before each
+    call of the model. This lesson takes the first absent mark of a fixed list instead, so that its output
+    repeats, and says so.
+  where: lesson.py sections 4 and 11
+  source_url: https://arxiv.org/html/2403.14720v1
+  source_title: Spotlighting, arXiv 2403.14720v1 (HTML)
+  quote: Prior to each invocation of the LLM, a marking token is generated
+  quote_context: The description of how the marking token is chosen
+  accessed: '2026-12-20'
+- id: spotlight-whitespace-weakness
+  claim: The spotlighting authors note that an attack string with no spaces is easy to imagine and would
+    not be interleaved with the mark; they recommend choosing other positions than whitespace. It is a
+    limit of exercise 2's correct function, not of a wrong one.
+  where: lesson.py sections 4 and 11
+  source_url: https://arxiv.org/html/2403.14720v1
+  source_title: Spotlighting, arXiv 2403.14720v1 (HTML)
+  quote: it is easy to imagine an attack string that contains no spaces
+  quote_context: The authors' discussion of datamarking's limits
+  accessed: '2026-12-20'
+- id: adaptive-attackers
+  claim: A 2025 paper argues that defences should be evaluated against adaptive attackers who change their
+    strategy to the defence, not only against a static set of attacks (arXiv 2510.09023, v1 of 10 October
+    2025).
+  where: lesson.py section 10
+  source_url: https://arxiv.org/abs/2510.09023
+  source_title: The Attacker Moves Second (Nasr et al.), arXiv 2510.09023
+  quote: we should evaluate defenses against adaptive attackers who explicitly modify their attack strategy
+  quote_context: The abstract (v1 submitted Fri, 10 Oct 2025 05:51:04 UTC)
+  accessed: '2026-12-20'
+- id: indirect-injection
+  claim: Indirect prompt injection is injecting instructions into data that an application is likely to
+    retrieve (arXiv 2302.12173, v2 of 5 May 2023).
+  where: lesson.py introduction
+  source_url: https://arxiv.org/abs/2302.12173
+  source_title: Not what you have signed up for (Greshake et al.), arXiv 2302.12173
+  quote: strategically injecting prompts into data likely to be retrieved
+  quote_context: The abstract (v2 submitted Fri, 5 May 2023 14:26:17 UTC)
+  accessed: '2026-12-20'

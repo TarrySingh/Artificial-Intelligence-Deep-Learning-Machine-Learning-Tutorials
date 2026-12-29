@@ -1,0 +1,560 @@
+claims:
+- id: gguf-version
+  claim: As of the access date the current GGUF version in the ggml header is 3.
+  where: exercise 1, rule 3; section 1
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/gguf.h
+  source_title: 'ggml: include/gguf.h at tag v1.3.0'
+  quote: '#define GGUF_VERSION 3'
+  quote_context: The version macro
+  accessed: '2026-12-20'
+- id: gguf-spec-version
+  claim: As of the access date the format document asks for version 3, which introduced big-endian support.
+    This lesson reads little-endian version 3 only.
+  where: exercise 1, rule 3; section 12
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Must be `3` for version described in this spec, which introduces big-endian support.
+  quote_context: The comment on the version field of gguf_header_t
+  accessed: '2026-12-20'
+- id: gguf-magic
+  claim: As of the access date the magic is the four bytes GGUF.
+  where: exercise 1, rule 1
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: 'Must be `GGUF` at the byte level: `0x47` `0x47` `0x55` `0x46`.'
+  quote_context: The comment on the magic field of gguf_header_t
+  accessed: '2026-12-20'
+- id: gguf-little-endian
+  claim: As of the access date files are little-endian unless a big-endian file is announced by other
+    means.
+  where: section 1
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Models are little-endian by default.
+  quote_context: The file-structure paragraph
+  accessed: '2026-12-20'
+- id: gguf-packed
+  claim: As of the access date the fields of a file, arrays included, are packed one after another with
+    no alignment of their own.
+  where: section 1
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Fields, including arrays, are written sequentially without alignment unless otherwise specified.
+  quote_context: The file-structure paragraph
+  accessed: '2026-12-20'
+- id: gguf-bool-spec
+  claim: As of the access date the document calls a bool byte other than 0 and 1 invalid.
+  where: exercise 2, bool; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Anything else is invalid, and should be treated as either the model being invalid or the reader
+    being buggy.
+  quote_context: The comment on GGUF_METADATA_VALUE_TYPE_BOOL
+  accessed: '2026-12-20'
+- id: gguf-bool-code
+  claim: As of the access date the ggml reader takes any non-zero bool byte as true. This lesson follows
+    the document and refuses it.
+  where: exercise 2, bool; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: dst = tmp != 0;
+  quote_context: The bool specialisation of the value reader
+  accessed: '2026-12-20'
+- id: gguf-nested-arrays-spec
+  claim: As of the access date the document allows nested arrays. This lesson refuses them.
+  where: exercise 2, array; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Arrays can be nested, and the length of the array is the number of elements in the array, not
+    the number of bytes.
+  quote_context: The comment on GGUF_METADATA_VALUE_TYPE_ARRAY
+  accessed: '2026-12-20'
+- id: gguf-nested-arrays-code
+  claim: As of the access date the ggml reader reads an array's element type with the same switch as a
+    value type, where an array type falls to the invalid-type branch, so it refuses an array of arrays.
+  where: exercise 2, array; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: key '%s' has invalid GGUF type %d
+  quote_context: The error message of the default branch of the type switch in gguf_init_from_file_impl
+  accessed: '2026-12-20'
+- id: gguf-version-code
+  claim: As of the access date the ggml reader refuses version 0, version 1 and any version above its
+    own; a version 2 file passes those tests.
+  where: exercise 1, rule 3; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: GGUFv1 is no longer supported, please use a more up-to-date version
+  quote_context: The version checks at the start of gguf_init_from_file_impl; the next check refuses a
+    version above GGUF_VERSION
+  accessed: '2026-12-20'
+- id: gguf-default-alignment
+  claim: As of the access date the default alignment is 32 when general.alignment is absent.
+  where: exercise 4; section 7
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: If the alignment is **not** specified, assume it is `32`.
+  quote_context: The general.alignment entry of the standardised keys
+  accessed: '2026-12-20'
+- id: gguf-alignment-spec
+  claim: As of the access date the document asks for an alignment that is a multiple of 8.
+  where: exercise 4; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: it must be a multiple of 8
+  quote_context: The general.alignment entry of the standardised keys
+  accessed: '2026-12-20'
+- id: gguf-alignment-code
+  claim: As of the access date the ggml reader refuses an alignment that is not a power of two. This lesson
+    demands both the document's and the code's rule.
+  where: exercise 4; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: alignment %zu is not a power of 2
+  quote_context: The error message after the alignment is read
+  accessed: '2026-12-20'
+- id: gguf-offset-relative
+  claim: As of the access date a tensor's offset is relative to the data section, not to the start of
+    the file.
+  where: exercise 4
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: This offset is relative to `tensor_data`, not to the start
+  quote_context: The comment on the offset field of gguf_tensor_info_t
+  accessed: '2026-12-20'
+- id: gguf-offset-aligned
+  claim: As of the access date a tensor's offset must be a multiple of the alignment.
+  where: exercise 4
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Must be a multiple of `ALIGNMENT`.
+  quote_context: The comment on the offset field of gguf_tensor_info_t
+  accessed: '2026-12-20'
+- id: gguf-offset-contiguous
+  claim: As of the access date the ggml reader requires each tensor's offset to be exactly the running
+    size of the data before it; one test covers unaligned, overlapping, gapped and out-of-order data.
+  where: exercise 4
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: if (ti.offset != ctx->size) {
+  quote_context: The offset check inside the tensor-info loop of gguf_init_from_file_impl
+  accessed: '2026-12-20'
+- id: gguf-padding
+  claim: As of the access date the file is padded with zero bytes to the next multiple of the alignment.
+  where: exercise 4; section 7
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: the file is padded with `0x00` bytes to the next multiple of `general.alignment`
+  quote_context: The file-structure paragraph
+  accessed: '2026-12-20'
+- id: gguf-name-spec
+  claim: As of the access date the document limits a tensor name to 64 bytes.
+  where: section 7; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: it must be at most 64 bytes long.
+  quote_context: The comment on the name field of gguf_tensor_info_t
+  accessed: '2026-12-20'
+- id: gguf-name-code
+  claim: As of the access date the ggml reader refuses a tensor name of 64 bytes or more (GGML_MAX_NAME
+    is 64). read_gguf in this lesson accepts up to 63 bytes.
+  where: section 7; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: if (name.length() >= GGML_MAX_NAME) {
+  quote_context: The name check inside the tensor-info loop
+  accessed: '2026-12-20'
+- id: ggml-max-dims
+  claim: As of the access date the maximum number of dimensions of a tensor is 4.
+  where: exercise 3, rule 1
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: '#define GGML_MAX_DIMS           4'
+  quote_context: The dimension limit macro
+  accessed: '2026-12-20'
+- id: gguf-row-block
+  claim: As of the access date the ggml reader checks that the row size of a quantised tensor is divisible
+    by the block size.
+  where: exercise 3, rule 4
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: check that row size is divisible by block size
+  quote_context: A comment in the tensor-info loop
+  accessed: '2026-12-20'
+- id: ggml-type-q4-0
+  claim: As of the access date the tensor type code of Q4_0 is 2.
+  where: section 1; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_Q4_0    = 2,
+  quote_context: The ggml_type enum
+  accessed: '2026-12-20'
+- id: ggml-type-q8-0
+  claim: As of the access date the tensor type code of Q8_0 is 8.
+  where: section 1; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_Q8_0    = 8,
+  quote_context: The ggml_type enum
+  accessed: '2026-12-20'
+- id: gguf-type-count-doc
+  claim: As of the access date the document's copy of the type enum ends at a count of 44.
+  where: section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGML_TYPE_COUNT   = 44,
+  quote_context: The last line of the document's copy of enum ggml_type
+  accessed: '2026-12-20'
+- id: gguf-type-count-header
+  claim: As of the access date the header's enum ends at a count of 144, so the document's copy is out
+    of date.
+  where: section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_COUNT   = 144,
+  quote_context: The last line of enum ggml_type
+  accessed: '2026-12-20'
+- id: gguf-header-authoritative
+  claim: As of the access date the document itself says that the header is authoritative for type codes
+    and block sizes.
+  where: section 11; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: which is authoritative and gains new values over time
+  quote_context: The sentence introducing the document's copy of enum ggml_type
+  accessed: '2026-12-20'
+- id: ggml-qnt-version
+  claim: As of the access date the quantisation version in the ggml header is 2.
+  where: section 12
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: '#define GGML_QNT_VERSION        2'
+  quote_context: The quantisation version macro
+  accessed: '2026-12-20'
+- id: gguf-qnt-version-key
+  claim: As of the access date the document says the quantisation version key must be present if any tensor
+    is quantised. The toy file carries it with the value 2.
+  where: section 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: If any tensors are quantized, this _must_ be present.
+  quote_context: The general.quantization_version entry of the standardised keys
+  accessed: '2026-12-20'
+- id: block-q4-0
+  claim: As of the access date a Q4_0 block is a half-precision scale followed by 16 bytes of 4-bit codes.
+  where: exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-common.h
+  source_title: 'ggml: src/ggml-common.h at tag v1.3.0'
+  quote: uint8_t qs[QK4_0 / 2]; // nibbles / quants
+  quote_context: The block_q4_0 struct, which has ggml_half d before it
+  accessed: '2026-12-20'
+- id: block-q8-0
+  claim: As of the access date a Q8_0 block is a half-precision scale followed by 32 signed bytes.
+  where: exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-common.h
+  source_title: 'ggml: src/ggml-common.h at tag v1.3.0'
+  quote: int8_t  qs[QK8_0]; // quants
+  quote_context: The block_q8_0 struct, which has ggml_half d before it
+  accessed: '2026-12-20'
+- id: q4-0-low-nibble
+  claim: As of the access date the ggml reference decoder reads weight j of a Q4_0 block from the low
+    nibble of byte j, minus 8.
+  where: exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-quants.c
+  source_title: 'ggml: src/ggml-quants.c at tag v1.3.0'
+  quote: const int x0 = (x[i].qs[j] & 0x0F) - 8;
+  quote_context: dequantize_row_q4_0
+  accessed: '2026-12-20'
+- id: q4-0-high-nibble
+  claim: As of the access date the ggml reference decoder writes the high nibble of byte j to weight j
+    + 16 of the block.
+  where: exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-quants.c
+  source_title: 'ggml: src/ggml-quants.c at tag v1.3.0'
+  quote: y[i*qk + j + qk/2] = x1*d;
+  quote_context: dequantize_row_q4_0, the second of its two stores (the same line also appears in the
+    Q5_0 and Q8_0 functions of that file)
+  accessed: '2026-12-20'
+- id: q4-0-signed-scale
+  claim: 'As of the access date the ggml reference quantiser stores a signed scale: the largest-magnitude
+    weight divided by minus 8.'
+  where: section 2; exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-quants.c
+  source_title: 'ggml: src/ggml-quants.c at tag v1.3.0'
+  quote: const float d  = max / -8;
+  quote_context: quantize_row_q4_0_ref
+  accessed: '2026-12-20'
+- id: q8-0-scale
+  claim: As of the access date the ggml reference quantiser sets the Q8_0 scale to the largest magnitude
+    divided by 127.
+  where: section 2; exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-quants.c
+  source_title: 'ggml: src/ggml-quants.c at tag v1.3.0'
+  quote: const float d = amax / ((1 << 7) - 1);
+  quote_context: quantize_row_q8_0_ref (the same line appears in a second function of that file)
+  accessed: '2026-12-20'
+- id: q8-0-decode
+  claim: As of the access date the ggml reference decoder multiplies each signed byte of a Q8_0 block
+    by the block's scale.
+  where: exercise 5
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/ggml-quants.c
+  source_title: 'ggml: src/ggml-quants.c at tag v1.3.0'
+  quote: y[i*qk + j] = x[i].qs[j]*d;
+  quote_context: dequantize_row_q8_0
+  accessed: '2026-12-20'
+- id: gguf-py-shape-order
+  claim: As of the access date llama.cpp's Python reader gives a tensor's numpy shape as the stored dimensions
+    reversed.
+  where: exercise 3
+  source_url: https://github.com/ggml-org/llama.cpp/blob/f8de65784b4bce0bf7e1782e15daa7f7e19c11aa/gguf-py/gguf/gguf_reader.py
+  source_title: 'llama.cpp: gguf-py/gguf/gguf_reader.py at commit f8de657'
+  quote: np_dims = tuple(reversed(dims.tolist()))
+  quote_context: The reader's tensor construction
+  accessed: '2026-12-20'
+- id: q8-0-real-bpw
+  claim: As of the access date llama.cpp's llama-quantize README lists Q8_0 at 8.5008 bits per weight
+    on a Llama-3.1-8B model, a little above the figure of the block alone.
+  where: section 9
+  source_url: https://github.com/ggml-org/llama.cpp/blob/f8de65784b4bce0bf7e1782e15daa7f7e19c11aa/tools/quantize/README.md
+  source_title: 'llama.cpp: tools/quantize/README.md at commit f8de657'
+  quote: '|    Q8_0    |      8.5008 |'
+  quote_context: The Q8_0 row of the Llama-3.1-8B table
+  accessed: '2026-12-20'
+- id: gguf-value-type-uint8
+  claim: As of the access date the metadata value type code of UINT8 is 0.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_UINT8 = 0,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-int8
+  claim: As of the access date the metadata value type code of INT8 is 1.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_INT8 = 1,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-uint16
+  claim: As of the access date the metadata value type code of UINT16 is 2.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_UINT16 = 2,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-int16
+  claim: As of the access date the metadata value type code of INT16 is 3.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_INT16 = 3,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-uint32
+  claim: As of the access date the metadata value type code of UINT32 is 4.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_UINT32 = 4,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-int32
+  claim: As of the access date the metadata value type code of INT32 is 5.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_INT32 = 5,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-float32
+  claim: As of the access date the metadata value type code of FLOAT32 is 6.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_FLOAT32 = 6,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-bool
+  claim: As of the access date the metadata value type code of BOOL is 7.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_BOOL = 7,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-string
+  claim: As of the access date the metadata value type code of STRING is 8.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_STRING = 8,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-array
+  claim: As of the access date the metadata value type code of ARRAY is 9.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_ARRAY = 9,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-uint64
+  claim: As of the access date the metadata value type code of UINT64 is 10.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_UINT64 = 10,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-int64
+  claim: As of the access date the metadata value type code of INT64 is 11.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_INT64 = 11,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-value-type-float64
+  claim: As of the access date the metadata value type code of FLOAT64 is 12.
+  where: section 1; exercise 2
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: GGUF_METADATA_VALUE_TYPE_FLOAT64 = 12,
+  quote_context: enum gguf_metadata_value_type
+  accessed: '2026-12-20'
+- id: gguf-string-length
+  claim: As of the access date a string starts with its length in bytes, a uint64.
+  where: exercise 2, string; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: // The length of the string, in bytes.
+  quote_context: The comment on the len field (uint64_t) of gguf_string_t
+  accessed: '2026-12-20'
+- id: gguf-string-text
+  claim: As of the access date the text of a string is UTF-8 and is not ended by a NUL.
+  where: exercise 2, string; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: // The string as a UTF-8 non-null-terminated string.
+  quote_context: The comment on the string field of gguf_string_t
+  accessed: '2026-12-20'
+- id: gguf-string-code
+  claim: As of the access date the ggml reader reads the bytes of a string into memory after comparing
+    the length with a maximum and with the bytes left; the function holds no test that they are UTF-8.
+  where: section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: return read_raw(dst.data(), static_cast<size_t>(size)) == size;
+  quote_context: The last line of the string reader, bool read(std::string & dst)
+  accessed: '2026-12-20'
+- id: ggml-type-f32
+  claim: As of the access date the tensor type code of F32 is 0.
+  where: section 1; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_F32     = 0,
+  quote_context: The ggml_type enum
+  accessed: '2026-12-20'
+- id: ggml-type-f16
+  claim: As of the access date the tensor type code of F16 is 1.
+  where: section 1; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_F16     = 1,
+  quote_context: The ggml_type enum
+  accessed: '2026-12-20'
+- id: ggml-type-q4-1
+  claim: As of the access date the tensor type code of Q4_1 is 3.
+  where: section 1; exercise 3
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/include/ggml.h
+  source_title: 'ggml: include/ggml.h at tag v1.3.0'
+  quote: GGML_TYPE_Q4_1    = 3,
+  quote_context: The ggml_type enum
+  accessed: '2026-12-20'
+- id: gguf-dims-spec
+  claim: As of the access date the document gives a greatest number of dimensions, 4, and no least number.
+  where: exercise 3, rule 1; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/docs/gguf.md
+  source_title: 'ggml: docs/gguf.md at tag v1.3.0'
+  quote: Currently at most 4, but this may change in the future.
+  quote_context: The comment on the n_dimensions field of gguf_tensor_info_t
+  accessed: '2026-12-20'
+- id: gguf-dims-code
+  claim: As of the access date the ggml reader refuses more than 4 dimensions and does not refuse 0. This
+    lesson refuses 0.
+  where: exercise 3, rule 1; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: if (n_dims > GGML_MAX_DIMS) {
+  quote_context: The only test on n_dims in the tensor-info loop
+  accessed: '2026-12-20'
+- id: gguf-zero-dim-code
+  claim: As of the access date the ggml reader accepts a dimension of 0. This lesson refuses it.
+  where: exercise 3, rule 4; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: (a zero-element tensor is trivially representable)
+  quote_context: A comment in the tensor-info loop; the loop refuses a negative dimension only
+  accessed: '2026-12-20'
+- id: gguf-empty-name-code
+  claim: As of the access date the ggml reader tests a tensor name for a NUL byte, for its length and
+    for a duplicate, and not for being empty. read_gguf in this lesson refuses an empty name.
+  where: section 7; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: if (ok && name.find('\0') != std::string::npos) {
+  quote_context: The first of the three tests on a tensor name in the tensor-info loop
+  accessed: '2026-12-20'
+- id: gguf-last-padding-code
+  claim: As of the access date the ggml reader, when it loads the weights, reads a data section whose
+    size includes the padding after the last tensor, so a file cut before that padding is refused. This
+    lesson does not demand it.
+  where: exercise 4; section 11
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/src/gguf.cpp
+  source_title: 'ggml: src/gguf.cpp at tag v1.3.0'
+  quote: ok = ok && gr.read(data->data, ctx->size);
+  quote_context: gguf_init_from_file_impl; ctx->size is the sum of the padded tensor sizes
+  accessed: '2026-12-20'
+- id: ggml-licence
+  claim: As of the access date ggml is under the MIT licence.
+  where: section 14
+  source_url: https://github.com/ggml-org/ggml/blob/v1.3.0/LICENSE
+  source_title: 'ggml: LICENSE at tag v1.3.0'
+  quote: MIT License
+  quote_context: The first line of the file
+  accessed: '2026-12-20'
+- id: llamacpp-reads-gguf
+  claim: As of the access date llama.cpp's tools read GGUF files.
+  where: introduction
+  source_url: https://github.com/ggml-org/llama.cpp/blob/f8de65784b4bce0bf7e1782e15daa7f7e19c11aa/tools/quantize/README.md
+  source_title: 'llama.cpp: tools/quantize/README.md at commit f8de657'
+  quote: This tool takes a GGUF input model file
+  quote_context: The first sentence of the llama-quantize guide
+  accessed: '2026-12-20'
+- id: ollama-imports-gguf
+  claim: As of the access date Ollama imports GGUF files.
+  where: introduction
+  source_url: https://github.com/ollama/ollama/blob/98acec40ae2b3ed361fc5117e5b2ae81a4bf5c18/docs/import.mdx
+  source_title: 'Ollama: docs/import.mdx at commit 98acec4'
+  quote: 'To import a single-file GGUF model, create a `Modelfile` containing:'
+  quote_context: The section Importing a GGUF model
+  accessed: '2026-12-20'
+- id: q4-k-m-example
+  claim: As of the access date llama.cpp's quantising guide uses Q4_K_M as its example.
+  where: section 11
+  source_url: https://github.com/ggml-org/llama.cpp/blob/f8de65784b4bce0bf7e1782e15daa7f7e19c11aa/tools/quantize/README.md
+  source_title: 'llama.cpp: tools/quantize/README.md at commit f8de657'
+  quote: 'For example, quantize to `Q4_K_M` using a command like the following:'
+  quote_context: The section Quantize the GGUF
+  accessed: '2026-12-20'
+- id: k-quant-mixtures
+  claim: As of the access date llama-quantize makes k-quant files as mixtures of tensor types unless it
+    is told not to.
+  where: section 2; section 11
+  source_url: https://github.com/ggml-org/llama.cpp/blob/f8de65784b4bce0bf7e1782e15daa7f7e19c11aa/tools/quantize/README.md
+  source_title: 'llama.cpp: tools/quantize/README.md at commit f8de657'
+  quote: disable k-quant mixtures and quantizes all tensors to the same type
+  quote_context: The entry of the --pure option
+  accessed: '2026-12-20'

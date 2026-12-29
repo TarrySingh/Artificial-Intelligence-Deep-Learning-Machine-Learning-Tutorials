@@ -146,7 +146,7 @@ def social(fonts):
                                     fc="#000000", ec=hsl(0, 0, 32), lw=1.2))
         text(ax, x + 18, y + 27, c, regular, 20, hsl(0, 0, 88))
         x += w + 12
-    text(ax, M, 598, "From the team building Synapsa  \u00b7  synapsa.realai.eu", regular, 20, hsl(0, 0, 55))
+    text(ax, M, 598, "From the team building Synapsa  \u00b7  learn.synapsa.realai.eu", regular, 20, hsl(0, 0, 55))
     fig.savefig(OUT / "social-preview.png", dpi=100, facecolor="#000000")
     plt.close(fig)
     print("  wrote brand/social-preview.png  (1280 x 640 px)")

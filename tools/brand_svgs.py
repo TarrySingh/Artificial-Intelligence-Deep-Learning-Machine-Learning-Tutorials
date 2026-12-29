@@ -468,16 +468,16 @@ def chip(t: dict, service: str) -> str:
 def invite(t: dict) -> str:
     """The invitation banner, in the page's own register: a card like every other piece of artwork
     here, with the page's one pillow. Three lines at 56 px, so it reads as 19 px on a phone."""
-    svg = Svg(960, 320, "Worked solutions and your score come with free enrolment on Synapsa")
+    svg = Svg(960, 320, "Free, hands-on AI lessons that run anywhere, by Synapsa")
     panel(svg, t, 24)
     s, x0, y0 = 2.0, 38, 30
     svg.add(circle(x0 + 11 * s, y0 + 16 * s, 6.5 * s, t["blue"]), circle(x0 + 24 * s, y0 + 16 * s, 3.6 * s, t["saffron"]),
             path(f"M{num(x0 + 17 * s)} {num(y0 + 16 * s)}Q{num(x0 + 20.5 * s)} {num(y0 + 10 * s)} "
                  f"{num(x0 + 23 * s)} {num(y0 + 16 * s)}", t["head"], 2.2 * s))
     size, track = 56, -0.03
-    svg.text("Worked solutions and", "g700", size, 48, 150, t["head"], track)
-    svg.text("your score come with", "g700", size, 48, 214, t["head"], track)
-    w = svg.text("free enrolment on", "g700", size, 48, 278, t["head"], track)
+    svg.text("Free, hands-on", "g700", size, 48, 150, t["head"], track)
+    svg.text("AI lessons that run", "g700", size, 48, 214, t["head"], track)
+    w = svg.text("anywhere, by", "g700", size, 48, 278, t["head"], track)
     px = 48 + w + 20
     ww = faces()["g700"].width("Synapsa", size, track)
     if px + ww + 64 > 912 or w > 860:

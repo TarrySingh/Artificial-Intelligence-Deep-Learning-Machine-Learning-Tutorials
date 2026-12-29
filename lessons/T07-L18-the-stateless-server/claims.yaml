@@ -1,0 +1,685 @@
+claims:
+- id: versioning
+  claim: As of the access date the current revision of the Model Context Protocol is 2026-07-28.
+  where: title screen, sections 1 and 13
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning
+  source_title: Versioning (MCP documentation)
+  quote: The current protocol version is 2026-07-28.
+  quote_context: The page's section on revisions. A version is the date of the last change that broke
+    compatibility, not a release date, and the lesson does not call it one.
+  accessed: '2026-12-22'
+- id: changes-stateless
+  claim: 'The revision removed the opening handshake: every request carries its protocol version and the
+    client''s capabilities in _meta.'
+  where: title screen, sections 1 and 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: 'Make MCP stateless: remove the initialize/notifications/initialized handshake. Every request
+    now carries its protocol version and client capabilities in _meta'
+  quote_context: Major change 2
+  accessed: '2026-12-22'
+- id: changes-sessions
+  claim: The revision removed protocol-level sessions and the session header.
+  where: title screen, section 2
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: Remove protocol-level sessions and the Mcp-Session-Id header from the Streamable HTTP transport.
+  quote_context: Major change 1
+  accessed: '2026-12-22'
+- id: changes-handles
+  claim: State that spans several calls is named by a handle that the server makes and the client passes
+    as an ordinary argument.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: Servers that need cross-call state use explicit, server-minted handles passed as ordinary tool
+    arguments
+  quote_context: Major change 1
+  accessed: '2026-12-22'
+- id: lost-response
+  claim: A client whose reply was lost sends the request again, as a new request with a new id. This is
+    why the same yes can arrive twice.
+  where: section 9
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: A broken response stream loses the in-flight request; to retry, clients send a new request with
+    a new request ID
+  quote_context: 'Major change 9. Reworded on the page between 22 and 29 December 2026: it said that clients
+    MUST re-issue the request.'
+  accessed: '2026-12-29'
+- id: mrtr
+  claim: A server that needs an answer returns a result of type input_required, with its questions in
+    inputRequests.
+  where: sections 1, 4 and 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: 'Servers return an InputRequiredResult (resultType: "input_required") whose inputRequests field
+    carries the requests for the additional information needed to process the request.'
+  quote_context: Major change 7
+  accessed: '2026-12-22'
+- id: input-responses
+  claim: The app answers by sending the original request again, with the answers in inputResponses.
+  where: sections 1 and 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: Clients respond with inputResponses on a retry of the original request providing the requested
+    information.
+  quote_context: Major change 7
+  accessed: '2026-12-22'
+- id: new-codes
+  claim: Besides -32022 the revision has the codes -32020 (HTTP headers that do not match the body) and
+    -32021 (a missing client capability).
+  where: section 8
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_title: Key Changes (MCP specification 2026-07-28)
+  quote: HeaderMismatch -32001 → -32020, MissingRequiredClientCapability -32003 → -32021, UnsupportedProtocolVersion
+    -32004 → -32022
+  quote_context: Minor change 12, on the renumbering of the codes
+  accessed: '2026-12-22'
+- id: stateless
+  claim: A server judges each request by itself and infers nothing from earlier requests, not even on
+    the same connection.
+  where: title screen, section 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: A server processes each request independently; no state should be inferred from previous requests,
+    even those on the same connection or stream.
+  quote_context: The section on statelessness
+  accessed: '2026-12-22'
+- id: not-a-session
+  claim: 'A connection is not a customer: a server may not carry a version, a capability or an identity
+    over from an earlier request on the same connection.'
+  where: section 3, See it break
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: Servers MUST NOT rely on prior requests over the same connection to establish context (e.g.,
+    capabilities, protocol version, client identity).
+  quote_context: The first rule after the word Specifically, in the section on statelessness
+  accessed: '2026-12-22'
+- id: mixed-requests
+  claim: Requests that have nothing to do with each other may arrive mixed on one connection.
+  where: section 3, See it break
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: clients may interleave unrelated requests on the same transport, and a server must not treat
+    connection or process identity as a proxy for conversation or session continuity.
+  quote_context: The note in the section on statelessness
+  accessed: '2026-12-22'
+- id: required-fields
+  claim: A request that lacks its protocol version or its client capabilities is refused with -32602.
+  where: exercise 1, line 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: A request missing any required field is malformed; the server MUST reject it with JSON-RPC error
+    code -32602 (Invalid params).
+  quote_context: Below the table of per-request fields, where both are marked as required and clientInfo
+    is not
+  accessed: '2026-12-22'
+- id: missing-capability
+  claim: A request that needs a capability the client did not declare is refused with -32021, and the
+    data names what is missing.
+  where: exercise 1, line 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: the server MUST return a MissingRequiredClientCapabilityError (-32021) whose data.requiredCapabilities
+    lists the missing capabilities.
+  quote_context: The paragraph on capabilities the client has not declared
+  accessed: '2026-12-22'
+- id: needs-a-form
+  claim: 'The data of the error for a client without elicitation is {"requiredCapabilities": {"elicitation":
+    {}}}, as in the example of the schema page.'
+  where: exercise 1, NEEDS_A_FORM
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/schema
+  source_title: Schema reference (MCP specification 2026-07-28)
+  quote: Server requires the elicitation capability for this request
+  quote_context: The message in the example of MissingRequiredClientCapabilityError. The data below it
+    is the value this lesson uses
+  accessed: '2026-12-22'
+- id: one-sentence
+  claim: The message of an error is one concise sentence.
+  where: exercise 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/schema
+  source_title: Schema reference (MCP specification 2026-07-28)
+  quote: The message SHOULD be limited to a concise single sentence.
+  quote_context: Error, message
+  accessed: '2026-12-22'
+- id: client-info
+  claim: The app's own name in clientInfo is not verified by anybody.
+  where: sections 1 and 11
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: are self-reported by the sender and are not verified by the protocol.
+  quote_context: The note on clientInfo and serverInfo
+  accessed: '2026-12-22'
+- id: old-codes
+  claim: A code from -32000 to -32019 says nothing certain about a server, whatever its data holds. The
+    checks use -32004 with a list.
+  where: exercise 4, line 2
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
+  source_title: Overview (MCP specification 2026-07-28)
+  quote: receivers MUST NOT assume any specific meaning for these codes.
+  quote_context: The bullet on the range -32000 to -32019, which makes one exception, -32002
+  accessed: '2026-12-22'
+- id: wrong-version
+  claim: A server that does not speak the requested version answers with an error that lists the versions
+    it does speak. The page's example shows the code -32022 and the data.
+  where: exercise 1, line 2
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: it MUST respond with an UnsupportedProtocolVersionError listing the versions it does support
+  quote_context: The section on protocol version negotiation
+  accessed: '2026-12-22'
+- id: nothing-in-common
+  claim: A client that shares no version with a new server tells the user.
+  where: exercise 4, line 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: or surface an error to the user if no compatible version exists.
+  quote_context: The sentence below the example of the error
+  accessed: '2026-12-22'
+- id: discover-must
+  claim: Every server of the new revision answers server/discover.
+  where: sections 6 and 8
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: Servers MUST implement server/discover.
+  quote_context: The section on protocol version negotiation
+  accessed: '2026-12-22'
+- id: legacy-term
+  claim: An old server is one that wants an initialize handshake, up to and including revision 2025-11-25.
+  where: sections 2 and 8
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: protocol versions that establish a session with an initialize handshake (2025-11-25 and earlier).
+  quote_context: The section on terminology
+  accessed: '2026-12-22'
+- id: initialize-on-modern
+  claim: A server that speaks only new versions names them in the error it gives to an old client.
+  where: section 8
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: SHOULD name the protocol versions it supports in any error it returns to an initialize request
+  quote_context: The section on backward compatibility
+  accessed: '2026-12-22'
+- id: no-way-forward
+  claim: An old client cannot move to the new revision by itself, and that error may be all its user ever
+    sees.
+  where: section 8
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning
+  source_title: Versioning and Compatibility (MCP specification 2026-07-28)
+  quote: legacy clients have no fall-forward mechanism, and this message may be the only diagnostic they
+    can surface to users.
+  quote_context: The same paragraph
+  accessed: '2026-12-22'
+- id: empty-capabilities
+  claim: Capabilities of {} are an answer (nothing extra), and they are declared again with every request.
+  where: exercise 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/schema
+  source_title: Schema reference (MCP specification 2026-07-28)
+  quote: an empty object means the client supports no optional capabilities. Servers MUST NOT infer capabilities
+    from prior requests.
+  quote_context: RequestMetaObject, clientCapabilities
+  accessed: '2026-12-22'
+- id: form-mode
+  claim: An elicitation entry of {} means that the app can show forms.
+  where: exercise 1, can_show_form
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: For backwards compatibility, an empty capabilities object is equivalent to declaring support
+    for form mode only
+  quote_context: The section on capabilities
+  accessed: '2026-12-22'
+- id: form-mode-must
+  claim: A server may not send a form to an app that declared only links.
+  where: exercise 1, can_show_form
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: Servers MUST NOT send elicitation requests with modes that are not supported by the client.
+  quote_context: The section on capabilities
+  accessed: '2026-12-22'
+- id: user-from-auth
+  claim: Who the customer is comes from a verified login, never from the message.
+  where: section 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: Servers MUST NOT rely on client-provided user identification without server verification, as
+    this can be forged.
+  quote_context: The section on security considerations
+  accessed: '2026-12-22'
+- id: accept
+  claim: The action accept means that the customer sent the form with its data.
+  where: exercise 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: User explicitly approved and submitted with data
+  quote_context: The section on response actions
+  accessed: '2026-12-22'
+- id: cancel-is-not-no
+  claim: The action cancel means that the customer closed the form without choosing. In this lab that
+    is not a yes.
+  where: exercise 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: User dismissed without making an explicit choice
+  quote_context: The section on response actions
+  accessed: '2026-12-22'
+- id: no-content
+  claim: A declined or closed form usually carries no content.
+  where: exercise 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation
+  source_title: Elicitation (MCP specification 2026-07-28)
+  quote: The content field is typically omitted
+  quote_context: The section on response actions, said of decline and of cancel
+  accessed: '2026-12-22'
+- id: old-version-answer
+  claim: In revision 2025-11-25 a server answered an unknown version with another version it speaks, in
+    a successful result.
+  where: section 3
+  source_url: https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+  source_title: Lifecycle (MCP specification 2025-11-25)
+  quote: Otherwise, the server MUST respond with another protocol version it supports.
+  quote_context: The section on version negotiation
+  accessed: '2026-12-22'
+- id: headers
+  claim: Over HTTP each request repeats its protocol version in a header.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  source_title: Streamable HTTP (MCP specification 2026-07-28)
+  quote: Every POST request to the MCP endpoint MUST include an MCP-Protocol-Version header.
+  quote_context: The section on the protocol version header
+  accessed: '2026-12-22'
+- id: headers-method
+  claim: Over HTTP the headers Mcp-Method and, for a tool call, Mcp-Name are required too.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  source_title: Streamable HTTP (MCP specification 2026-07-28)
+  quote: These headers are REQUIRED for compliance.
+  quote_context: Below the table of standard request headers, which says for which requests each one is
+    required
+  accessed: '2026-12-22'
+- id: headers-match
+  claim: The header says the same as the body.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  source_title: Streamable HTTP (MCP specification 2026-07-28)
+  quote: The header value MUST match the io.modelcontextprotocol/protocolVersion field carried in the
+    request body's _meta.
+  quote_context: The section on the protocol version header
+  accessed: '2026-12-22'
+- id: headers-why
+  claim: The headers are there so that a gateway can route a request without reading its body.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
+  source_title: Streamable HTTP (MCP specification 2026-07-28)
+  quote: so that intermediaries (load balancers, gateways, observability tooling) can route and inspect
+    requests without parsing the body.
+  quote_context: The section on request metadata
+  accessed: '2026-12-22'
+- id: mrtr-no-state
+  claim: A server can ask a question and keep nothing while it waits.
+  where: section 4
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: it allows servers to request additional information without maintaining any server-side state.
+  quote_context: The section on the basic workflow
+  accessed: '2026-12-22'
+- id: mrtr-echo
+  claim: The client hands the note back exactly as it got it.
+  where: section 4
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: the client MUST echo back the exact value of that field when retrying the original request.
+  quote_context: Client requirement 2
+  accessed: '2026-12-22'
+- id: mrtr-new-id
+  claim: The second request is a request of its own, with a new id.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: The JSON-RPC id MUST be different between the initial request and the retry, as they are independent
+    requests.
+  quote_context: Client requirement 3
+  accessed: '2026-12-22'
+- id: state-attacker
+  claim: A server treats the note as something an attacker may have written.
+  where: section 4
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: servers MUST treat requestState as an attacker-controlled input.
+  quote_context: Server requirement 4
+  accessed: '2026-12-22'
+- id: state-integrity
+  claim: A note that influences what the server does is protected with a stamp, and refused when the stamp
+    does not fit.
+  where: exercise 2, line 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: servers MUST protect its integrity (e.g. HMAC or AEAD) and MUST reject state that fails verification.
+  quote_context: Server requirement 4
+  accessed: '2026-12-22'
+- id: state-who
+  claim: The note says who was asked, and is refused from anybody else.
+  where: exercise 2, line 2
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: the authenticated principal, rejecting state presented by a different principal.
+  quote_context: Server requirement 5, a list of what a server SHOULD include and verify
+  accessed: '2026-12-22'
+- id: state-what
+  claim: The note says which request it belongs to, and is refused on another one.
+  where: exercise 2, line 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: an identifier for the originating request, e.g. the method name and a digest of its salient parameters,
+    rejecting state presented on a request that does not match.
+  quote_context: Server requirement 5
+  accessed: '2026-12-22'
+- id: state-when
+  claim: The note has a short life, and is refused afterwards.
+  where: exercise 2, line 4
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: a short expiry (TTL), rejecting state presented after it lapses;
+  quote_context: Server requirement 5
+  accessed: '2026-12-22'
+- id: state-not-once
+  claim: 'A good note can come back twice: the checks on it do not make it single-use.'
+  where: sections 4 and 5
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: these measures bound the replay window and prevent cross-user and cross-request reuse, but do
+    not by themselves guarantee single-use.
+  quote_context: The warning below server requirement 5
+  accessed: '2026-12-22'
+- id: state-once-yours
+  claim: Acting at most once is the server's own duty.
+  where: section 5
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: Servers for which a given requestState must be consumed at most once (e.g., one-time redemptions)
+    MUST enforce that invariant server-side.
+  quote_context: The same warning
+  accessed: '2026-12-22'
+- id: ask-again
+  claim: When the answer is missing, the server asks again.
+  where: exercise 3, line 3
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr
+  source_title: Multi Round-Trip Requests (MCP specification 2026-07-28)
+  quote: the server SHOULD respond with a new InputRequiredResult requesting the missing information again,
+    rather than returning an error.
+  quote_context: The section on error handling
+  accessed: '2026-12-22'
+- id: tool-order
+  claim: The list of tools always comes in the same order.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  source_title: Tools (MCP specification 2026-07-28)
+  quote: Servers SHOULD return tools in a deterministic order (i.e., the same ordering across requests
+    when the underlying set of tools has not changed).
+  quote_context: The section on capabilities
+  accessed: '2026-12-22'
+- id: tools-per-caller
+  claim: The list of tools may differ from caller to caller.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  source_title: Tools (MCP specification 2026-07-28)
+  quote: The set MAY vary by the authorization presented on the request
+  quote_context: The section on capabilities
+  accessed: '2026-12-22'
+- id: unknown-tool
+  claim: A call of an unknown tool is a protocol error. The page's example has the code -32602.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  source_title: Tools (MCP specification 2026-07-28)
+  quote: 'Unknown tool: invalid_tool_name'
+  quote_context: The example of a protocol error, in the section on error handling
+  accessed: '2026-12-22'
+- id: handle-name
+  claim: A handle is a name and gives no rights.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  source_title: Tools (MCP specification 2026-07-28)
+  quote: For authenticated servers, a handle is a name, not a capability.
+  quote_context: The section on state handles, under Authorization
+  accessed: '2026-12-22'
+- id: handle-expired
+  claim: The reply to an expired or unknown handle says so, so that the caller can open a new one.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  source_title: Tools (MCP specification 2026-07-28)
+  quote: A call against an expired or unknown handle should return a tool execution error that says so,
+    so the model can recover by creating a new one.
+  quote_context: The section on state handles, under Expiry errors
+  accessed: '2026-12-22'
+- id: cache-hints
+  claim: Answers to server/discover and tools/list must say how long, and for whom, they may be kept (ttlMs
+    and cacheScope).
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching
+  source_title: Caching (MCP specification 2026-07-28)
+  quote: 'Servers MUST include caching hints on results with resultType: "complete" returned by the following
+    operations'
+  quote_context: The section on cacheable results, whose list includes both
+  accessed: '2026-12-22'
+- id: cache-fresh
+  claim: An answer is fresh while the time is before its arrival plus ttlMs.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching
+  source_title: Caching (MCP specification 2026-07-28)
+  quote: now < t_received + ttlMs
+  quote_context: The section on the freshness calculation
+  accessed: '2026-12-22'
+- id: cache-public
+  claim: A public answer may be kept and shown to everybody.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching
+  source_title: Caching (MCP specification 2026-07-28)
+  quote: MAY store and serve the cached response to any user.
+  quote_context: The table of cache scopes
+  accessed: '2026-12-22'
+- id: cache-private
+  claim: A private answer is never shown to another person.
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching
+  source_title: Caching (MCP specification 2026-07-28)
+  quote: Caches MUST NOT be shared across authorization contexts (e.g. a different access token requires
+    a different cache).
+  quote_context: The table of cache scopes
+  accessed: '2026-12-22'
+- id: list-not-a-lock
+  claim: 'Hiding a tool from a list does not protect it: the server checks each use.'
+  where: section 6
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching
+  source_title: Caching (MCP specification 2026-07-28)
+  quote: MUST NOT rely on cacheScope alone to prevent unauthorized access to primitives.
+  quote_context: The section on security considerations
+  accessed: '2026-12-22'
+- id: handle-possession
+  claim: Holding a handle proves nothing about who you are.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  source_title: Security Best Practices (MCP documentation)
+  quote: MCP servers MUST NOT treat possession of a state handle as authentication.
+  quote_context: The section on state handle hijacking
+  accessed: '2026-12-22'
+- id: handle-bound
+  claim: Stored state is filed under the person and the handle together.
+  where: section 7
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  source_title: Security Best Practices (MCP documentation)
+  quote: for example by keying stored state as <user_id>:<handle>
+  quote_context: The same section
+  accessed: '2026-12-22'
+- id: handle-random
+  claim: A real handle comes from a secure random generator. The one in this lesson is seeded so that
+    the page prints the same on every machine.
+  where: section 7, the comment in open_pickup
+  source_url: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  source_title: Security Best Practices (MCP documentation)
+  quote: MCP servers SHOULD use secure, non-deterministic handles generated with secure random number
+    generators.
+  quote_context: The same section
+  accessed: '2026-12-22'
+- id: probe-modern-error
+  claim: 'The error -32022 comes from a new server: choose from its list, and do not begin the old handshake.'
+  where: exercise 4, line 1
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  source_title: stdio (MCP specification 2026-07-28)
+  quote: the server is modern but does not support the requested version. Use one of the versions in its
+    advertised supported list. Do not fall back to initialize.
+  quote_context: The section on backward compatibility
+  accessed: '2026-12-22'
+- id: probe-any-error
+  claim: 'Any other error, or no reply in time, means an old server: use the handshake.'
+  where: exercise 4, line 2
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  source_title: stdio (MCP specification 2026-07-28)
+  quote: 'The server returns any other error, or does not respond within a reasonable timeout: the server
+    is legacy. Fall back to the initialize handshake.'
+  quote_context: The section on backward compatibility
+  accessed: '2026-12-22'
+- id: probe-not-one-code
+  claim: The way back to the handshake may not depend on one special code.
+  where: exercise 4 and section 11
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
+  source_title: stdio (MCP specification 2026-07-28)
+  quote: The fallback MUST NOT be keyed to one specific error code
+  quote_context: The section on backward compatibility
+  accessed: '2026-12-22'
+- id: sdk-version
+  claim: On 22 December 2026 the official Python SDK, the package mcp, was at version 2.4.0.
+  where: sections 3, 10 and 13
+  source_url: https://pypi.org/project/mcp/2.4.0/
+  source_title: mcp 2.4.0 on PyPI
+  quote: mcp 2.4.0
+  quote_context: The heading of the page of this release. On 22 December 2026 the project page, https://pypi.org/project/mcp/,
+    had the same heading. The release files were uploaded on 18 December 2026 (UTC). Version 2.4.1 followed
+    on 23 December 2026 (UTC), and the page of this release now says that a newer one is available.
+  accessed: '2026-12-23'
+- id: sdk-default-key
+  claim: 'By default each process of the SDK makes its own sealing key, so a confirmation that reaches
+    another process is refused with -32602: row two of the table of the day.'
+  where: sections 9 and 10
+  source_url: https://py.sdk.modelcontextprotocol.io/run/deploy/
+  source_title: Deploy & scale (MCP Python SDK documentation)
+  quote: The default requestState key is os.urandom(32), minted per process. A multi-round-trip retry
+    that reaches a different worker fails with -32602
+  quote_context: The recap
+  accessed: '2026-12-22'
+- id: sdk-fix
+  claim: The way out is to give every copy the same keys and the same server name.
+  where: section 10
+  source_url: https://py.sdk.modelcontextprotocol.io/run/deploy/
+  source_title: Deploy & scale (MCP Python SDK documentation)
+  quote: The fix is RequestStateSecurity(keys=[...]) and the same server name on every instance.
+  quote_context: The recap
+  accessed: '2026-12-22'
+- id: sdk-person
+  claim: The SDK compares the person on the note only if it checked the login itself. If something in
+    front of it did that, the server has to say who the person is, with bind_principal.
+  where: section 10
+  source_url: https://py.sdk.modelcontextprotocol.io/handlers/multi-round-trip/
+  source_title: Multi-round-trip requests (MCP Python SDK documentation)
+  quote: When auth is terminated outside the SDK (a fronting proxy), or the transport is unauthenticated,
+    there is no principal to bind and this check is inert, unless RequestStateSecurity(bind_principal=...)
+    supplies one from your own identity signal.
+  quote_context: The section on protecting requestState, on what the seal is bound to
+  accessed: '2026-12-22'
+- id: sdk-old-session
+  claim: 'For old clients the SDK keeps the session in the memory of one process: row one of the table
+    of the day.'
+  where: sections 2 and 9
+  source_url: https://py.sdk.modelcontextprotocol.io/run/deploy/
+  source_title: Deploy & scale (MCP Python SDK documentation)
+  quote: Mcp-Session-Id, held in one worker's memory.
+  quote_context: The table of client versions
+  accessed: '2026-12-22'
+- id: sdk-sticky
+  claim: Such a server needs every customer to come back to the same process. Another process answers
+    with the HTTP status 404, Session not found.
+  where: sections 2 and 9
+  source_url: https://py.sdk.modelcontextprotocol.io/run/deploy/
+  source_title: Deploy & scale (MCP Python SDK documentation)
+  quote: Sticky sessions. A follow-up that reaches a different worker gets a 404 "Session not found".
+  quote_context: The table of client versions
+  accessed: '2026-12-22'
+- id: sdk-probe
+  claim: 'The SDK''s client asks server/discover first and falls back to the handshake: exercise 4, done
+    for you.'
+  where: sections 8 and 10
+  source_url: https://py.sdk.modelcontextprotocol.io/protocol-versions/
+  source_title: Protocol versions (MCP Python SDK documentation)
+  quote: An older server has never heard of server/discover and returns an error. The client falls back
+    to the classic initialize handshake
+  quote_context: The section on mode="auto"
+  accessed: '2026-12-22'
+- id: sdk-probe-http
+  claim: 'The SDK''s client asks the same question over HTTP: the example of the page connects to an http
+    address.'
+  where: section 8
+  source_url: https://py.sdk.modelcontextprotocol.io/protocol-versions/
+  source_title: Protocol versions (MCP Python SDK documentation)
+  quote: sends a single server/discover probe at the newest version this SDK speaks.
+  quote_context: The section on mode="auto", below the example with http://localhost:8000/mcp
+  accessed: '2026-12-22'
+- id: sdk-order
+  claim: The SDK looks for missing keys first and at the version afterwards.
+  where: section 3
+  source_url: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.0/src/mcp/shared/inbound.py
+  source_title: MCP Python SDK source, tag v2.4.0, src/mcp/shared/inbound.py
+  quote: 'Rungs, in order — first failure wins:'
+  quote_context: The docstring of classify_inbound_request. The lines below it name the missing keys first
+    and the version last
+  accessed: '2026-12-22'
+- id: sdk-capability
+  claim: The SDK checks the client's capabilities before it asks, when a tool asks through the SDK's own
+    markers such as Elicit. In the server files of version 2.4.0 this function is called only for those
+    markers, so a question built by hand is not checked.
+  where: section 10
+  source_url: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.0/src/mcp/server/mcpserver/resolve.py
+  source_title: MCP Python SDK source, tag v2.4.0, src/mcp/server/mcpserver/resolve.py
+  quote: Assert the client declared the capability
+  quote_context: The docstring of _require_capability, which _fulfil calls just before a marker's question
+    is sent. The files under src/mcp/server were searched for other uses on the access date
+  accessed: '2026-12-22'
+- id: sdk-one-answer
+  claim: The SDK gives one answer to every refused note, with the code and the sentence that this lesson's
+    server uses. The specification sets no code for it.
+  where: section 6
+  source_url: https://py.sdk.modelcontextprotocol.io/handlers/multi-round-trip/
+  source_title: Multi-round-trip requests (MCP Python SDK documentation)
+  quote: Every inbound failure, whether tampered, expired, replayed against a different request or principal,
+    or sealed under a key this server doesn't know, gets the same answer
+  quote_context: The section on what happens when verification fails; the answer below it is -32602, Invalid
+    or expired requestState
+  accessed: '2026-12-22'
+- id: sdk-encrypted
+  claim: The SDK encrypts its note. The one in this lesson is only signed.
+  where: section 10
+  source_url: https://py.sdk.modelcontextprotocol.io/handlers/multi-round-trip/
+  source_title: Multi-round-trip requests (MCP Python SDK documentation)
+  quote: the wire only ever carries an opaque encrypted token.
+  quote_context: The section on protecting requestState
+  accessed: '2026-12-22'
+- id: sdk-only-old-versions
+  claim: If a server answers server/discover and shares no new version with the client, the SDK's client
+    still tries the old handshake.
+  where: section 10
+  source_url: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.0/src/mcp/client/_probe.py
+  source_title: MCP Python SDK source, tag v2.4.0, src/mcp/client/_probe.py
+  quote: the server speaks discover but advertises only handshake-era versions, which is a legacy advertisement,
+    not an incompatibility.
+  quote_context: The module's docstring. The code below it falls back whenever the list shares no new-style
+    version
+  accessed: '2026-12-22'
+- id: sdk-gives-up
+  claim: After the error -32022 the SDK's client goes back to the handshake only if the server's list
+    names an old version. If it names only new ones that the client does not speak, the client gives up
+    with an error.
+  where: section 10
+  source_url: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.0/src/mcp/client/_probe.py
+  source_title: MCP Python SDK source, tag v2.4.0, src/mcp/client/_probe.py
+  quote: The server is modern-only and shares no version with this client
+  quote_context: The docstring of negotiate_auto, under Raises. The code raises when no version in the
+    list is a handshake version, and calls initialize() when one is
+  accessed: '2026-12-22'

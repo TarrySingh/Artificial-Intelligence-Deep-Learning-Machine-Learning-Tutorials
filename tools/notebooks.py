@@ -35,7 +35,7 @@ LAUNCH_REPO = REPO
 # it and re-run --inject, and every notebook links the name at once.
 BRAND = "Synapsa Commons"
 BRAND_BADGE = "brand/synapsa-commons-badge.png"
-SYNAPSA_URL = "https://synapsa.realai.eu"
+SYNAPSA_URL = "https://learn.synapsa.realai.eu"
 
 # Ownership and licence, stated in every lesson: a line in the header, the full notice at the
 # foot, and a header in every source file a student receives. Generated here so that no lesson

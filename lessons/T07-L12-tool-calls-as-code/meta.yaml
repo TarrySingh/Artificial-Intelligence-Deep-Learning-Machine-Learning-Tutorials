@@ -1,0 +1,67 @@
+id: T07-L12-tool-calls-as-code
+title: 'Tool calls as code: build a restricted interpreter, and measure when a program is cheaper than
+  direct tool calls'
+track: T07
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L01-agent-loop-from-scratch
+- T07-L02-mcp-from-the-wire-up
+objectives:
+- Implement a static checker that refuses every node, call and name a restricted program may not use,
+  with a named finding for each
+- Implement the runner that turns a program, its findings and a step budget into the one outcome a model
+  is told, and never returns a partial answer, or a tool result that the program did not make its answer
+- Implement the token bill of a conversation in which every earlier output and tool result is read again
+  by each later request
+- Measure, on the same 30 seeded tasks and a scripted policy, what a program saves and costs against sequential
+  and parallel direct tool calls, and find from which task size, if any, it pays
+- Explain why an allow-list interpreter is a teaching sandbox and not a security boundary, and which measured
+  results depend on the token proxy
+before_you_start:
+  assumed:
+  - write Python functions with loops, dicts, sets and try/except, and raise ValueError for a bad argument
+  - 'say what happens in one tool call of an agent loop: the model asks for the call, the host runs it,
+    and the result goes back into the conversation (T07-L01 and T07-L02)'
+  - use sorted() on a list of strings and say how Python orders upper-case and lower-case letters
+  resources:
+  - title: 'Code execution with MCP: building more efficient agents'
+    by: Anthropic
+    url: https://www.anthropic.com/research/code-execution-with-mcp
+    kind: free
+    why: the pattern this lesson measures, and the sentence before its 150,000 to 2,000 token example,
+      which is about definitions loaded on demand
+  - title: 'ast: Abstract syntax trees'
+    by: Python documentation
+    url: https://docs.python.org/3/library/ast.html
+    kind: free
+    why: ast.parse and ast.walk, the two functions exercise 1 rests on, and the warning that a large source
+      can crash the parser
+  - title: Client Best Practices
+    by: Model Context Protocol
+    url: https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices
+    kind: free
+    why: the section on programmatic tool calling and its sandbox, resource-limit and approval advice
+  - title: Programmatic tool calling
+    by: Anthropic
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+    kind: free
+    why: where the vendor says a program helps and where it does not (the weak fits); section 7 reports
+      its figures with their date, apart from your measurements
+  - title: Secure code execution
+    by: Hugging Face smolagents
+    url: https://huggingface.co/docs/smolagents/main/en/tutorials/secure_code_execution
+    kind: free
+    why: why a restricted interpreter inside your own process is not a sandbox, from a project that ships
+      one
+datasets:
+- name: T07-L12 synthetic orders, customers, regions, tickets and tool definitions (generated from fixed
+    seeds 2026 and 7 by the lesson itself, no external data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 70
+status: reviewed
+measured_seconds: 2.1
+measured_peak_mib: 28

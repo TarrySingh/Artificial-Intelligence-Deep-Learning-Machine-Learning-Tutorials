@@ -25,6 +25,8 @@ much.
 
 <a href="https://colab.research.google.com/github/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/credit-underwriting/lessons/P05-L01-pd-vintages-and-macro/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-colab-dark.svg"><img src="../../brand/readme/open-colab-light.svg" width="96" alt="Open PD modelling with vintages and macro overlays in Colab"></picture></a> <a href="https://kaggle.com/kernels/welcome?src=https://github.com/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/blob/master/programmes/credit-underwriting/lessons/P05-L01-pd-vintages-and-macro/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-kaggle-dark.svg"><img src="../../brand/readme/open-kaggle-light.svg" width="105" alt="Open PD modelling with vintages and macro overlays in Kaggle"></picture></a> <a href="https://mybinder.org/v2/gh/TarrySingh/Artificial-Intelligence-Deep-Learning-Machine-Learning-Tutorials/master?labpath=programmes/credit-underwriting/lessons/P05-L01-pd-vintages-and-macro/lesson.ipynb"><picture><source media="(prefers-color-scheme: dark)" srcset="../../brand/readme/open-binder-dark.svg"><img src="../../brand/readme/open-binder-light.svg" width="103" alt="Open PD modelling with vintages and macro overlays in Binder"></picture></a>
 
+The same lessons are [on the learning site](https://learn.synapsa.realai.eu/free/credit-underwriting).
+
 **5 of 8 modules built, 3 specified and not built yet.** Every built module, in order:
 
 1. [PD modelling with vintages and macro overlays](lessons/P05-L01-pd-vintages-and-macro/lesson.ipynb) · ~90 minutes · Python<br>

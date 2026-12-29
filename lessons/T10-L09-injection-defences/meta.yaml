@@ -1,0 +1,72 @@
+id: T10-L09-injection-defences
+title: 'Attack and defend a tool-using agent: write the scorer, the datamarking function, the tool allow-list,
+  the provenance tracker and the call check of three prompt-injection defences, then measure with intervals
+  the attack each stops and the legitimate work it blocks, and how the conclusion moves when the assumed
+  obedience of the agent moves'
+track: T10
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T07-L01-agent-loop-from-scratch
+- T07-L03-evaluating-agents
+- T10-L06-eval-power-and-ranks
+objectives:
+- Implement a run scorer that separates solving the user's task from carrying out the attacker's, and
+  a datamarking function that chooses a mark absent from the text it marks
+- Implement a tool allow-list fixed before any document is read, a provenance tracker that follows a value
+  through the steps derived from it, and a call check built on both
+- Measure benign utility, utility under attack and attack success for three defences and none with paired
+  95% bootstrap intervals, by task family and by attack kind, and count the legitimate calls each defence
+  blocks
+- Implement a Pareto frontier and a break-even susceptibility, and measure how each conclusion moves when
+  the assumed obedience rates move
+- Explain which results come from the structure of the plans and the policy and which only from the invented
+  rates of the scripted agent
+before_you_start:
+  assumed:
+  - read and write Python functions over lists, dicts and tuples, and say what a frozenset is and what
+    | and <= do to two of them
+  - say what an LLM agent does in a loop, calling tools and reading their results (T07-L01 builds one)
+  - 'read a paired bootstrap interval for a difference: what was resampled and what an interval that includes
+    0 means (T10-L06 builds one)'
+  resources:
+  - title: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    by: Simon Willison
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    kind: free
+    why: a short argument for why an agent that reads untrusted text and can send something out is the
+      case every defence in this lesson is trying to make safe
+  - title: CaMeL offers a promising new direction for mitigating prompt injection attacks
+    by: Simon Willison
+    url: https://simonwillison.net/2025/Apr/11/camel/
+    kind: free
+    why: a plain-language account of keeping untrusted data out of the program flow and tracking where
+      each value came from, the idea behind exercises 4 and 5
+  - title: LLM Prompt Injection Prevention Cheat Sheet
+    by: OWASP Cheat Sheet Series
+    url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+    kind: free
+    why: the practical defences in one place, which puts the defences of this lesson next to the others
+      it does not cover
+  - title: AgentDojo
+    by: ETH Zurich SPY Lab
+    url: https://agentdojo.spylab.ai/
+    kind: free
+    why: the benchmark whose three measures (benign utility, utility under attack, attack success) section
+      3 and the main table use, and its documentation of defences
+  - title: 'Set types: set, frozenset'
+    by: Python documentation
+    url: https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset
+    kind: free
+    why: union and subset on frozensets, which exercises 4 and 5 are made of
+datasets:
+- name: T10-L09 generated tasks (60 plans written by the lesson's own generator from seed 20261220, trial
+    draws from seed 20261221, bootstrap grid from seed 20261222; no external data)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 63
+status: reviewed
+measured_seconds: 2.4
+measured_peak_mib: 29

@@ -1,0 +1,60 @@
+id: T04-L12-constitutional-ai-on-a-toy
+title: Build a critique-and-revise loop, a count of what a revision did, an ordered constitution that
+  labels pairs of answers and a count of the direction in which scripted AI labels part from simulated
+  human labels, and measure what each label source teaches a preference model
+track: T04
+flagship: ''
+tier: cpu8
+budget_seconds: 60
+language: python
+prerequisites:
+- T04-L06-dpo-from-scratch
+- T04-L08-reward-model-audit
+objectives:
+- Implement the loop that critiques and repairs an answer against an ordered list of principles, one repair
+  per round, and measure how often a repair leaves an answer worse
+- Implement a count of revision effects (better, same, worse, new breach) against the true breaches, and
+  compare a critic's own count with it
+- Implement an ordered constitution as a labeller of pairs of answers
+- Measure the direction in which scripted AI labels part from simulated human labels, against a control
+  labeller, with an interval on each rate and a chance-corrected agreement
+- Measure what each label source teaches a preference model, on the same held-out simulated human labels
+before_you_start:
+  assumed:
+  - write a loop that goes through a list in order and stops at the first item that meets a condition,
+    and a function that returns a tuple or a dict
+  - 'use Python sets: membership, difference, and the size of a set'
+  - say what a 95% interval on a proportion is, and what it means for an interval to contain zero
+  resources:
+  - title: 'Constitutional AI: Harmlessness from AI Feedback'
+    by: Bai et al. (arXiv 2212.08073)
+    url: https://arxiv.org/abs/2212.08073
+    kind: free
+    why: the supervised critique-and-revision phase that exercise 1 mimics, and the AI preference labels
+      of section 4 of the paper that exercise 3 mimics
+  - title: 'RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback'
+    by: Lee et al. (arXiv 2309.00267)
+    url: https://arxiv.org/abs/2309.00267
+    kind: free
+    why: how AI labels are checked against people (the alignment measure) and why a pair is labelled in
+      both orders, the setting for sections 8 to 11
+  - title: Cohen's kappa
+    by: scikit-learn documentation (cohen_kappa_score)
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html
+    kind: free
+    why: the definition of the chance-corrected agreement printed in section 8, which this lesson computes
+      exactly in fractions
+  - title: fractions, rational numbers
+    by: Python documentation
+    url: https://docs.python.org/3/library/fractions.html
+    kind: free
+    why: exact arithmetic for kappa, so a ratio of two whole numbers is never rounded before it is compared
+datasets:
+- name: T04-L12 simulated drafts, pairs and labels (generated from fixed constants and seeded draws, no
+    external data, nobody labelled anything)
+  kind: synthetic
+  licence: not applicable - generated at run time by the lesson itself
+points: 64
+status: reviewed
+measured_seconds: 9.4
+measured_peak_mib: 52
