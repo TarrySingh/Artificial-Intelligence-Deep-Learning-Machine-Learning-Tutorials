@@ -496,13 +496,23 @@ def on_site(a: dict) -> str:
 
 
 def synapsa_region() -> str:
-    """The learning site. Its facts are the site's: check them there before changing a word."""
+    """The free course and the lessons on the learning site. Their facts are the site's: check them there before
+    changing a word."""
     areas, _, _ = registry()
     def pages(kinds: tuple) -> str:
         return " · ".join(f"[{a['name']}]({on_site(a)})" for a in areas if a["kind"] in kinds)
     return gen("synapsa", [
+        f"[AI-Native Engineering with Coding Agents]({SITE}/courses/ai-native-engineering) is a free 12-week "
+        "course on our learning site. You learn to build, test and ship software with coding agents such as "
+        "Claude Code, Codex and Grok Build.",
+        "",
+        "- **Open now:** weeks 1 to 4. A new week is planned for every Wednesday from 6 January to 24 February 2027.",
+        "- **What you need:** some Python, a terminal and git, and 6½ to 10 hours a week. From week 7 also a free "
+        "GitHub account.",
+        "- **Account:** the course needs a free account, which saves your work.",
+        "",
         "The lessons in this repository need no Synapsa account. The same lessons are on the learning site, "
-        f"where you can [search them]({SITE}/free). An account there does not count "
+        f"where you can [search them]({SITE}/free). An account there opens the course; it does not count "
         "these lessons or give their worked solutions.", "",
         f"- **Programmes on the site.** {pages(('programme', 'flagship'))}",
         f"- **Tracks on the site.** {pages(('track',))}"])
